@@ -120,9 +120,14 @@ const { loading: loadLoading, action: load } = useAsync(async () => {
 
 const { loading: changeLoading, action: change } = useAsync<(client: SecurityClient) => Promise<unknown>>(
   async (fn) => {
-    await fn!(await getApiClient());
-    await load();
-    await callParent("reload");
+    try {
+      await fn!(await getApiClient());
+    } finally {
+      // Also after an error, so the list shows what is stored: a switch moved for a key deleted meanwhile goes
+      // back, and the deleted key leaves the list.
+      await load();
+      await callParent("reload");
+    }
   },
 );
 
