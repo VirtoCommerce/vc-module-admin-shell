@@ -5,8 +5,9 @@
  * them. A profile without a choice, or with one Intl rejects, gets this browser's locale and zone (shell/regionalFormat.ts).
  *
  * Plugins reach it through the app (they can't import the host's code): app.config.globalProperties.$regional, or
- * inject(REGIONAL_SETTINGS_KEY). vc-shell's own components (data table date and money cells, the date picker,
- * notifications) take neither: they use the browser's language and zone.
+ * inject(REGIONAL_SETTINGS_KEY). vc-shell's date-and-time fields and table columns get formatDateTime too: main.ts
+ * passes it to vc-shell as dateTimeFormat. Its other components (money cells, the date picker, notifications) still use
+ * the browser's language and zone.
  */
 import { useUser } from "@vc-shell/framework";
 import { effectScope, readonly, shallowRef, watch, type App, type Ref } from "vue";

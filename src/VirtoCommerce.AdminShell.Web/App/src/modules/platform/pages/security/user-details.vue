@@ -383,9 +383,8 @@ const toolbar = computed<IBladeToolbar[]>(() =>
             if (await showConfirmation(t("PLATFORM.SECURITY.USERS.DELETE_CONFIRM", { count: 1 }))) {
               // as the users list does: a refused delete (succeeded=false) shows its error and leaves the blade open
               ensureSucceeded((await (await getApiClient()).delete([item.value.userName!])) as unknown as { succeeded?: boolean });
-              form.setBaseline();
               await callParent("reload");
-              await closeSelf();
+              await closeSelf({ force: true });
             }
           },
         },

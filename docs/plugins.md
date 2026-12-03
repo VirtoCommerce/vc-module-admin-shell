@@ -221,7 +221,7 @@ const regional = inject<{ formatDate(value: unknown, options?: Intl.DateTimeForm
 const shown = regional?.formatDate(item.createdDate) ?? new Date(item.createdDate).toLocaleDateString();
 ```
 
-vc-shell's own components (data table date and money cells, the date picker, notifications) don't take them yet: they use the browser's language and zone.
+vc-shell's date-and-time fields and table columns (`VcField type="datetime"`, `VcColumn type="datetime"`) use them too: the shell passes `$regional.formatDateTime` to vc-shell as `dateTimeFormat`. Prefer those to formatting a date yourself. vc-shell's other components (money cells, the date picker, notifications) still use the browser's language and zone.
 
 ### Translations
 
