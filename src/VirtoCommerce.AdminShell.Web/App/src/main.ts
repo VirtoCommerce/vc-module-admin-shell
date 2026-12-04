@@ -23,7 +23,7 @@ import { installSharedWidgets } from "./shell/sharedWidgets";
 import { installSignInLogTypes } from "./shell/signInLogTypes";
 import { installSignInMethods } from "./shell/signInMethods";
 // the user's regional format and time zone for dates and numbers ($regional)
-import { installRegionalSettings } from "./shell/regionalSettings";
+import { installRegionalSettings, regionalSettings } from "./shell/regionalSettings";
 // white-labeling: the brand, the sign-in page, Home's welcome card, the theme files
 import { loadBranding } from "./shell/branding";
 // who may enter: the platform's PlatformUI:Access rules (canAccessAdminUI)
@@ -50,6 +50,8 @@ async function startApp() {
       locale: import.meta.env.APP_I18N_LOCALE,
       fallbackLocale: import.meta.env.APP_I18N_FALLBACK_LOCALE,
     },
+    // vc-shell's date-and-time fields and columns in the user's regional format and time zone, as $regional formats them
+    dateTimeFormat: { formatDateTime: regionalSettings.formatDateTime },
   });
 
   app.use(PlatformModule);

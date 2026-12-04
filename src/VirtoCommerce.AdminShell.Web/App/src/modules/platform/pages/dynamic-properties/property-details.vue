@@ -202,9 +202,8 @@ const toolbar = computed<IBladeToolbar[]>(() => [
     async clickHandler() {
       if (await showConfirmation(t("PLATFORM.DYNAMIC.DELETE_CONFIRM", { name: item.value.name }))) {
         await (await getApiClient()).deleteProperty([item.value.id!]);
-        form.setBaseline();
         await callParent("reload");
-        await closeSelf();
+        await closeSelf({ force: true });
       }
     },
   },

@@ -236,7 +236,7 @@ Use these classes for a widget that looks like the others in both themes (define
 | `.dash-table` | A full-bleed table: `tr.dash-table__row--link` (clickable row), `.dash-table__num` (right-aligned numbers), `.dash-table__strong`, `.dash-table__muted`. |
 | `.dash-link` | A link-coloured value (order number). |
 | `.dash-empty` | The empty state: icon and text centred in the card. |
-| `.dash-inline` | Lets a block component (`VcStatus`) size to its content in a cell. |
+| `.dash-inline` | Lets a block component size to its content in a cell. `VcStatus` doesn't need it since vc-shell 2.17.0. |
 | `.dash-metrics`, `.dash-metric` (`__icon--blue\|amber\|green`, `__label`, `__value`, `__line`), `.dash-delta` (`--down`) | Key figures with a change indicator. |
 | `.dash-feed` (`__item`, `__dot`, `__title`, `__text`, `__meta`) | An activity list. |
 | `.dash-alerts`, `.dash-alert` (`--success\|--danger`), `.dash-dismiss` | Alerts with a dismiss button. |

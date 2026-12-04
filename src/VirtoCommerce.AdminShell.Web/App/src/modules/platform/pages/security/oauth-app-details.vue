@@ -503,9 +503,8 @@ const { loading: saveLoading, action: save } = useAsync(async () => {
     return;
   }
   notification.success(t("PLATFORM.COMMON.SAVED"));
-  form.setBaseline();
   await callParent("reload");
-  await closeSelf();
+  await closeSelf({ force: true });
 });
 
 const loading = useLoading(loadLoading, saveLoading);
@@ -521,9 +520,8 @@ const toolbar = computed<IBladeToolbar[]>(() => [
     async clickHandler() {
       if (await showConfirmation(t("PLATFORM.COMMON.DELETE_CONFIRMATION", { count: 1 }))) {
         await (await getApiClient()).delete([item.value.clientId!]);
-        form.setBaseline();
         await callParent("reload");
-        await closeSelf();
+        await closeSelf({ force: true });
       }
     },
   },

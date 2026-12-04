@@ -66,9 +66,7 @@
         width="170px"
       >
         <template #body="{ data }">
-          <div class="tw-inline-flex">
-            <VcStatus :variant="statusOf(data).variant">{{ statusOf(data).text }}</VcStatus>
-          </div>
+          <VcStatus :variant="statusOf(data).variant">{{ statusOf(data).text }}</VcStatus>
         </template>
       </VcColumn>
     </VcDataTable>

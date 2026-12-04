@@ -99,15 +99,13 @@
           :title="$t('PLATFORM.SECURITY.SIGNIN.OUTCOME')"
         >
           <template #body="{ data }">
-            <div class="tw-inline-flex">
-              <VcStatus :variant="data.succeeded ? 'success' : 'danger'">
-                {{
-                  data.succeeded
-                    ? $t("PLATFORM.SECURITY.SIGNIN.SUCCEEDED")
-                    : data.failureReason || $t("PLATFORM.SECURITY.SIGNIN.FAILED")
-                }}
-              </VcStatus>
-            </div>
+            <VcStatus :variant="data.succeeded ? 'success' : 'danger'">
+              {{
+                data.succeeded
+                  ? $t("PLATFORM.SECURITY.SIGNIN.SUCCEEDED")
+                  : data.failureReason || $t("PLATFORM.SECURITY.SIGNIN.FAILED")
+              }}
+            </VcStatus>
           </template>
         </VcColumn>
         <VcColumn

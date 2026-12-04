@@ -53,7 +53,7 @@
               :aria-label="
                 isExpanded(row) ? $t('PLATFORM.SETTINGS.LIST.COLLAPSE') : $t('PLATFORM.SETTINGS.LIST.EXPAND')
               "
-              @click.stop="toggle(row)"
+              @click="toggle(row)"
             >
               <VcIcon
                 icon="lucide-chevron-right"
