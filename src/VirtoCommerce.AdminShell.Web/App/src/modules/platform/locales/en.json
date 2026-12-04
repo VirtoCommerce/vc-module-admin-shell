@@ -159,6 +159,10 @@
         "GROUP": "Group",
         "SCOPES": "Scopes",
         "SCOPES_HINT": "Limit the permission to the selected scopes. With no scope the permission applies to everything.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Only these roles",
+          "AccountTypeScope": "Only for users of these account types"
+        },
         "ASSIGN": "Assign permissions",
         "REMOVE": "Remove",
         "PICKER_SUBTITLE": "Select permissions to add",

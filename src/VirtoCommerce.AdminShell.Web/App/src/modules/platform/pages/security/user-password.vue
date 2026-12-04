@@ -31,7 +31,7 @@ import { SecurityClient, notification, useApiClient, useAsync, useBlade, type IB
 import { VcBlade, VcContainer, VcForm, VcInput, VcSwitch } from "@vc-shell/framework/ui";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { ensureSucceeded, usePasswordCheck } from "../../composables/security";
+import { ensureSucceeded, securityCall, usePasswordCheck } from "../../composables/security";
 
 defineBlade({
   url: "/password",
@@ -49,9 +49,12 @@ const { errors, check } = usePasswordCheck(() => param.value, newPassword);
 
 const { loading, action: reset } = useAsync(async () => {
   ensureSucceeded(
-    await (
-      await getApiClient()
-    ).resetPassword(param.value!, { newPassword: newPassword.value, forcePasswordChangeOnNextSignIn: forceChange.value }),
+    await securityCall(
+      (await getApiClient()).resetPassword(param.value!, {
+        newPassword: newPassword.value,
+        forcePasswordChangeOnNextSignIn: forceChange.value,
+      }),
+    ),
   );
   notification.success(t("PLATFORM.SECURITY.USER.PASSWORD_CHANGED_OK"));
   await callParent("reload");

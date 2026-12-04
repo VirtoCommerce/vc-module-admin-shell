@@ -159,6 +159,10 @@
         "GROUP": "Grupp",
         "SCOPES": "Omfång",
         "SCOPES_HINT": "Begränsa behörigheten till de valda omfången. Utan omfång gäller behörigheten allt.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Endast dessa roller",
+          "AccountTypeScope": "Endast för användare med dessa kontotyper"
+        },
         "ASSIGN": "Tilldela behörigheter",
         "REMOVE": "Ta bort",
         "PICKER_SUBTITLE": "Välj behörigheter att lägga till",

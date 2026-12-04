@@ -159,6 +159,10 @@
         "GROUP": "分组",
         "SCOPES": "范围",
         "SCOPES_HINT": "将权限限制在所选范围内。未选择范围时，权限适用于所有内容。",
+        "SCOPE_TYPES": {
+          "RoleScope": "仅限这些角色",
+          "AccountTypeScope": "仅限这些账户类型的用户"
+        },
         "ASSIGN": "分配权限",
         "REMOVE": "移除",
         "PICKER_SUBTITLE": "选择要添加的权限",

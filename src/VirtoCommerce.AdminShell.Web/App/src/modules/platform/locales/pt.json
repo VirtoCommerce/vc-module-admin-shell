@@ -159,6 +159,10 @@
         "GROUP": "Grupo",
         "SCOPES": "Escopos",
         "SCOPES_HINT": "Limite a permissão aos escopos selecionados. Sem escopo, a permissão vale para tudo.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Somente estas funções",
+          "AccountTypeScope": "Somente para usuários destes tipos de conta"
+        },
         "ASSIGN": "Atribuir permissões",
         "REMOVE": "Remover",
         "PICKER_SUBTITLE": "Selecione as permissões a adicionar",

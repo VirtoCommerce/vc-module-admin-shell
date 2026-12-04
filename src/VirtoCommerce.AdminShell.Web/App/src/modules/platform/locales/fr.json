@@ -159,6 +159,10 @@
         "GROUP": "Groupe",
         "SCOPES": "Portées",
         "SCOPES_HINT": "Limitez la permission aux portées sélectionnées. Sans portée, la permission s'applique à tout.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Uniquement ces rôles",
+          "AccountTypeScope": "Uniquement pour les utilisateurs de ces types de compte"
+        },
         "ASSIGN": "Attribuer des permissions",
         "REMOVE": "Retirer",
         "PICKER_SUBTITLE": "Sélectionner les permissions à ajouter",

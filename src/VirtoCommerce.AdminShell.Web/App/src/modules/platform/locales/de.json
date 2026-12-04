@@ -159,6 +159,10 @@
         "GROUP": "Gruppe",
         "SCOPES": "Bereiche",
         "SCOPES_HINT": "Beschränken Sie die Berechtigung auf die ausgewählten Bereiche. Ohne Bereich gilt die Berechtigung für alles.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Nur diese Rollen",
+          "AccountTypeScope": "Nur für Benutzer dieser Kontotypen"
+        },
         "ASSIGN": "Berechtigungen zuweisen",
         "REMOVE": "Entfernen",
         "PICKER_SUBTITLE": "Hinzuzufügende Berechtigungen auswählen",
