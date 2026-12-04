@@ -159,6 +159,10 @@
         "GROUP": "Gruppo",
         "SCOPES": "Ambiti",
         "SCOPES_HINT": "Limitare il permesso agli ambiti selezionati. Senza ambito il permesso si applica a tutto.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Solo questi ruoli",
+          "AccountTypeScope": "Solo per utenti di questi tipi di account"
+        },
         "ASSIGN": "Assegna permessi",
         "REMOVE": "Rimuovi",
         "PICKER_SUBTITLE": "Selezionare i permessi da aggiungere",

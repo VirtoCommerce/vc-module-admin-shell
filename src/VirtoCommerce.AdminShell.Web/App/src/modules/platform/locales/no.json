@@ -159,6 +159,10 @@
         "GROUP": "Gruppe",
         "SCOPES": "Omfang",
         "SCOPES_HINT": "Begrens tillatelsen til de valgte omfangene. Uten omfang gjelder tillatelsen alt.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Bare disse rollene",
+          "AccountTypeScope": "Bare for brukere med disse kontotypene"
+        },
         "ASSIGN": "Tildel tillatelser",
         "REMOVE": "Fjern",
         "PICKER_SUBTITLE": "Velg tillatelser du vil legge til",

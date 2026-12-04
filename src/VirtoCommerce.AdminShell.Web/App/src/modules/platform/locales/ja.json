@@ -159,6 +159,10 @@
         "GROUP": "グループ",
         "SCOPES": "スコープ",
         "SCOPES_HINT": "権限を選択したスコープに限定します。スコープがない場合、権限はすべてに適用されます。",
+        "SCOPE_TYPES": {
+          "RoleScope": "これらのロールのみ",
+          "AccountTypeScope": "これらのアカウントの種類のユーザーのみ"
+        },
         "ASSIGN": "権限を割り当て",
         "REMOVE": "削除",
         "PICKER_SUBTITLE": "追加する権限を選択",

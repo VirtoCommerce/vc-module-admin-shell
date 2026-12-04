@@ -48,6 +48,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { refreshItem } from "../../composables/blade";
 import { PAGE_SIZE, useSearchableList } from "../../composables/list";
+import { securityCall } from "../../composables/security";
 
 defineBlade({
   url: "/roles",
@@ -80,7 +81,7 @@ const { loading: searchLoading, action: load } = useAsync(async () => {
 });
 
 const { loading: deleteLoading, action: remove } = useAsync<string[]>(async (ids) => {
-  await (await getApiClient()).deleteRoles(ids);
+  await securityCall((await getApiClient()).deleteRoles(ids));
 });
 
 const loading = useLoading(searchLoading, deleteLoading);
@@ -105,14 +106,14 @@ const toolbar = ref<IBladeToolbar[]>([
     id: "add",
     title: t("PLATFORM.COMMON.ADD"),
     icon: "lucide-plus",
-    permissions: ["platform:security:create"],
+    permissions: ["platform:security:roles:create"],
     clickHandler: () => openRole(),
   },
   {
     id: "delete",
     title: t("PLATFORM.COMMON.DELETE"),
     icon: "lucide-trash-2",
-    permissions: ["platform:security:delete"],
+    permissions: ["platform:security:roles:delete"],
     disabled: computed(() => !selection.value.length),
     async clickHandler() {
       if (await showConfirmation(t("PLATFORM.COMMON.DELETE_CONFIRMATION", { count: selection.value.length }))) {

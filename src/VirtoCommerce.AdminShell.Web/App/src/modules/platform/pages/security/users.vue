@@ -96,7 +96,7 @@ import { useI18n } from "vue-i18n";
 import { refreshItem } from "../../composables/blade";
 import { PAGE_SIZE, useSearchableList } from "../../composables/list";
 import { dayRange, tableFilters } from "../../composables/search";
-import { ensureSucceeded, useSecurityLookups } from "../../composables/security";
+import { ensureSucceeded, securityCall, useSecurityLookups } from "../../composables/security";
 
 defineBlade({
   url: "/users",
@@ -160,7 +160,7 @@ const { loading: searchLoading, action: load } = useAsync(async () => {
 const { loading: deleteLoading, action: remove } = useAsync<string[]>(async (names) => {
   // legacy deletes by user name
   const client = await getApiClient();
-  ensureSucceeded((await client.delete(names)) as unknown as { succeeded?: boolean });
+  ensureSucceeded((await securityCall(client.delete(names))) as unknown as { succeeded?: boolean });
 });
 
 const loading = useLoading(searchLoading, deleteLoading);

@@ -33,6 +33,7 @@
               :label="$t('PLATFORM.SECURITY.USERS.ACCOUNT_TYPE')"
               :options="lookups.accountTypes.value"
               :clearable="false"
+              :disabled="!isNew && !hasAccess('platform:security:update:accounttype')"
             />
           </VcCol>
           <VcCol>
@@ -46,15 +47,16 @@
         <VcSelect
           v-model="roleIds"
           :label="$t('PLATFORM.SECURITY.USER.ROLES')"
-          :options="lookups.roles.value"
+          :options="roleOptions"
+          :disabled="!hasAccess('platform:security:update:role')"
           option-value="id"
           option-label="name"
           multiple
           searchable
         />
         <VcRow class="tw-gap-4">
-          <!-- full access: only an administrator may see and grant it, not anyone who may edit accounts -->
-          <VcCol v-if="isCurrentUserAdministrator">
+          <!-- full access: only an administrator or platform:security:update:administrator may see and grant it -->
+          <VcCol v-if="isCurrentUserAdministrator || hasAccess('platform:security:update:administrator')">
             <VcSwitch
               v-model="item.isAdministrator"
               :label="$t('PLATFORM.SECURITY.USER.ADMINISTRATOR')"
@@ -203,7 +205,14 @@ import { useI18n } from "vue-i18n";
 import { saveResetItems, usePlatformBladeForm } from "../../composables/blade";
 import { modules } from "../../../../shell/modules";
 import { api } from "../../api";
-import { ensureSucceeded, usePasswordCheck, useSecurityLookups } from "../../composables/security";
+import {
+  ensureSucceeded,
+  loadRoleAssignmentPolicy,
+  securityCall,
+  usePasswordCheck,
+  useSecurityLookups,
+  type RoleAssignmentPolicy,
+} from "../../composables/security";
 
 defineBlade({
   url: "/user",
@@ -222,6 +231,10 @@ const lookups = useSecurityLookups();
 const isNew = computed(() => !param.value);
 const item = ref<ApplicationUser>({ roles: [] });
 const locked = ref(false);
+// whether the account is an administrator in storage (the switch may change it before saving)
+const storedIsAdministrator = ref(false);
+const storedUserType = ref<string>();
+const canAssignRole = ref<RoleAssignmentPolicy>(() => true);
 const passwordChangeEnabled = ref(false);
 const passwordLogin = ref(true);
 const apiKeyCount = ref(0);
@@ -233,6 +246,18 @@ const { errors: passwordErrors, check: checkPassword } = usePasswordCheck(() => 
 const title = computed(() => (isNew.value ? t("PLATFORM.SECURITY.USER.NEW_TITLE") : item.value.userName ?? ""));
 // seeded accounts carry DateTime.MinValue
 const realDate = (date?: Date) => (date && new Date(date).getFullYear() > 1900 ? date : undefined);
+
+// An administrator account is changed (saved, locked, its password set, deleted) only with platform:security:update:administrator
+const canManageTarget = computed(() => !storedIsAdministrator.value || hasAccess("platform:security:update:administrator"));
+
+// The roles offered: those the signed-in user may assign to this account, and the ones it already has
+const roleOptions = computed(() =>
+  lookups.roles.value.filter(
+    (role) =>
+      canAssignRole.value(role.name, [storedUserType.value, item.value.userType]) ||
+      (item.value.roles ?? []).some((assigned) => assigned.id === role.id),
+  ),
+);
 
 // roles are edited as a multi-select (legacy: separate assign/remove blade, saved with the user)
 const roleIds = computed({
@@ -248,12 +273,15 @@ const valid = computed(
 
 const form = usePlatformBladeForm({
   data: item,
-  canSaveOverride: computed(() => valid.value && hasAccess(isNew.value ? "platform:security:create" : "platform:security:update")),
+  canSaveOverride: computed(
+    () => valid.value && canManageTarget.value && hasAccess(isNew.value ? "platform:security:create" : "platform:security:update"),
+  ),
 });
 
 const { loading: loadLoading, action: load } = useAsync(async () => {
   const client = await getApiClient();
-  await lookups.load();
+  const [policy] = await Promise.all([loadRoleAssignmentPolicy(client), lookups.load()]);
+  canAssignRole.value = policy;
   if (isNew.value) {
     item.value = { roles: [], userType: lookups.defaultAccountType.value ?? "Manager", status: lookups.defaultAccountStatus.value };
     form.setBaseline();
@@ -266,6 +294,8 @@ const { loading: loadLoading, action: load } = useAsync(async () => {
     refreshAccount(user.id!),
   ]);
   item.value = user;
+  storedIsAdministrator.value = !!user.isAdministrator;
+  storedUserType.value = user.userType;
   // typed as UserLockedResult but the endpoint returns { enabled }
   passwordChangeEnabled.value = !!(changeEnabled as { enabled?: boolean }).enabled;
   passwordLogin.value = (loginTypes ?? []).some((x) => x.authenticationType === "Password" && x.enabled);
@@ -291,7 +321,7 @@ const reload = () => (form.isModified.value ? refreshAccount() : load());
 const { loading: saveLoading, action: save } = useAsync(async () => {
   const client = await getApiClient();
   if (isNew.value) {
-    ensureSucceeded(await client.create({ ...item.value, password: password.value || undefined }));
+    ensureSucceeded(await securityCall(client.create({ ...item.value, password: password.value || undefined })));
     const created = await client.getUserByName(item.value.userName!);
     notification.success(t("PLATFORM.COMMON.SAVED"));
     form.setBaseline();
@@ -299,7 +329,7 @@ const { loading: saveLoading, action: save } = useAsync(async () => {
     await replaceWith({ name: "PlatformSecurityUserDetails", param: created.id });
     return;
   }
-  ensureSucceeded(await client.update(item.value));
+  ensureSucceeded(await securityCall(client.update(item.value)));
   notification.success(t("PLATFORM.COMMON.SAVED"));
   await load();
 });
@@ -329,7 +359,7 @@ const toolbar = computed<IBladeToolbar[]>(() =>
           title: t("SHELL.ACCOUNT.CHANGE_PASSWORD"),
           icon: "lucide-key-round",
           permissions: ["platform:security:update"],
-          isVisible: computed(() => passwordChangeEnabled.value && passwordLogin.value),
+          isVisible: computed(() => passwordChangeEnabled.value && passwordLogin.value && canManageTarget.value),
           clickHandler: () => openBlade({ name: "PlatformSecurityUserPassword", param: item.value.userName }),
         },
         {
@@ -337,10 +367,10 @@ const toolbar = computed<IBladeToolbar[]>(() =>
           title: t("PLATFORM.SECURITY.USER.LOCK"),
           icon: "lucide-lock",
           permissions: ["platform:security:update"],
-          isVisible: computed(() => !locked.value),
+          isVisible: computed(() => !locked.value && canManageTarget.value),
           async clickHandler() {
             if (await showConfirmation(t("PLATFORM.SECURITY.USER.LOCK_CONFIRM", { name: item.value.userName }))) {
-              await run(async () => ensureSucceeded(await (await getApiClient()).lockUser(item.value.id!)));
+              await run(async () => ensureSucceeded(await securityCall((await getApiClient()).lockUser(item.value.id!))));
             }
           },
         },
@@ -349,8 +379,8 @@ const toolbar = computed<IBladeToolbar[]>(() =>
           title: t("PLATFORM.SECURITY.USER.UNLOCK"),
           icon: "lucide-lock-open",
           permissions: ["platform:security:update"],
-          isVisible: computed(() => locked.value),
-          clickHandler: () => run(async () => ensureSucceeded(await (await getApiClient()).unlockUser(item.value.id!))),
+          isVisible: computed(() => locked.value && canManageTarget.value),
+          clickHandler: () => run(async () => ensureSucceeded(await securityCall((await getApiClient()).unlockUser(item.value.id!)))),
         },
         {
           id: "verify",
@@ -379,10 +409,11 @@ const toolbar = computed<IBladeToolbar[]>(() =>
           title: t("PLATFORM.COMMON.DELETE"),
           icon: "lucide-trash-2",
           permissions: ["platform:security:delete"],
+          isVisible: canManageTarget,
           async clickHandler() {
             if (await showConfirmation(t("PLATFORM.SECURITY.USERS.DELETE_CONFIRM", { count: 1 }))) {
               // as the users list does: a refused delete (succeeded=false) shows its error and leaves the blade open
-              ensureSucceeded((await (await getApiClient()).delete([item.value.userName!])) as unknown as { succeeded?: boolean });
+              ensureSucceeded((await securityCall((await getApiClient()).delete([item.value.userName!]))) as unknown as { succeeded?: boolean });
               await callParent("reload");
               await closeSelf({ force: true });
             }

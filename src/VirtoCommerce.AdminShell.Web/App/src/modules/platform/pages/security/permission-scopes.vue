@@ -56,7 +56,7 @@ import { api } from "../../api";
 defineBlade({
   url: "/scopes",
   name: "PlatformSecurityPermissionScopes",
-  permissions: ["platform:security:update"],
+  permissions: ["platform:security:roles:create", "platform:security:roles:update"],
 });
 
 interface NamedEntity {
@@ -64,7 +64,7 @@ interface NamedEntity {
   name: string;
 }
 
-const { t } = useI18n({ useScope: "global" });
+const { t, te } = useI18n({ useScope: "global" });
 const { param, options: bladeOptions, callParent, closeSelf } = useBlade<{ available: PermissionScope[]; assigned: PermissionScope[] }>();
 
 const search = (url: string, body: Record<string, unknown> = {}) => () =>
@@ -78,7 +78,17 @@ const TOGGLES = new Set([
   "TaskToMyOrganizationScope",
 ]);
 
+// Role assignment (platform:security:update:role): roles by name, as the platform keeps user roles; account types
+const roleNames = () =>
+  api<{ results?: { name?: string }[] }>("POST", "/api/platform/security/roles/search", { take: 1000, sort: "name" }).then((r) =>
+    (r.results ?? []).filter((x) => x.name).map((x) => ({ id: x.name!, name: x.name! })),
+  );
+const ACCOUNT_TYPES = ["Customer", "Manager", "Administrator"];
+const accountTypes = () => Promise.resolve(ACCOUNT_TYPES.map((x) => ({ id: x, name: x })));
+
 function pickerFor(type: string): (() => Promise<NamedEntity[]>) | undefined {
+  if (type === "RoleScope") return roleNames;
+  if (type === "AccountTypeScope") return accountTypes;
   if (/Category/i.test(type)) return undefined; // legacy category-tree picker: entered as category ids
   if (/Store/i.test(type)) return search("/api/stores/search");
   if (/Catalog/i.test(type)) return search("/api/catalog/catalogs/search");
@@ -98,8 +108,11 @@ const values = ref<Record<string, string[]>>({});
 const chips = ref<Record<string, { id: string }[]>>({});
 const toggles = ref<Record<string, boolean>>({});
 
-// "OrderSelectedStoreScope" -> "Order Selected Store Scope"
-const label = (type: string) => type.replace(/([a-z])([A-Z])/g, "$1 $2");
+// A translated name when there is one, otherwise "OrderSelectedStoreScope" -> "Order Selected Store Scope"
+const label = (type: string) => {
+  const key = `PLATFORM.SECURITY.ROLE.SCOPE_TYPES.${type}`;
+  return te(key) ? t(key) : type.replace(/([a-z])([A-Z])/g, "$1 $2");
+};
 
 const { loading, action: load } = useAsync(async () => {
   const assigned = bladeOptions.value?.assigned ?? [];

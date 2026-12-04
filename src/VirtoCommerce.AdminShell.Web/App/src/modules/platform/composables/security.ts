@@ -16,6 +16,30 @@ export function ensureSucceeded(result?: { succeeded?: boolean; errors?: (string
   }
 }
 
+/**
+ * Awaits a security API call and, when the platform refuses it (403 with a SecurityResult, e.g. a role outside the
+ * scope of platform:security:update:role), throws the platform's reasons instead of the client's generic error.
+ */
+export async function securityCall<T>(request: Promise<T>): Promise<T> {
+  try {
+    return await request;
+  } catch (error) {
+    throw refusalOf(error) ?? error;
+  }
+}
+
+function refusalOf(error: unknown): Error | undefined {
+  const response = (error as { response?: unknown } | null)?.response;
+  if (typeof response !== "string" || !response) return undefined;
+  try {
+    const body = JSON.parse(response) as { errors?: (string | { description?: string })[] };
+    const reasons = (body?.errors ?? []).map((e) => (typeof e === "string" ? e : e?.description)).filter(Boolean);
+    return reasons.length ? new Error(reasons.join("\n")) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** The password policy check legacy runs while typing (validateuserpassword); a newer check wins over a slower older one. */
 export function usePasswordCheck(userName: () => string | undefined, password: Ref<string>) {
   const { getApiClient } = useApiClient(SecurityClient);
@@ -55,6 +79,44 @@ export function registeredPermissions(client: SecurityClient, locale = currentLo
     catalog.catch(() => permissionCatalogs.delete(locale));
   }
   return catalog;
+}
+
+/** Whether the signed-in user may assign or remove a role for users of the given account types. */
+export type RoleAssignmentPolicy = (roleName: string | undefined, accountTypes: (string | undefined)[]) => boolean;
+
+const ROLE_ASSIGNMENT_PERMISSION = "platform:security:update:role";
+
+/**
+ * Reads the scopes of platform:security:update:role from the signed-in user's own roles (the platform checks the same
+ * rules on save): RoleScope - only these roles (by name), AccountTypeScope - only for users of these account types.
+ * A role is allowed when one grant of the permission allows it for every account type involved.
+ */
+export async function loadRoleAssignmentPolicy(client: SecurityClient): Promise<RoleAssignmentPolicy> {
+  const allowAll: RoleAssignmentPolicy = () => true;
+  try {
+    const current = await client.getCurrentUser();
+    if (current.isAdministrator) return allowAll;
+    const user = await client.getUserByName(current.userName!);
+    const grants = (user.roles ?? [])
+      .flatMap((role) => role.permissions ?? [])
+      .filter((permission) => permission.name === ROLE_ASSIGNMENT_PERMISSION);
+    const values = (permission: Permission, type: string) =>
+      (permission.assignedScopes ?? []).filter((s) => s.type?.toLowerCase() === type.toLowerCase()).map((s) => (s.scope ?? "").toLowerCase());
+
+    return (roleName, accountTypes) => {
+      const role = (roleName ?? "").toLowerCase();
+      const types = accountTypes.filter((x): x is string => !!x).map((x) => x.toLowerCase());
+      const required = types.length ? types : ["customer"];
+      return grants.some((grant) => {
+        const roles = values(grant, "RoleScope");
+        const accountTypeScopes = values(grant, "AccountTypeScope");
+        return (!roles.length || roles.includes(role)) && (!accountTypeScopes.length || required.every((t) => accountTypeScopes.includes(t)));
+      });
+    };
+  } catch {
+    // Without the details, offer every role: the platform still refuses what is not allowed
+    return allowAll;
+  }
 }
 
 /** Account types, statuses and roles for the user list filters and the user form (legacy reads the same settings). */

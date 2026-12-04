@@ -47,7 +47,7 @@ import { registeredPermissions, type CatalogPermission } from "../../composables
 defineBlade({
   url: "/permissions",
   name: "PlatformSecurityPermissionPicker",
-  permissions: ["platform:security:update"],
+  permissions: ["platform:security:roles:create", "platform:security:roles:update"],
 });
 
 type Row = CatalogPermission & { id: string };
