@@ -34,6 +34,8 @@
             <VcColumn
               id="name"
               :title="$t('PLATFORM.SECURITY.ROLE.PERMISSION')"
+              :line-clamp="0"
+              min-width="160px"
               sortable
               always-visible
             >
