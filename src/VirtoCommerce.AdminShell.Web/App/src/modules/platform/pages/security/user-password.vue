@@ -32,6 +32,7 @@ import { VcBlade, VcContainer, VcForm, VcInput, VcSwitch } from "@vc-shell/frame
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { ensureSucceeded, securityCall, usePasswordCheck } from "../../composables/security";
+import { decodeBladeParam } from "../../composables/bladeParam";
 
 defineBlade({
   url: "/password",
@@ -40,7 +41,9 @@ defineBlade({
 });
 
 const { t } = useI18n({ useScope: "global" });
-const { param, closeSelf, callParent } = useBlade();
+const { param: rawParam, closeSelf, callParent } = useBlade();
+// the user name, also when the blade was opened from the address
+const param = computed(() => decodeBladeParam(rawParam.value));
 const { getApiClient } = useApiClient(SecurityClient);
 
 const newPassword = ref("");

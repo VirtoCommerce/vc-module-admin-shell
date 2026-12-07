@@ -52,6 +52,7 @@ import { VcBlade, VcContainer, VcForm, VcMultivalue, VcSelect, VcSwitch } from "
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { api } from "../../api";
+import { decodeBladeParam } from "../../composables/bladeParam";
 
 defineBlade({
   url: "/scopes",
@@ -65,7 +66,9 @@ interface NamedEntity {
 }
 
 const { t, te } = useI18n({ useScope: "global" });
-const { param, options: bladeOptions, callParent, closeSelf } = useBlade<{ available: PermissionScope[]; assigned: PermissionScope[] }>();
+const { param: rawParam, options: bladeOptions, callParent, closeSelf } = useBlade<{ available: PermissionScope[]; assigned: PermissionScope[] }>();
+// the permission name, also when the blade was opened from the address
+const param = computed(() => decodeBladeParam(rawParam.value));
 
 const search = (url: string, body: Record<string, unknown> = {}) => () =>
   api<{ results?: NamedEntity[] }>("POST", url, { take: 1000, sort: "name", ...body }).then((r) => r.results ?? []);

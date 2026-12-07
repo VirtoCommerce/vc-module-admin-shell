@@ -82,6 +82,7 @@ import { useI18n } from "vue-i18n";
 import { saveResetItems, usePlatformBladeForm } from "../../composables/blade";
 import { ensureSucceeded, registeredPermissions, securityCall, type CatalogPermission } from "../../composables/security";
 import PermissionName from "../../components/permission-name.vue";
+import { decodeBladeParam } from "../../composables/bladeParam";
 
 defineBlade({
   url: "/role",
@@ -98,7 +99,9 @@ interface PermissionRow {
 }
 
 const { t } = useI18n({ useScope: "global" });
-const { param, openBlade, closeSelf, replaceWith, callParent, exposeToChildren } = useBlade();
+const { param: rawParam, openBlade, closeSelf, replaceWith, callParent, exposeToChildren } = useBlade();
+// the role name, also when the blade was opened from the address
+const param = computed(() => decodeBladeParam(rawParam.value));
 const { hasAccess } = usePermissions();
 const { showConfirmation } = usePopup();
 const { getApiClient } = useApiClient(SecurityClient);

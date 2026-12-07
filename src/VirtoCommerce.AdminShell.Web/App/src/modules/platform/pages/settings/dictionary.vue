@@ -36,6 +36,7 @@ import { useI18n } from "vue-i18n";
 import { saveResetItems, usePlatformBladeForm } from "../../composables/blade";
 import { settingTitle, useSettingsStore } from "../../composables/settings";
 import DictionaryEditor, { sameAlias, type DictionaryRow as Row } from "../../components/dictionary-editor.vue";
+import { decodeBladeParam } from "../../composables/bladeParam";
 
 defineBlade({
   url: "/dictionary",
@@ -44,7 +45,9 @@ defineBlade({
 });
 
 const { t } = useI18n({ useScope: "global" });
-const { param, callParent } = useBlade();
+const { param: rawParam, callParent } = useBlade();
+// the setting name, also when the blade was opened from the address
+const param = computed(() => decodeBladeParam(rawParam.value));
 const { hasAccess } = usePermissions();
 const { showConfirmation } = usePopup();
 const store = useSettingsStore();
