@@ -9,9 +9,9 @@ import {
   type Role,
 } from "@vc-shell/framework";
 import { api, currentLocale, platformTranslations } from "../api";
-import { allowAllRoles, roleAssignmentPolicy, type RoleAssignmentPolicy } from "./roleAssignment";
+import { allowAll, type UserManagementOptions } from "./userManagement";
 
-export type { RoleAssignmentPolicy } from "./roleAssignment";
+export type { UserManagementOptions } from "./userManagement";
 
 export interface Option {
   id: string;
@@ -104,19 +104,15 @@ export function registeredPermissions(client: SecurityClient, locale = currentLo
 }
 
 /**
- * The role assignment policy of the signed-in user, from the permissions of its own roles: see roleAssignmentPolicy.
+ * Whether the signed-in user may manage the account of a user and which roles it may assign: the platform's answer
+ * (GET api/platform/security/usermanagementoptions). userId: none for a new user; accountType: the type the form gives the
+ * user, none to keep the stored one. Without the answer everything is offered: the platform still checks on save.
  */
-export async function loadRoleAssignmentPolicy(client: SecurityClient): Promise<RoleAssignmentPolicy> {
-  try {
-    const current = await client.getCurrentUser();
-    if (current.isAdministrator) return allowAllRoles;
-    const user = await client.getUserByName(current.userName!);
-    const permissions: Permission[] = (user.roles ?? []).flatMap((role) => role.permissions ?? []);
-    return roleAssignmentPolicy(permissions);
-  } catch {
-    // Without the details, offer every role: the platform still refuses what is not allowed
-    return allowAllRoles;
-  }
+export function loadUserManagementOptions(userId?: string, accountType?: string | null): Promise<UserManagementOptions> {
+  const query = new URLSearchParams();
+  if (userId) query.set("userId", userId);
+  if (accountType) query.set("accountType", accountType);
+  return api<UserManagementOptions>("GET", `/api/platform/security/usermanagementoptions?${query}`).catch(() => allowAll);
 }
 
 /** GET api/platform/security/accountoptions (platform:security:read). */

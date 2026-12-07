@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "Turvallisuus",
       "SECTION": "Osio",
+      "NO_PERMISSION": "Sinulla ei ole oikeutta tähän toimintoon.",
       "USERS": {
         "TITLE": "Käyttäjät",
         "EMPTY": "Käyttäjiä ei löytynyt",

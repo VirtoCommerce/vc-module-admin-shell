@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "Sikkerhet",
       "SECTION": "Seksjon",
+      "NO_PERMISSION": "Du har ikke tillatelse til denne handlingen.",
       "USERS": {
         "TITLE": "Brukere",
         "EMPTY": "Fant ingen brukere",

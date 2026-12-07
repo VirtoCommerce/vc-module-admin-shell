@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "Säkerhet",
       "SECTION": "Avsnitt",
+      "NO_PERMISSION": "Du har inte behörighet för den här åtgärden.",
       "USERS": {
         "TITLE": "Användare",
         "EMPTY": "Inga användare hittades",

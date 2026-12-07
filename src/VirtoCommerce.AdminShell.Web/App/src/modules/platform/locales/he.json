@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "אבטחה",
       "SECTION": "מקטע",
+      "NO_PERMISSION": "אין לך הרשאה לפעולה זו.",
       "USERS": {
         "TITLE": "משתמשים",
         "EMPTY": "לא נמצאו משתמשים",

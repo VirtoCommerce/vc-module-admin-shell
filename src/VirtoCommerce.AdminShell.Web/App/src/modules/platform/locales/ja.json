@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "セキュリティ",
       "SECTION": "セクション",
+      "NO_PERMISSION": "この操作を行う権限がありません。",
       "USERS": {
         "TITLE": "ユーザー",
         "EMPTY": "ユーザーが見つかりません",

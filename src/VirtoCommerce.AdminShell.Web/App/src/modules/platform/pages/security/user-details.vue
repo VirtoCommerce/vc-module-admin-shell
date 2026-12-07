@@ -192,7 +192,6 @@ import {
   useLoading,
   usePermissions,
   usePopup,
-  useUser,
   type ApplicationUser,
   type IBladeToolbar,
 } from "@vc-shell/framework";
@@ -208,20 +207,19 @@ import {
   VcSelect,
   VcSwitch,
 } from "@vc-shell/framework/ui";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { saveResetItems, usePlatformBladeForm } from "../../composables/blade";
 import { modules } from "../../../../shell/modules";
 import { api } from "../../api";
 import {
   ensureSucceeded,
-  loadRoleAssignmentPolicy,
+  loadUserManagementOptions,
   securityCall,
   usePasswordCheck,
   useSecurityLookups,
-  type RoleAssignmentPolicy,
 } from "../../composables/security";
-import { canManageAccount, type RoleLike } from "../../composables/roleAssignment";
+import { allowAll, isAssignable, isRefusal, type UserManagementOptions } from "../../composables/userManagement";
 
 defineBlade({
   url: "/user",
@@ -232,7 +230,6 @@ defineBlade({
 const { t } = useI18n({ useScope: "global" });
 const { param, openBlade, closeSelf, replaceWith, callParent, exposeToChildren } = useBlade();
 const { hasAccess } = usePermissions();
-const { user: currentUser, isAdministrator: isCurrentUserAdministrator } = useUser();
 const { showConfirmation } = usePopup();
 const { getApiClient } = useApiClient(SecurityClient);
 const lookups = useSecurityLookups();
@@ -240,11 +237,8 @@ const lookups = useSecurityLookups();
 const isNew = computed(() => !param.value);
 const item = ref<ApplicationUser>({ roles: [] });
 const locked = ref(false);
-// whether the account is an administrator in storage (the switch may change it before saving)
-const storedIsAdministrator = ref(false);
-const storedUserType = ref<string>();
-const storedUserName = ref<string>();
-const canAssignRole = ref<RoleAssignmentPolicy>(() => true);
+// what the signed-in user may do with this account and its roles, as the platform checks it on save
+const managementOptions = ref<UserManagementOptions>(allowAll);
 const passwordChangeEnabled = ref(false);
 const passwordLogin = ref(true);
 const apiKeyCount = ref(0);
@@ -260,28 +254,7 @@ const realDate = (date?: Date) => (date && new Date(date).getFullYear() > 1900 ?
 // hasAccess is true for an administrator too
 const canManageAdministrators = computed(() => hasAccess("platform:security:update:administrator"));
 
-// Another user's account is changed (saved, locked, its password set, deleted) only when the signed-in user could grant
-// all of its access: every role it has, an administrator account only with platform:security:update:administrator. The
-// platform checks the same and refuses the rest.
-const storedRoles = ref<RoleLike[]>([]);
-const canManageTarget = computed(
-  () =>
-    isNew.value ||
-    canManageAccount(
-      {
-        isAdministrator: !!isCurrentUserAdministrator.value,
-        userName: currentUser.value?.userName ?? undefined,
-        canManageAdministrators: canManageAdministrators.value,
-        canAssignRole: canAssignRole.value,
-      },
-      {
-        userName: storedUserName.value,
-        isAdministrator: storedIsAdministrator.value,
-        userType: storedUserType.value,
-        roles: storedRoles.value,
-      },
-    ),
-);
+const canManageTarget = computed(() => isNew.value || managementOptions.value.canManage !== false);
 
 // The profile (name, email, status, administrator switch) is edited only by a user who may save it
 const canEditProfile = computed(() =>
@@ -302,7 +275,7 @@ const accountTypeOptions = computed(() =>
 const roleOptions = computed(() =>
   lookups.roles.value.filter(
     (role) =>
-      canAssignRole.value(role, [storedUserType.value, item.value.userType]) ||
+      isAssignable(managementOptions.value, role.name) ||
       (item.value.roles ?? []).some((assigned) => assigned.id === role.id),
   ),
 );
@@ -335,8 +308,7 @@ const form = usePlatformBladeForm({
 
 const { loading: loadLoading, action: load } = useAsync(async () => {
   const client = await getApiClient();
-  const [policy] = await Promise.all([loadRoleAssignmentPolicy(client), lookups.load()]);
-  canAssignRole.value = policy;
+  await lookups.load();
   if (isNew.value) {
     const creatable = lookups.creatableAccountTypes.value.map((x) => x.id);
     const defaultType = lookups.defaultAccountType.value;
@@ -345,20 +317,19 @@ const { loading: loadLoading, action: load } = useAsync(async () => {
       userType: defaultType && creatable.includes(defaultType) ? defaultType : (creatable[0] ?? defaultType),
       status: lookups.defaultAccountStatus.value,
     };
+    managementOptions.value = await loadUserManagementOptions(undefined, item.value.userType);
     form.setBaseline();
     return;
   }
   const user = await client.getUserById(param.value!);
-  const [changeEnabled, loginTypes] = await Promise.all([
+  const [changeEnabled, loginTypes, options] = await Promise.all([
     client.passwordChangeEnabled(),
     client.getLoginTypes(),
+    loadUserManagementOptions(user.id),
     refreshAccount(user.id!),
   ]);
   item.value = user;
-  storedUserName.value = user.userName;
-  storedRoles.value = user.roles ?? [];
-  storedIsAdministrator.value = !!user.isAdministrator;
-  storedUserType.value = user.userType;
+  managementOptions.value = options;
   // typed as UserLockedResult but the endpoint returns { enabled }
   passwordChangeEnabled.value = !!(changeEnabled as { enabled?: boolean }).enabled;
   passwordLogin.value = (loginTypes ?? []).some((x) => x.authenticationType === "Password" && x.enabled);
@@ -378,6 +349,15 @@ async function refreshAccount(userId = item.value.id!) {
   sessionCount.value = sessions.totalCount ?? 0;
 }
 
+// The roles offered follow the account type chosen in the form: the platform answers for the stored type and the new one
+watch(
+  () => item.value.userType,
+  async (accountType, previous) => {
+    if (previous === undefined || accountType === previous) return;
+    managementOptions.value = await loadUserManagementOptions(isNew.value ? undefined : item.value.id, accountType);
+  },
+);
+
 // unsaved edits here survive an action or a child blade's change (API keys, sessions, password): only its result is re-read
 const reload = () => (form.isModified.value ? refreshAccount() : load());
 
@@ -395,8 +375,8 @@ const { loading: saveLoading, action: save } = useAsync(async () => {
   try {
     ensureSucceeded(await securityCall(client.update(item.value)));
   } catch (error) {
-    // nothing was saved: show what is stored, not the refused edits
-    await load();
+    // a refusal: show what is stored; any other error (validation, network) keeps the edits for another try
+    if (isRefusal(error)) await load();
     throw error;
   }
   notification.success(t("PLATFORM.COMMON.SAVED"));

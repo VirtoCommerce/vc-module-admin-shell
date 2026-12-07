@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "安全",
       "SECTION": "分区",
+      "NO_PERMISSION": "您没有执行此操作的权限。",
       "USERS": {
         "TITLE": "用户",
         "EMPTY": "未找到用户",
