@@ -36,7 +36,9 @@
               :title="$t('PLATFORM.SECURITY.ROLE.PERMISSION')"
               sortable
               always-visible
-            />
+            >
+              <template #body="{ data }"><PermissionName :name="data.name" /></template>
+            </VcColumn>
             <VcColumn
               id="description"
               :title="$t('PLATFORM.SECURITY.ROLES.DESCRIPTION')"
@@ -77,6 +79,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { saveResetItems, usePlatformBladeForm } from "../../composables/blade";
 import { ensureSucceeded, registeredPermissions, securityCall, type CatalogPermission } from "../../composables/security";
+import PermissionName from "../../components/permission-name.vue";
 
 defineBlade({
   url: "/role",

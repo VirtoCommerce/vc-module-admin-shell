@@ -14,6 +14,7 @@
             <VcInput
               v-model="item.userName"
               :label="$t('PLATFORM.SECURITY.USERS.USER_NAME')"
+              :disabled="!canEditProfile"
               required
               :error-message="item.userName ? undefined : $t('PLATFORM.COMMON.REQUIRED')"
             />
@@ -23,6 +24,7 @@
               v-model="item.email"
               type="email"
               :label="$t('PLATFORM.SECURITY.USERS.EMAIL')"
+              :disabled="!canEditProfile"
             />
           </VcCol>
         </VcRow>
@@ -31,7 +33,7 @@
             <VcSelect
               v-model="item.userType"
               :label="$t('PLATFORM.SECURITY.USERS.ACCOUNT_TYPE')"
-              :options="lookups.accountTypes.value"
+              :options="accountTypeOptions"
               :clearable="false"
               :disabled="!isNew && (!canManageTarget || !hasAccess('platform:security:update:accounttype'))"
             />
@@ -40,7 +42,8 @@
             <VcSelect
               v-model="item.status"
               :label="$t('PLATFORM.SECURITY.USERS.STATUS')"
-              :options="lookups.accountStatuses.value"
+              :options="withCurrent(lookups.accountStatuses.value, item.status)"
+              :disabled="!canEditProfile"
             />
           </VcCol>
         </VcRow>
@@ -55,11 +58,12 @@
           searchable
         />
         <VcRow class="tw-gap-4">
-          <!-- full access: only an administrator or platform:security:update:administrator may see and grant it -->
-          <VcCol v-if="isCurrentUserAdministrator || hasAccess('platform:security:update:administrator')">
+          <!-- full access: only administrators and users with platform:security:update:administrator may see and grant it -->
+          <VcCol v-if="canManageAdministrators">
             <VcSwitch
               v-model="item.isAdministrator"
               :label="$t('PLATFORM.SECURITY.USER.ADMINISTRATOR')"
+              :disabled="!canEditProfile"
             />
           </VcCol>
           <VcCol v-if="!isNew">
@@ -217,7 +221,7 @@ import {
   useSecurityLookups,
   type RoleAssignmentPolicy,
 } from "../../composables/security";
-import { canManageAccount } from "../../composables/roleAssignment";
+import { canManageAccount, type RoleLike } from "../../composables/roleAssignment";
 
 defineBlade({
   url: "/user",
@@ -253,10 +257,13 @@ const title = computed(() => (isNew.value ? t("PLATFORM.SECURITY.USER.NEW_TITLE"
 // seeded accounts carry DateTime.MinValue
 const realDate = (date?: Date) => (date && new Date(date).getFullYear() > 1900 ? date : undefined);
 
+// hasAccess is true for an administrator too
+const canManageAdministrators = computed(() => hasAccess("platform:security:update:administrator"));
+
 // Another user's account is changed (saved, locked, its password set, deleted) only when the signed-in user could grant
-// all of its access: every role it has (platform:security:update:role scopes), an administrator account only with
-// platform:security:update:administrator. The platform checks the same and refuses the rest.
-const storedRoleNames = ref<(string | undefined)[]>([]);
+// all of its access: every role it has, an administrator account only with platform:security:update:administrator. The
+// platform checks the same and refuses the rest.
+const storedRoles = ref<RoleLike[]>([]);
 const canManageTarget = computed(
   () =>
     isNew.value ||
@@ -264,23 +271,38 @@ const canManageTarget = computed(
       {
         isAdministrator: !!isCurrentUserAdministrator.value,
         userName: currentUser.value?.userName ?? undefined,
-        canManageAdministrators: hasAccess("platform:security:update:administrator"),
+        canManageAdministrators: canManageAdministrators.value,
         canAssignRole: canAssignRole.value,
       },
       {
         userName: storedUserName.value,
         isAdministrator: storedIsAdministrator.value,
         userType: storedUserType.value,
-        roleNames: storedRoleNames.value,
+        roles: storedRoles.value,
       },
     ),
+);
+
+// The profile (name, email, status, administrator switch) is edited only by a user who may save it
+const canEditProfile = computed(() =>
+  isNew.value ? hasAccess("platform:security:create") : canManageTarget.value && hasAccess("platform:security:update"),
+);
+
+// A value the options don't list (or no options: the account options could not be read) is still shown
+function withCurrent(options: { id: string; title: string }[], value?: string | null) {
+  return value && !options.some((x) => x.id === value) ? [...options, { id: value, title: value }] : options;
+}
+
+// A new user gets only the account types the signed-in user may create users of
+const accountTypeOptions = computed(() =>
+  isNew.value ? lookups.creatableAccountTypes.value : withCurrent(lookups.accountTypes.value, item.value.userType),
 );
 
 // The roles offered: those the signed-in user may assign to this account, and the ones it already has
 const roleOptions = computed(() =>
   lookups.roles.value.filter(
     (role) =>
-      canAssignRole.value(role.name, [storedUserType.value, item.value.userType]) ||
+      canAssignRole.value(role, [storedUserType.value, item.value.userType]) ||
       (item.value.roles ?? []).some((assigned) => assigned.id === role.id),
   ),
 );
@@ -316,9 +338,11 @@ const { loading: loadLoading, action: load } = useAsync(async () => {
   const [policy] = await Promise.all([loadRoleAssignmentPolicy(client), lookups.load()]);
   canAssignRole.value = policy;
   if (isNew.value) {
+    const creatable = lookups.creatableAccountTypes.value.map((x) => x.id);
+    const defaultType = lookups.defaultAccountType.value;
     item.value = {
       roles: [],
-      userType: lookups.defaultAccountType.value ?? "Manager",
+      userType: defaultType && creatable.includes(defaultType) ? defaultType : (creatable[0] ?? defaultType),
       status: lookups.defaultAccountStatus.value,
     };
     form.setBaseline();
@@ -332,7 +356,7 @@ const { loading: loadLoading, action: load } = useAsync(async () => {
   ]);
   item.value = user;
   storedUserName.value = user.userName;
-  storedRoleNames.value = (user.roles ?? []).map((role) => role.name);
+  storedRoles.value = user.roles ?? [];
   storedIsAdministrator.value = !!user.isAdministrator;
   storedUserType.value = user.userType;
   // typed as UserLockedResult but the endpoint returns { enabled }
@@ -368,7 +392,13 @@ const { loading: saveLoading, action: save } = useAsync(async () => {
     await replaceWith({ name: "PlatformSecurityUserDetails", param: created.id });
     return;
   }
-  ensureSucceeded(await securityCall(client.update(item.value)));
+  try {
+    ensureSucceeded(await securityCall(client.update(item.value)));
+  } catch (error) {
+    // nothing was saved: show what is stored, not the refused edits
+    await load();
+    throw error;
+  }
   notification.success(t("PLATFORM.COMMON.SAVED"));
   await load();
 });

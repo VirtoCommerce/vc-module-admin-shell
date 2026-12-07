@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "Security",
       "SECTION": "Section",
+      "NO_PERMISSION": "You do not have the permission for this action.",
       "USERS": {
         "TITLE": "Users",
         "EMPTY": "No users found",

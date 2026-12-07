@@ -78,7 +78,6 @@ const TOGGLES = new Set([
   "TaskToMyOrganizationScope",
 ]);
 
-// Role assignment (platform:security:update:role): roles by name, as the platform keeps user roles; account types
 const roleNames = () =>
   api<{ results?: { name?: string }[] }>("POST", "/api/platform/security/roles/search", { take: 1000, sort: "name" }).then((r) =>
     (r.results ?? []).filter((x) => x.name).map((x) => ({ id: x.name!, name: x.name! })),
