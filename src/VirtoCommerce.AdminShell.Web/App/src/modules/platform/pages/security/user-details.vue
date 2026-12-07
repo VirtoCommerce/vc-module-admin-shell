@@ -33,7 +33,7 @@
               :label="$t('PLATFORM.SECURITY.USERS.ACCOUNT_TYPE')"
               :options="lookups.accountTypes.value"
               :clearable="false"
-              :disabled="!isNew && !hasAccess('platform:security:update:accounttype')"
+              :disabled="!isNew && (!canManageTarget || !hasAccess('platform:security:update:accounttype'))"
             />
           </VcCol>
           <VcCol>
@@ -48,7 +48,7 @@
           v-model="roleIds"
           :label="$t('PLATFORM.SECURITY.USER.ROLES')"
           :options="roleOptions"
-          :disabled="!hasAccess('platform:security:update:role')"
+          :disabled="!canManageTarget || !hasAccess('platform:security:update:role')"
           option-value="id"
           option-label="name"
           multiple
@@ -89,7 +89,11 @@
                 type="password"
                 autocomplete="new-password"
                 :label="$t('PLATFORM.SECURITY.USER.PASSWORD_REPEAT')"
-                :error-message="passwordRepeat && passwordRepeat !== password ? $t('PLATFORM.SECURITY.USER.PASSWORD_MISMATCH') : undefined"
+                :error-message="
+                  passwordRepeat && passwordRepeat !== password
+                    ? $t('PLATFORM.SECURITY.USER.PASSWORD_MISMATCH')
+                    : undefined
+                "
               />
             </VcCol>
           </VcRow>
@@ -213,6 +217,7 @@ import {
   useSecurityLookups,
   type RoleAssignmentPolicy,
 } from "../../composables/security";
+import { canManageAccount } from "../../composables/roleAssignment";
 
 defineBlade({
   url: "/user",
@@ -223,7 +228,7 @@ defineBlade({
 const { t } = useI18n({ useScope: "global" });
 const { param, openBlade, closeSelf, replaceWith, callParent, exposeToChildren } = useBlade();
 const { hasAccess } = usePermissions();
-const { isAdministrator: isCurrentUserAdministrator } = useUser();
+const { user: currentUser, isAdministrator: isCurrentUserAdministrator } = useUser();
 const { showConfirmation } = usePopup();
 const { getApiClient } = useApiClient(SecurityClient);
 const lookups = useSecurityLookups();
@@ -234,6 +239,7 @@ const locked = ref(false);
 // whether the account is an administrator in storage (the switch may change it before saving)
 const storedIsAdministrator = ref(false);
 const storedUserType = ref<string>();
+const storedUserName = ref<string>();
 const canAssignRole = ref<RoleAssignmentPolicy>(() => true);
 const passwordChangeEnabled = ref(false);
 const passwordLogin = ref(true);
@@ -243,12 +249,32 @@ const password = ref("");
 const passwordRepeat = ref("");
 const { errors: passwordErrors, check: checkPassword } = usePasswordCheck(() => item.value.userName, password);
 
-const title = computed(() => (isNew.value ? t("PLATFORM.SECURITY.USER.NEW_TITLE") : item.value.userName ?? ""));
+const title = computed(() => (isNew.value ? t("PLATFORM.SECURITY.USER.NEW_TITLE") : (item.value.userName ?? "")));
 // seeded accounts carry DateTime.MinValue
 const realDate = (date?: Date) => (date && new Date(date).getFullYear() > 1900 ? date : undefined);
 
-// An administrator account is changed (saved, locked, its password set, deleted) only with platform:security:update:administrator
-const canManageTarget = computed(() => !storedIsAdministrator.value || hasAccess("platform:security:update:administrator"));
+// Another user's account is changed (saved, locked, its password set, deleted) only when the signed-in user could grant
+// all of its access: every role it has (platform:security:update:role scopes), an administrator account only with
+// platform:security:update:administrator. The platform checks the same and refuses the rest.
+const storedRoleNames = ref<(string | undefined)[]>([]);
+const canManageTarget = computed(
+  () =>
+    isNew.value ||
+    canManageAccount(
+      {
+        isAdministrator: !!isCurrentUserAdministrator.value,
+        userName: currentUser.value?.userName ?? undefined,
+        canManageAdministrators: hasAccess("platform:security:update:administrator"),
+        canAssignRole: canAssignRole.value,
+      },
+      {
+        userName: storedUserName.value,
+        isAdministrator: storedIsAdministrator.value,
+        userType: storedUserType.value,
+        roleNames: storedRoleNames.value,
+      },
+    ),
+);
 
 // The roles offered: those the signed-in user may assign to this account, and the ones it already has
 const roleOptions = computed(() =>
@@ -263,18 +289,25 @@ const roleOptions = computed(() =>
 const roleIds = computed({
   get: () => (item.value.roles ?? []).map((r) => r.id!),
   set: (ids: string[]) => {
-    item.value.roles = ids.map((id) => item.value.roles?.find((r) => r.id === id) ?? lookups.roles.value.find((r) => r.id === id)!);
+    item.value.roles = ids.map(
+      (id) => item.value.roles?.find((r) => r.id === id) ?? lookups.roles.value.find((r) => r.id === id)!,
+    );
   },
 });
 
 const valid = computed(
-  () => !!item.value.userName && (!isNew.value || ((!password.value || !passwordErrors.value) && password.value === passwordRepeat.value)),
+  () =>
+    !!item.value.userName &&
+    (!isNew.value || ((!password.value || !passwordErrors.value) && password.value === passwordRepeat.value)),
 );
 
 const form = usePlatformBladeForm({
   data: item,
   canSaveOverride: computed(
-    () => valid.value && canManageTarget.value && hasAccess(isNew.value ? "platform:security:create" : "platform:security:update"),
+    () =>
+      valid.value &&
+      canManageTarget.value &&
+      hasAccess(isNew.value ? "platform:security:create" : "platform:security:update"),
   ),
 });
 
@@ -283,7 +316,11 @@ const { loading: loadLoading, action: load } = useAsync(async () => {
   const [policy] = await Promise.all([loadRoleAssignmentPolicy(client), lookups.load()]);
   canAssignRole.value = policy;
   if (isNew.value) {
-    item.value = { roles: [], userType: lookups.defaultAccountType.value ?? "Manager", status: lookups.defaultAccountStatus.value };
+    item.value = {
+      roles: [],
+      userType: lookups.defaultAccountType.value ?? "Manager",
+      status: lookups.defaultAccountStatus.value,
+    };
     form.setBaseline();
     return;
   }
@@ -294,6 +331,8 @@ const { loading: loadLoading, action: load } = useAsync(async () => {
     refreshAccount(user.id!),
   ]);
   item.value = user;
+  storedUserName.value = user.userName;
+  storedRoleNames.value = (user.roles ?? []).map((role) => role.name);
   storedIsAdministrator.value = !!user.isAdministrator;
   storedUserType.value = user.userType;
   // typed as UserLockedResult but the endpoint returns { enabled }
@@ -370,7 +409,9 @@ const toolbar = computed<IBladeToolbar[]>(() =>
           isVisible: computed(() => !locked.value && canManageTarget.value),
           async clickHandler() {
             if (await showConfirmation(t("PLATFORM.SECURITY.USER.LOCK_CONFIRM", { name: item.value.userName }))) {
-              await run(async () => ensureSucceeded(await securityCall((await getApiClient()).lockUser(item.value.id!))));
+              await run(async () =>
+                ensureSucceeded(await securityCall((await getApiClient()).lockUser(item.value.id!))),
+              );
             }
           },
         },
@@ -380,7 +421,8 @@ const toolbar = computed<IBladeToolbar[]>(() =>
           icon: "lucide-lock-open",
           permissions: ["platform:security:update"],
           isVisible: computed(() => locked.value && canManageTarget.value),
-          clickHandler: () => run(async () => ensureSucceeded(await securityCall((await getApiClient()).unlockUser(item.value.id!)))),
+          clickHandler: () =>
+            run(async () => ensureSucceeded(await securityCall((await getApiClient()).unlockUser(item.value.id!)))),
         },
         {
           id: "verify",
@@ -413,7 +455,11 @@ const toolbar = computed<IBladeToolbar[]>(() =>
           async clickHandler() {
             if (await showConfirmation(t("PLATFORM.SECURITY.USERS.DELETE_CONFIRM", { count: 1 }))) {
               // as the users list does: a refused delete (succeeded=false) shows its error and leaves the blade open
-              ensureSucceeded((await securityCall((await getApiClient()).delete([item.value.userName!]))) as unknown as { succeeded?: boolean });
+              ensureSucceeded(
+                (await securityCall((await getApiClient()).delete([item.value.userName!]))) as unknown as {
+                  succeeded?: boolean;
+                },
+              );
               await callParent("reload");
               await closeSelf({ force: true });
             }
@@ -447,7 +493,12 @@ useBladeWidgets([
     title: "PLATFORM.SECURITY.APIKEYS.TITLE",
     badge: computed(() => apiKeyCount.value),
     isVisible: computed(() => !isNew.value),
-    onClick: () => openBlade({ name: "PlatformSecurityUserApiKeys", param: item.value.id, options: { userName: item.value.userName } }),
+    onClick: () =>
+      openBlade({
+        name: "PlatformSecurityUserApiKeys",
+        param: item.value.id,
+        options: { userName: item.value.userName },
+      }),
   },
   {
     id: "PlatformUserSessions",
@@ -462,14 +513,23 @@ useBladeWidgets([
     icon: "lucide-history",
     title: "PLATFORM.SECURITY.CHANGES.TITLE",
     isVisible: computed(() => !isNew.value),
-    onClick: () => openBlade({ name: "PlatformSecurityUserChanges", param: item.value.id, options: { userName: item.value.userName } }),
+    onClick: () =>
+      openBlade({
+        name: "PlatformSecurityUserChanges",
+        param: item.value.id,
+        options: { userName: item.value.userName },
+      }),
   },
   {
     id: "PlatformUserSignInLog",
     icon: "lucide-log-in",
     title: "PLATFORM.SECURITY.SIGNIN.TITLE",
     isVisible: computed(() => !isNew.value && hasAccess("platform:security:sign_in_log:read")),
-    onClick: () => openBlade({ name: "PlatformSecuritySignInLog", options: { userId: item.value.id, userName: item.value.userName } }),
+    onClick: () =>
+      openBlade({
+        name: "PlatformSecuritySignInLog",
+        options: { userId: item.value.id, userName: item.value.userName },
+      }),
   },
 ]);
 
@@ -480,4 +540,3 @@ onMounted(() => load());
 
 exposeToChildren({ reload });
 </script>
-

@@ -1,24 +1,31 @@
 import { ref, type Ref } from "vue";
 import { SecurityClient, useApiClient, useLatestRequest, type Permission, type Role } from "@vc-shell/framework";
 import { api, currentLocale, platformTranslations, settingValues } from "../api";
+import { allowAllRoles, roleAssignmentPolicy, type RoleAssignmentPolicy } from "./roleAssignment";
+
+export type { RoleAssignmentPolicy } from "./roleAssignment";
 
 export interface Option {
   id: string;
   title: string;
 }
 
-const toOptions = (values?: unknown[] | null): Option[] => (values ?? []).map((x) => ({ id: String(x), title: String(x) }));
+const toOptions = (values?: unknown[] | null): Option[] =>
+  (values ?? []).map((x) => ({ id: String(x), title: String(x) }));
 
 /** Throws the identity errors of a SecurityResult / IdentityResult that didn't succeed. */
 export function ensureSucceeded(result?: { succeeded?: boolean; errors?: (string | { description?: string })[] }) {
   if (result && result.succeeded === false) {
-    throw new Error((result.errors ?? []).map((e) => (typeof e === "string" ? e : e.description)).join("\n") || "Failed");
+    throw new Error(
+      (result.errors ?? []).map((e) => (typeof e === "string" ? e : e.description)).join("\n") || "Failed",
+    );
   }
 }
 
 /**
- * Awaits a security API call and, when the platform refuses it (403 with a SecurityResult, e.g. a role outside the
- * scope of platform:security:update:role), throws the platform's reasons instead of the client's generic error.
+ * Awaits a security API call and, when it fails with a body that lists errors (the platform's SecurityResult or
+ * IdentityResult: a 403 for a role outside the scope of platform:security:update:role, a 400 for a reserved role name),
+ * throws those reasons instead of the client's generic error. Any other failure is rethrown as it is.
  */
 export async function securityCall<T>(request: Promise<T>): Promise<T> {
   try {
@@ -53,7 +60,9 @@ export function usePasswordCheck(userName: () => string | undefined, password: R
       return;
     }
     const client = await getApiClient();
-    const result = await latest.latest(client.validateUserPassword({ userName: userName(), newPassword: password.value }));
+    const result = await latest.latest(
+      client.validateUserPassword({ userName: userName(), newPassword: password.value }),
+    );
     if (result) errors.value = result.succeeded ? undefined : (result.errors ?? []).map((e) => e.description).join(" ");
   }
 
@@ -71,18 +80,17 @@ const permissionCatalogs = new Map<string, Promise<CatalogPermission[]>>();
 export function registeredPermissions(client: SecurityClient, locale = currentLocale()): Promise<CatalogPermission[]> {
   let catalog = permissionCatalogs.get(locale);
   if (!catalog) {
-    catalog = Promise.all([client.getAllRegisteredPermissions(), platformTranslations(locale)]).then(([all, translations]) => {
-      const descriptions = (translations.permissions ?? {}) as Record<string, string>;
-      return (all ?? []).map((p) => ({ ...p, description: descriptions[p.name!] ?? "" }));
-    });
+    catalog = Promise.all([client.getAllRegisteredPermissions(), platformTranslations(locale)]).then(
+      ([all, translations]) => {
+        const descriptions = (translations.permissions ?? {}) as Record<string, string>;
+        return (all ?? []).map((p) => ({ ...p, description: descriptions[p.name!] ?? "" }));
+      },
+    );
     permissionCatalogs.set(locale, catalog);
     catalog.catch(() => permissionCatalogs.delete(locale));
   }
   return catalog;
 }
-
-/** Whether the signed-in user may assign or remove a role for users of the given account types. */
-export type RoleAssignmentPolicy = (roleName: string | undefined, accountTypes: (string | undefined)[]) => boolean;
 
 const ROLE_ASSIGNMENT_PERMISSION = "platform:security:update:role";
 
@@ -92,30 +100,17 @@ const ROLE_ASSIGNMENT_PERMISSION = "platform:security:update:role";
  * A role is allowed when one grant of the permission allows it for every account type involved.
  */
 export async function loadRoleAssignmentPolicy(client: SecurityClient): Promise<RoleAssignmentPolicy> {
-  const allowAll: RoleAssignmentPolicy = () => true;
   try {
     const current = await client.getCurrentUser();
-    if (current.isAdministrator) return allowAll;
+    if (current.isAdministrator) return allowAllRoles;
     const user = await client.getUserByName(current.userName!);
     const grants = (user.roles ?? [])
       .flatMap((role) => role.permissions ?? [])
-      .filter((permission) => permission.name === ROLE_ASSIGNMENT_PERMISSION);
-    const values = (permission: Permission, type: string) =>
-      (permission.assignedScopes ?? []).filter((s) => s.type?.toLowerCase() === type.toLowerCase()).map((s) => (s.scope ?? "").toLowerCase());
-
-    return (roleName, accountTypes) => {
-      const role = (roleName ?? "").toLowerCase();
-      const types = accountTypes.filter((x): x is string => !!x).map((x) => x.toLowerCase());
-      const required = types.length ? types : ["customer"];
-      return grants.some((grant) => {
-        const roles = values(grant, "RoleScope");
-        const accountTypeScopes = values(grant, "AccountTypeScope");
-        return (!roles.length || roles.includes(role)) && (!accountTypeScopes.length || required.every((t) => accountTypeScopes.includes(t)));
-      });
-    };
+      .filter((permission: Permission) => permission.name === ROLE_ASSIGNMENT_PERMISSION);
+    return roleAssignmentPolicy(grants);
   } catch {
     // Without the details, offer every role: the platform still refuses what is not allowed
-    return allowAll;
+    return allowAllRoles;
   }
 }
 
@@ -215,6 +210,11 @@ export interface SignInLogStats {
 
 export const signInLogApi = {
   search: (criteria: SignInLogCriteria) =>
-    api<{ totalCount: number; results: UserSignInLog[] }>("POST", "/api/platform/security/sign-in-log/search", criteria),
-  stats: (criteria: SignInLogCriteria) => api<SignInLogStats>("POST", "/api/platform/security/sign-in-log/stats", criteria),
+    api<{ totalCount: number; results: UserSignInLog[] }>(
+      "POST",
+      "/api/platform/security/sign-in-log/search",
+      criteria,
+    ),
+  stats: (criteria: SignInLogCriteria) =>
+    api<SignInLogStats>("POST", "/api/platform/security/sign-in-log/stats", criteria),
 };
