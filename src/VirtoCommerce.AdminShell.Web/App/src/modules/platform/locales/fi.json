@@ -93,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "Et voi muuttaa tätä tiliä:",
         "NEW_TITLE": "Uusi käyttäjä",
         "NEW_SUBTITLE": "Luo käyttäjätili",
         "ROLES": "Roolit",

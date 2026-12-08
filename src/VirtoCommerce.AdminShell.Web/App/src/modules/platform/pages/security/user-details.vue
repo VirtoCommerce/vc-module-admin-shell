@@ -9,6 +9,14 @@
   >
     <VcContainer>
       <VcForm class="platform-form">
+        <!-- why the account may not be changed: the platform's reasons -->
+        <VcBanner
+          v-if="managementOptions.managementDenialReasons?.length"
+          variant="warning"
+          icon="lucide-lock"
+        >
+          {{ $t("PLATFORM.SECURITY.USER.NOT_MANAGEABLE") }} {{ managementOptions.managementDenialReasons.join(" ") }}
+        </VcBanner>
         <VcRow class="tw-gap-4">
           <VcCol>
             <VcInput
@@ -196,6 +204,7 @@ import {
   type IBladeToolbar,
 } from "@vc-shell/framework";
 import {
+  VcBanner,
   VcBlade,
   VcCard,
   VcCol,
@@ -228,7 +237,7 @@ defineBlade({
 });
 
 const { t } = useI18n({ useScope: "global" });
-const { param, openBlade, closeSelf, replaceWith, callParent, exposeToChildren } = useBlade();
+const { param, openBlade, closeSelf, replaceWith, callParent, exposeToChildren, clearError } = useBlade();
 const { hasAccess } = usePermissions();
 const { showConfirmation } = usePopup();
 const { getApiClient } = useApiClient(SecurityClient);
@@ -266,9 +275,15 @@ function withCurrent(options: { id: string; title: string }[], value?: string | 
   return value && !options.some((x) => x.id === value) ? [...options, { id: value, title: value }] : options;
 }
 
-// A new user gets only the account types the signed-in user may create users of
+// A new user gets only the account types the signed-in user may create users of; the account type Administrator is given
+// or taken only with platform:security:update:administrator
 const accountTypeOptions = computed(() =>
-  isNew.value ? lookups.creatableAccountTypes.value : withCurrent(lookups.accountTypes.value, item.value.userType),
+  isNew.value
+    ? lookups.creatableAccountTypes.value
+    : withCurrent(
+        lookups.accountTypes.value.filter((x) => canManageAdministrators.value || x.id !== "Administrator"),
+        item.value.userType,
+      ),
 );
 
 // The roles offered: those the signed-in user may assign to this account, and the ones it already has
@@ -280,13 +295,16 @@ const roleOptions = computed(() =>
   ),
 );
 
-// roles are edited as a multi-select (legacy: separate assign/remove blade, saved with the user)
+// roles are edited as a multi-select (legacy: separate assign/remove blade, saved with the user); a role the signed-in
+// user may not assign stays: it may not be removed either
 const roleIds = computed({
   get: () => (item.value.roles ?? []).map((r) => r.id!),
   set: (ids: string[]) => {
-    item.value.roles = ids.map(
-      (id) => item.value.roles?.find((r) => r.id === id) ?? lookups.roles.value.find((r) => r.id === id)!,
-    );
+    const kept = (item.value.roles ?? []).filter((r) => !ids.includes(r.id!) && !isAssignable(managementOptions.value, r.name));
+    item.value.roles = [
+      ...ids.map((id) => item.value.roles?.find((r) => r.id === id) ?? lookups.roles.value.find((r) => r.id === id)!),
+      ...kept,
+    ];
   },
 });
 
@@ -349,12 +367,16 @@ async function refreshAccount(userId = item.value.id!) {
   sessionCount.value = sessions.totalCount ?? 0;
 }
 
-// The roles offered follow the account type chosen in the form: the platform answers for the stored type and the new one
+// The roles offered follow the account type chosen in the form: the platform answers for the stored type and the new one.
+// Only the answer to the latest request counts, so a quick change of the type does not show the roles of the previous one.
+let optionsRequest = 0;
 watch(
   () => item.value.userType,
   async (accountType, previous) => {
     if (previous === undefined || accountType === previous) return;
-    managementOptions.value = await loadUserManagementOptions(isNew.value ? undefined : item.value.id, accountType);
+    const request = ++optionsRequest;
+    const options = await loadUserManagementOptions(isNew.value ? undefined : item.value.id, accountType);
+    if (request === optionsRequest) managementOptions.value = options;
   },
 );
 
@@ -402,7 +424,14 @@ const toolbar = computed<IBladeToolbar[]>(() =>
         },
       ]
     : [
-        ...saveResetItems(form, { save: () => save(), reset: () => load() }),
+        ...saveResetItems(form, {
+          save: () => save(),
+          // the form goes back to what is stored, so an error of the last save no longer applies
+          reset: () => {
+            clearError();
+            return load();
+          },
+        }),
         {
           id: "password",
           title: t("SHELL.ACCOUNT.CHANGE_PASSWORD"),

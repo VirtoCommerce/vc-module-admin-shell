@@ -93,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "このアカウントは変更できません:",
         "NEW_TITLE": "新規ユーザー",
         "NEW_SUBTITLE": "ユーザーアカウントを作成",
         "ROLES": "ロール",

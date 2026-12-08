@@ -93,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "Du kan ikke endre denne kontoen:",
         "NEW_TITLE": "Ny bruker",
         "NEW_SUBTITLE": "Opprett en brukerkonto",
         "ROLES": "Roller",

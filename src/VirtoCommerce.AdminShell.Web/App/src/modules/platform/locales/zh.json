@@ -93,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "您无法修改此账户：",
         "NEW_TITLE": "新用户",
         "NEW_SUBTITLE": "创建用户账户",
         "ROLES": "角色",

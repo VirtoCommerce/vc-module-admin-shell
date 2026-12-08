@@ -19,6 +19,7 @@
         <VcTextarea
           v-model="item.description"
           :label="$t('PLATFORM.SECURITY.ROLES.DESCRIPTION')"
+          :disabled="!hasAccess(isNew ? 'platform:security:roles:create' : 'platform:security:roles:update')"
         />
         <VcCard :header="$t('PLATFORM.SECURITY.ROLES.PERMISSIONS')">
           <VcDataTable

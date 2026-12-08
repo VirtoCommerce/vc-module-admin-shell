@@ -93,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "Non puoi modificare questo account:",
         "NEW_TITLE": "Nuovo utente",
         "NEW_SUBTITLE": "Crea un account utente",
         "ROLES": "Ruoli",

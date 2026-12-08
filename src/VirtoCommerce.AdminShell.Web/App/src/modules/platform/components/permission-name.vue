@@ -24,7 +24,8 @@ const parts = computed(() => (props.name ?? "").split(/(?<=:)/));
 <style scoped>
 .platform-permission-name {
   white-space: normal;
-  overflow-wrap: normal;
+  /* after a colon first; inside a segment only when the segment alone is wider than the column */
+  overflow-wrap: anywhere;
   word-break: normal;
 }
 </style>
