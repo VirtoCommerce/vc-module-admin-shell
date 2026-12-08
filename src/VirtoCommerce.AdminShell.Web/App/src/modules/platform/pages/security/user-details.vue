@@ -43,7 +43,7 @@
               :label="$t('PLATFORM.SECURITY.USERS.ACCOUNT_TYPE')"
               :options="accountTypeOptions"
               :clearable="false"
-              :disabled="!isNew && (!canManageTarget || !hasAccess('platform:security:update:accounttype'))"
+              :disabled="!isNew && (!canManageTarget || !hasAccess('platform:security:update:accounttype') || administratorTypeLocked)"
             />
           </VcCol>
           <VcCol>
@@ -262,6 +262,10 @@ const realDate = (date?: Date) => (date && new Date(date).getFullYear() > 1900 ?
 
 // hasAccess is true for an administrator too
 const canManageAdministrators = computed(() => hasAccess("platform:security:update:administrator"));
+// The account type Administrator is taken only with platform:security:update:administrator: such an account keeps its type
+const administratorTypeLocked = computed(
+  () => !canManageAdministrators.value && item.value.userType?.toLowerCase() === "administrator",
+);
 
 const canManageTarget = computed(() => isNew.value || managementOptions.value.canManage !== false);
 

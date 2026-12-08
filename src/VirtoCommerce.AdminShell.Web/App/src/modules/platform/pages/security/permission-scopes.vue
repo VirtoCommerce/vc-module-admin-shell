@@ -51,7 +51,7 @@ import { useAsync, useBlade, type IBladeToolbar, type PermissionScope } from "@v
 import { VcBlade, VcContainer, VcForm, VcMultivalue, VcSelect, VcSwitch } from "@vc-shell/framework/ui";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { api } from "../../api";
+import { api, currentLocale } from "../../api";
 import { decodeBladeParam } from "../../composables/bladeParam";
 
 defineBlade({
@@ -85,8 +85,20 @@ const roleNames = () =>
   api<{ results?: { name?: string }[] }>("POST", "/api/platform/security/roles/search", { take: 1000, sort: "name" }).then((r) =>
     (r.results ?? []).filter((x) => x.name).map((x) => ({ id: x.name!, name: x.name! })),
   );
-const ACCOUNT_TYPES = ["Customer", "Manager", "Administrator"];
-const accountTypes = () => Promise.resolve(ACCOUNT_TYPES.map((x) => ({ id: x, name: x })));
+// The account types of the platform (the list can be extended); the built-in ones when they can't be read
+const BUILT_IN_ACCOUNT_TYPES = ["Customer", "Manager", "Administrator"];
+const accountTypes = () =>
+  api<{ accountTypes?: { key: string; value?: string }[] }>(
+    "GET",
+    `/api/platform/security/accountoptions?languageCode=${encodeURIComponent(currentLocale())}`,
+  )
+    .then((r) => r.accountTypes ?? [])
+    .catch(() => [])
+    .then((types) =>
+      types.length
+        ? types.map((x) => ({ id: x.key, name: x.value || x.key }))
+        : BUILT_IN_ACCOUNT_TYPES.map((x) => ({ id: x, name: x })),
+    );
 
 function pickerFor(type: string): (() => Promise<NamedEntity[]>) | undefined {
   if (type === "RoleScope") return roleNames;
