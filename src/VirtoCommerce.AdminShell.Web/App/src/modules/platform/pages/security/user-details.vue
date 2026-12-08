@@ -398,7 +398,11 @@ const { loading: saveLoading, action: save } = useAsync(async () => {
     ensureSucceeded(await securityCall(client.update(item.value)));
   } catch (error) {
     // a refusal: show what is stored; any other error (validation, network) keeps the edits for another try
-    if (isRefusal(error)) await load();
+    if (isRefusal(error)) {
+      await load();
+      // the users list next to it shows the account as it was read before
+      await callParent("reload");
+    }
     throw error;
   }
   notification.success(t("PLATFORM.COMMON.SAVED"));
