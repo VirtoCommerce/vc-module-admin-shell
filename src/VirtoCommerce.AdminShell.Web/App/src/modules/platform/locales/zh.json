@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "安全",
       "SECTION": "分区",
+      "NO_PERMISSION": "您没有执行此操作的权限。",
       "USERS": {
         "TITLE": "用户",
         "EMPTY": "未找到用户",
@@ -92,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "您无法修改此账户：",
         "NEW_TITLE": "新用户",
         "NEW_SUBTITLE": "创建用户账户",
         "ROLES": "角色",
@@ -159,6 +161,10 @@
         "GROUP": "分组",
         "SCOPES": "范围",
         "SCOPES_HINT": "将权限限制在所选范围内。未选择范围时，权限适用于所有内容。",
+        "SCOPE_TYPES": {
+          "RoleScope": "仅限这些角色",
+          "AccountTypeScope": "仅限这些账户类型的用户"
+        },
         "ASSIGN": "分配权限",
         "REMOVE": "移除",
         "PICKER_SUBTITLE": "选择要添加的权限",

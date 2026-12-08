@@ -565,13 +565,14 @@ function toDocument(): DashboardDocument {
 }
 
 function applyDocument(doc: DashboardDocument) {
-  const byName = new Map(roles.value.map((r) => [r.name, r.id]));
-  const unknown = Object.keys(doc.roles ?? {}).filter((name) => !byName.has(name));
+  // role names are case-insensitive, as in the platform: "Operator" in the JSON is the role "operator"
+  const byName = new Map(roles.value.map((r) => [(r.name ?? "").toLowerCase(), r.id]));
+  const unknown = Object.keys(doc.roles ?? {}).filter((name) => !byName.has(name.toLowerCase()));
   if (unknown.length) throw new Error(t("PLATFORM.DASHBOARD.JSON_UNKNOWN_ROLES", { roles: unknown.join(", ") }));
   rules.value = [
     ...hiddenIn(doc.everyone?.widgets).map((widgetId): Rule => ({ widgetId, scope: { type: "everyone" } })),
     ...Object.entries(doc.roles ?? {}).flatMap(([name, ids]) =>
-      (ids ?? []).map((widgetId): Rule => ({ widgetId, scope: { type: "role", roleId: byName.get(name)! } })),
+      (ids ?? []).map((widgetId): Rule => ({ widgetId, scope: { type: "role", roleId: byName.get(name.toLowerCase())! } })),
     ),
   ];
   layout.value = layoutIn(doc.everyone?.widgets);

@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "Säkerhet",
       "SECTION": "Avsnitt",
+      "NO_PERMISSION": "Du har inte behörighet för den här åtgärden.",
       "USERS": {
         "TITLE": "Användare",
         "EMPTY": "Inga användare hittades",
@@ -92,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "Du kan inte ändra det här kontot:",
         "NEW_TITLE": "Ny användare",
         "NEW_SUBTITLE": "Skapa ett användarkonto",
         "ROLES": "Roller",
@@ -159,6 +161,10 @@
         "GROUP": "Grupp",
         "SCOPES": "Omfång",
         "SCOPES_HINT": "Begränsa behörigheten till de valda omfången. Utan omfång gäller behörigheten allt.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Endast dessa roller",
+          "AccountTypeScope": "Endast för användare med dessa kontotyper"
+        },
         "ASSIGN": "Tilldela behörigheter",
         "REMOVE": "Ta bort",
         "PICKER_SUBTITLE": "Välj behörigheter att lägga till",

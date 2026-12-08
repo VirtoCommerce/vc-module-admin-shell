@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "セキュリティ",
       "SECTION": "セクション",
+      "NO_PERMISSION": "この操作を行う権限がありません。",
       "USERS": {
         "TITLE": "ユーザー",
         "EMPTY": "ユーザーが見つかりません",
@@ -92,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "このアカウントは変更できません:",
         "NEW_TITLE": "新規ユーザー",
         "NEW_SUBTITLE": "ユーザーアカウントを作成",
         "ROLES": "ロール",
@@ -159,6 +161,10 @@
         "GROUP": "グループ",
         "SCOPES": "スコープ",
         "SCOPES_HINT": "権限を選択したスコープに限定します。スコープがない場合、権限はすべてに適用されます。",
+        "SCOPE_TYPES": {
+          "RoleScope": "これらのロールのみ",
+          "AccountTypeScope": "これらのアカウントの種類のユーザーのみ"
+        },
         "ASSIGN": "権限を割り当て",
         "REMOVE": "削除",
         "PICKER_SUBTITLE": "追加する権限を選択",

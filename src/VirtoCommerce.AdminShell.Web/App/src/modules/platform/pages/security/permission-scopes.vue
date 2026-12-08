@@ -51,12 +51,13 @@ import { useAsync, useBlade, type IBladeToolbar, type PermissionScope } from "@v
 import { VcBlade, VcContainer, VcForm, VcMultivalue, VcSelect, VcSwitch } from "@vc-shell/framework/ui";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
-import { api } from "../../api";
+import { api, currentLocale } from "../../api";
+import { decodeBladeParam } from "../../composables/bladeParam";
 
 defineBlade({
   url: "/scopes",
   name: "PlatformSecurityPermissionScopes",
-  permissions: ["platform:security:update"],
+  permissions: ["platform:security:roles:create", "platform:security:roles:update"],
 });
 
 interface NamedEntity {
@@ -64,8 +65,10 @@ interface NamedEntity {
   name: string;
 }
 
-const { t } = useI18n({ useScope: "global" });
-const { param, options: bladeOptions, callParent, closeSelf } = useBlade<{ available: PermissionScope[]; assigned: PermissionScope[] }>();
+const { t, te } = useI18n({ useScope: "global" });
+const { param: rawParam, options: bladeOptions, callParent, closeSelf } = useBlade<{ available: PermissionScope[]; assigned: PermissionScope[] }>();
+// the permission name, also when the blade was opened from the address
+const param = computed(() => decodeBladeParam(rawParam.value));
 
 const search = (url: string, body: Record<string, unknown> = {}) => () =>
   api<{ results?: NamedEntity[] }>("POST", url, { take: 1000, sort: "name", ...body }).then((r) => r.results ?? []);
@@ -78,7 +81,28 @@ const TOGGLES = new Set([
   "TaskToMyOrganizationScope",
 ]);
 
+const roleNames = () =>
+  api<{ results?: { name?: string }[] }>("POST", "/api/platform/security/roles/search", { take: 1000, sort: "name" }).then((r) =>
+    (r.results ?? []).filter((x) => x.name).map((x) => ({ id: x.name!, name: x.name! })),
+  );
+// The account types of the platform (the list can be extended); the built-in ones when they can't be read
+const BUILT_IN_ACCOUNT_TYPES = ["Customer", "Manager", "Administrator"];
+const accountTypes = () =>
+  api<{ accountTypes?: { key: string; value?: string }[] }>(
+    "GET",
+    `/api/platform/security/accountoptions?languageCode=${encodeURIComponent(currentLocale())}`,
+  )
+    .then((r) => r.accountTypes ?? [])
+    .catch(() => [])
+    .then((types) =>
+      types.length
+        ? types.map((x) => ({ id: x.key, name: x.value || x.key }))
+        : BUILT_IN_ACCOUNT_TYPES.map((x) => ({ id: x, name: x })),
+    );
+
 function pickerFor(type: string): (() => Promise<NamedEntity[]>) | undefined {
+  if (type === "RoleScope") return roleNames;
+  if (type === "AccountTypeScope") return accountTypes;
   if (/Category/i.test(type)) return undefined; // legacy category-tree picker: entered as category ids
   if (/Store/i.test(type)) return search("/api/stores/search");
   if (/Catalog/i.test(type)) return search("/api/catalog/catalogs/search");
@@ -98,8 +122,11 @@ const values = ref<Record<string, string[]>>({});
 const chips = ref<Record<string, { id: string }[]>>({});
 const toggles = ref<Record<string, boolean>>({});
 
-// "OrderSelectedStoreScope" -> "Order Selected Store Scope"
-const label = (type: string) => type.replace(/([a-z])([A-Z])/g, "$1 $2");
+// A translated name when there is one, otherwise "OrderSelectedStoreScope" -> "Order Selected Store Scope"
+const label = (type: string) => {
+  const key = `PLATFORM.SECURITY.ROLE.SCOPE_TYPES.${type}`;
+  return te(key) ? t(key) : type.replace(/([a-z])([A-Z])/g, "$1 $2");
+};
 
 const { loading, action: load } = useAsync(async () => {
   const assigned = bladeOptions.value?.assigned ?? [];

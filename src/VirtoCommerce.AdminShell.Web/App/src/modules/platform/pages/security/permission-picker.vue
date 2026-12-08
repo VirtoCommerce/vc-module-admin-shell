@@ -21,9 +21,13 @@
       <VcColumn
         id="name"
         :title="$t('PLATFORM.SECURITY.ROLE.PERMISSION')"
+        :line-clamp="0"
+        min-width="160px"
         sortable
         always-visible
-      />
+      >
+        <template #body="{ data }"><PermissionName :name="data.name" /></template>
+      </VcColumn>
       <VcColumn
         id="description"
         :title="$t('PLATFORM.SECURITY.ROLES.DESCRIPTION')"
@@ -43,11 +47,12 @@ import { VcBlade, VcColumn, VcDataTable } from "@vc-shell/framework/ui";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { registeredPermissions, type CatalogPermission } from "../../composables/security";
+import PermissionName from "../../components/permission-name.vue";
 
 defineBlade({
   url: "/permissions",
   name: "PlatformSecurityPermissionPicker",
-  permissions: ["platform:security:update"],
+  permissions: ["platform:security:roles:create", "platform:security:roles:update"],
 });
 
 type Row = CatalogPermission & { id: string };

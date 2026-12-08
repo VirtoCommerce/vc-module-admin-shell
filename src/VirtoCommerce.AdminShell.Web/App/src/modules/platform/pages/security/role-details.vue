@@ -19,6 +19,7 @@
         <VcTextarea
           v-model="item.description"
           :label="$t('PLATFORM.SECURITY.ROLES.DESCRIPTION')"
+          :disabled="!hasAccess(isNew ? 'platform:security:roles:create' : 'platform:security:roles:update')"
         />
         <VcCard :header="$t('PLATFORM.SECURITY.ROLES.PERMISSIONS')">
           <VcDataTable
@@ -34,9 +35,13 @@
             <VcColumn
               id="name"
               :title="$t('PLATFORM.SECURITY.ROLE.PERMISSION')"
+              :line-clamp="0"
+              min-width="160px"
               sortable
               always-visible
-            />
+            >
+              <template #body="{ data }"><PermissionName :name="data.name" /></template>
+            </VcColumn>
             <VcColumn
               id="description"
               :title="$t('PLATFORM.SECURITY.ROLES.DESCRIPTION')"
@@ -76,7 +81,9 @@ import { VcBlade, VcCard, VcColumn, VcContainer, VcDataTable, VcForm, VcInput, V
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { saveResetItems, usePlatformBladeForm } from "../../composables/blade";
-import { ensureSucceeded, registeredPermissions, type CatalogPermission } from "../../composables/security";
+import { ensureSucceeded, registeredPermissions, securityCall, type CatalogPermission } from "../../composables/security";
+import PermissionName from "../../components/permission-name.vue";
+import { decodeBladeParam } from "../../composables/bladeParam";
 
 defineBlade({
   url: "/role",
@@ -93,7 +100,9 @@ interface PermissionRow {
 }
 
 const { t } = useI18n({ useScope: "global" });
-const { param, openBlade, closeSelf, replaceWith, callParent, exposeToChildren } = useBlade();
+const { param: rawParam, openBlade, closeSelf, replaceWith, callParent, exposeToChildren } = useBlade();
+// the role name, also when the blade was opened from the address
+const param = computed(() => decodeBladeParam(rawParam.value));
 const { hasAccess } = usePermissions();
 const { showConfirmation } = usePopup();
 const { getApiClient } = useApiClient(SecurityClient);
@@ -128,7 +137,7 @@ const rows = computed<PermissionRow[]>(() =>
 
 const form = usePlatformBladeForm({
   data: item,
-  canSaveOverride: computed(() => !!item.value.name && hasAccess(isNew.value ? "platform:security:create" : "platform:security:update")),
+  canSaveOverride: computed(() => !!item.value.name && hasAccess(isNew.value ? "platform:security:roles:create" : "platform:security:roles:update")),
 });
 
 const { loading: loadLoading, action: load } = useAsync(async () => {
@@ -146,7 +155,7 @@ const { loading: loadLoading, action: load } = useAsync(async () => {
 
 const { loading: saveLoading, action: save } = useAsync(async () => {
   // PUT roles creates the role when it has no id
-  ensureSucceeded(await (await getApiClient()).updateRole(item.value));
+  ensureSucceeded(await securityCall((await getApiClient()).updateRole(item.value)));
   notification.success(t("PLATFORM.COMMON.SAVED"));
   await callParent("reload");
   if (isNew.value) {
@@ -176,7 +185,7 @@ const toolbar = computed<IBladeToolbar[]>(() => [
     id: "assign",
     title: t("PLATFORM.SECURITY.ROLE.ASSIGN"),
     icon: "lucide-plus",
-    permissions: ["platform:security:update"],
+    permissions: ["platform:security:roles:create", "platform:security:roles:update"],
     clickHandler: () =>
       openBlade({
         name: "PlatformSecurityPermissionPicker",
@@ -187,7 +196,7 @@ const toolbar = computed<IBladeToolbar[]>(() => [
     id: "remove",
     title: t("PLATFORM.SECURITY.ROLE.REMOVE"),
     icon: "lucide-minus",
-    permissions: ["platform:security:update"],
+    permissions: ["platform:security:roles:create", "platform:security:roles:update"],
     disabled: computed(() => !selection.value.length),
     clickHandler: () => {
       const names = new Set(selection.value.map((r) => r.name));
@@ -199,11 +208,11 @@ const toolbar = computed<IBladeToolbar[]>(() => [
     id: "delete",
     title: t("PLATFORM.COMMON.DELETE"),
     icon: "lucide-trash-2",
-    permissions: ["platform:security:delete"],
+    permissions: ["platform:security:roles:delete"],
     isVisible: computed(() => !isNew.value),
     async clickHandler() {
       if (await showConfirmation(t("PLATFORM.SECURITY.ROLE.DELETE_CONFIRM", { name: item.value.name }))) {
-        await (await getApiClient()).deleteRoles([item.value.id!]);
+        await securityCall((await getApiClient()).deleteRoles([item.value.id!]));
         await callParent("reload");
         await closeSelf({ force: true });
       }

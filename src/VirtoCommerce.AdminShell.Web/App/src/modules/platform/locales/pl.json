@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "Bezpieczeństwo",
       "SECTION": "Sekcja",
+      "NO_PERMISSION": "Nie masz uprawnienia do tej czynności.",
       "USERS": {
         "TITLE": "Użytkownicy",
         "EMPTY": "Nie znaleziono użytkowników",
@@ -92,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "Nie możesz zmienić tego konta:",
         "NEW_TITLE": "Nowy użytkownik",
         "NEW_SUBTITLE": "Utwórz konto użytkownika",
         "ROLES": "Role",
@@ -159,6 +161,10 @@
         "GROUP": "Grupa",
         "SCOPES": "Zakresy",
         "SCOPES_HINT": "Ogranicz uprawnienie do wybranych zakresów. Bez zakresu uprawnienie dotyczy wszystkiego.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Tylko te role",
+          "AccountTypeScope": "Tylko dla użytkowników tych typów kont"
+        },
         "ASSIGN": "Przypisz uprawnienia",
         "REMOVE": "Usuń",
         "PICKER_SUBTITLE": "Wybierz uprawnienia do dodania",

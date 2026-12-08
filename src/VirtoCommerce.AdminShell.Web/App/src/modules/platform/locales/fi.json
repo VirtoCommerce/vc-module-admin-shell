@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "Turvallisuus",
       "SECTION": "Osio",
+      "NO_PERMISSION": "Sinulla ei ole oikeutta tähän toimintoon.",
       "USERS": {
         "TITLE": "Käyttäjät",
         "EMPTY": "Käyttäjiä ei löytynyt",
@@ -92,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "Et voi muuttaa tätä tiliä:",
         "NEW_TITLE": "Uusi käyttäjä",
         "NEW_SUBTITLE": "Luo käyttäjätili",
         "ROLES": "Roolit",
@@ -159,6 +161,10 @@
         "GROUP": "Ryhmä",
         "SCOPES": "Laajuudet",
         "SCOPES_HINT": "Rajaa lupa valittuihin laajuuksiin. Ilman laajuutta lupa koskee kaikkea.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Vain nämä roolit",
+          "AccountTypeScope": "Vain näiden tilityyppien käyttäjille"
+        },
         "ASSIGN": "Määritä luvat",
         "REMOVE": "Poista",
         "PICKER_SUBTITLE": "Valitse lisättävät luvat",

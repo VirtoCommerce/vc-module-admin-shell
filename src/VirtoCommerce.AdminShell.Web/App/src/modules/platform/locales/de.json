@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "Sicherheit",
       "SECTION": "Bereich",
+      "NO_PERMISSION": "Sie haben keine Berechtigung für diese Aktion.",
       "USERS": {
         "TITLE": "Benutzer",
         "EMPTY": "Keine Benutzer gefunden",
@@ -92,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "Sie können dieses Konto nicht ändern:",
         "NEW_TITLE": "Neuer Benutzer",
         "NEW_SUBTITLE": "Benutzerkonto erstellen",
         "ROLES": "Rollen",
@@ -159,6 +161,10 @@
         "GROUP": "Gruppe",
         "SCOPES": "Bereiche",
         "SCOPES_HINT": "Beschränken Sie die Berechtigung auf die ausgewählten Bereiche. Ohne Bereich gilt die Berechtigung für alles.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Nur diese Rollen",
+          "AccountTypeScope": "Nur für Benutzer dieser Kontotypen"
+        },
         "ASSIGN": "Berechtigungen zuweisen",
         "REMOVE": "Entfernen",
         "PICKER_SUBTITLE": "Hinzuzufügende Berechtigungen auswählen",

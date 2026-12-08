@@ -73,6 +73,7 @@
     "SECURITY": {
       "TITLE": "Seguridad",
       "SECTION": "Sección",
+      "NO_PERMISSION": "No tiene permiso para esta acción.",
       "USERS": {
         "TITLE": "Usuarios",
         "EMPTY": "No se encontraron usuarios",
@@ -92,6 +93,7 @@
         }
       },
       "USER": {
+        "NOT_MANAGEABLE": "No puede cambiar esta cuenta:",
         "NEW_TITLE": "Nuevo usuario",
         "NEW_SUBTITLE": "Crear una cuenta de usuario",
         "ROLES": "Roles",
@@ -159,6 +161,10 @@
         "GROUP": "Grupo",
         "SCOPES": "Ámbitos",
         "SCOPES_HINT": "Limite el permiso a los ámbitos seleccionados. Sin ámbito, el permiso se aplica a todo.",
+        "SCOPE_TYPES": {
+          "RoleScope": "Solo estos roles",
+          "AccountTypeScope": "Solo para usuarios de estos tipos de cuenta"
+        },
         "ASSIGN": "Asignar permisos",
         "REMOVE": "Quitar",
         "PICKER_SUBTITLE": "Seleccione los permisos que desea añadir",
