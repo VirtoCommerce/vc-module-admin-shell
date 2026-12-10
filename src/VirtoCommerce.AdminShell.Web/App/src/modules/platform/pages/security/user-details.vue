@@ -73,7 +73,7 @@
               v-model="item.isAdministrator"
               :label="$t('PLATFORM.SECURITY.USER.ADMINISTRATOR')"
               :disabled="!canEditProfile || !canManageAdministrators"
-              :hint="canManageAdministrators ? undefined : $t('PLATFORM.SECURITY.USER.ADMINISTRATOR_READONLY_HINT')"
+              :label-tooltip="canManageAdministrators ? undefined : $t('PLATFORM.SECURITY.USER.ADMINISTRATOR_READONLY_HINT')"
             />
           </VcCol>
           <VcCol v-if="!isNew">
