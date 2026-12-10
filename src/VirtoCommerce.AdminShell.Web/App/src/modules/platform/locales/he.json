@@ -179,7 +179,6 @@
           "RoleScope": "כל התפקידים",
           "AccountTypeScope": "כל סוגי החשבונות"
         },
-        "SCOPE_ALL_ANY": "הכול (ללא הגבלה)",
         "SCOPE_EMPTY_HINT": "השאירו ריק כדי לאפשר הכול. בחרו ערכים כדי לאפשר רק אותם.",
         "SCOPE_SHORT": {
           "RoleScope": "תפקידים",

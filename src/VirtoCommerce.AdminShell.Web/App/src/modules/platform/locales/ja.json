@@ -179,7 +179,6 @@
           "RoleScope": "すべてのロール",
           "AccountTypeScope": "すべてのアカウントタイプ"
         },
-        "SCOPE_ALL_ANY": "すべて（制限なし）",
         "SCOPE_EMPTY_HINT": "空のままにするとすべて許可されます。値を選ぶと、その値だけが許可されます。",
         "SCOPE_SHORT": {
           "RoleScope": "ロール",

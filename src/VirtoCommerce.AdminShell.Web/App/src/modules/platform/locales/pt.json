@@ -179,7 +179,6 @@
           "RoleScope": "Todas as funções",
           "AccountTypeScope": "Todos os tipos de conta"
         },
-        "SCOPE_ALL_ANY": "Todos (sem limite)",
         "SCOPE_EMPTY_HINT": "Deixe vazio para permitir tudo. Escolha valores para permitir apenas esses.",
         "SCOPE_SHORT": {
           "RoleScope": "Funções",

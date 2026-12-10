@@ -84,7 +84,6 @@ import { saveResetItems, usePlatformBladeForm } from "../../composables/blade";
 import { ensureSucceeded, registeredPermissions, securityCall, type CatalogPermission } from "../../composables/security";
 import PermissionName from "../../components/permission-name.vue";
 import { decodeBladeParam } from "../../composables/bladeParam";
-import { isToggleScope } from "../../composables/scopeKind";
 
 defineBlade({
   url: "/role",
@@ -115,40 +114,24 @@ const selection = ref<PermissionRow[]>([]);
 const keyword = ref("");
 
 const registry = computed(() => new Map(registered.value.map((p) => [p.name!, p])));
-// "—" for a permission without scopes; none assigned means all. With several scope types each one is named, so a type
-// left empty reads "all"; a toggle scope (no values) is named only when on; a saved scope of a type the permission no
-// longer offers is still listed, so the line never claims "all" over a limit.
+// "—" for a permission without scopes; none assigned means all. Role and account type scopes (this module's own) with
+// both types name each one, so a type left empty reads "all"; other modules' scopes list their values as before.
+const OWN_SCOPE_TYPES = new Set(["RoleScope", "AccountTypeScope"]);
 function scopesText(p: Permission, known?: CatalogPermission) {
   const available = known?.availableScopes ?? [];
   const assigned = p.assignedScopes ?? [];
-  if (!available.length && !assigned.length) return "—";
+  if (!available.length) return "—";
   if (!assigned.length) return t("PLATFORM.SECURITY.ROLE.SCOPES_ALL");
-  const value = (s: PermissionScope) => s.label || s.scope;
-  const valuesOf = (type?: string) =>
-    assigned
-      .filter((s) => s.type === type)
-      .map(value)
-      .filter((v): v is string => !!v);
-  const offered = new Set(available.map((a) => a.type));
-  const extraTypes = [...new Set(assigned.filter((s) => !offered.has(s.type)).map((s) => s.type!))];
-  const parts: string[] = [];
-  for (const a of available) {
-    const type = a.type!;
-    const isOn = assigned.some((s) => s.type === type);
-    const values = valuesOf(type);
-    if (isToggleScope(type)) {
-      if (isOn) parts.push(shortLabel(type));
-    } else if (available.length === 1 && !extraTypes.length) {
-      parts.push(values.length ? values.join(", ") : shortLabel(type));
-    } else {
-      parts.push(`${shortLabel(type)}: ${values.length ? values.join(", ") : t("PLATFORM.SECURITY.ROLE.SCOPE_SHORT_ALL")}`);
-    }
-  }
-  for (const type of extraTypes) {
-    const values = valuesOf(type);
-    parts.push(values.length ? `${shortLabel(type)}: ${values.join(", ")}` : shortLabel(type));
-  }
-  return parts.join(" · ");
+  const value = (s: PermissionScope) => s.label || s.scope || s.type;
+  const isOwn =
+    available.length > 1 && available.every((a) => OWN_SCOPE_TYPES.has(a.type!)) && assigned.every((s) => OWN_SCOPE_TYPES.has(s.type!));
+  if (!isOwn) return assigned.map(value).join(", ");
+  return available
+    .map((a) => {
+      const values = assigned.filter((s) => s.type === a.type && s.scope).map(value);
+      return `${shortLabel(a.type!)}: ${values.length ? values.join(", ") : t("PLATFORM.SECURITY.ROLE.SCOPE_SHORT_ALL")}`;
+    })
+    .join(" · ");
 }
 function shortLabel(type: string) {
   const key = `PLATFORM.SECURITY.ROLE.SCOPE_SHORT.${type}`;

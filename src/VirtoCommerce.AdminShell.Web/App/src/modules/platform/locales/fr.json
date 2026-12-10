@@ -179,7 +179,6 @@
           "RoleScope": "Tous les rôles",
           "AccountTypeScope": "Tous les types de compte"
         },
-        "SCOPE_ALL_ANY": "Tous (sans limite)",
         "SCOPE_EMPTY_HINT": "Laissez vide pour tout autoriser. Choisissez des valeurs pour n'autoriser que celles-ci.",
         "SCOPE_SHORT": {
           "RoleScope": "Rôles",

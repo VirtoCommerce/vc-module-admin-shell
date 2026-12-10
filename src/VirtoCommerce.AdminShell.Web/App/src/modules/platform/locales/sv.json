@@ -179,7 +179,6 @@
           "RoleScope": "Alla roller",
           "AccountTypeScope": "Alla kontotyper"
         },
-        "SCOPE_ALL_ANY": "Alla (ingen begränsning)",
         "SCOPE_EMPTY_HINT": "Lämna tomt för att tillåta allt. Välj värden för att bara tillåta dem.",
         "SCOPE_SHORT": {
           "RoleScope": "Roller",

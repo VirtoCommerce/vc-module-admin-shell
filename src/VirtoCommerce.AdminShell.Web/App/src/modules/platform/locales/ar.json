@@ -179,7 +179,6 @@
           "RoleScope": "كل الأدوار",
           "AccountTypeScope": "كل أنواع الحسابات"
         },
-        "SCOPE_ALL_ANY": "الكل (بلا قيود)",
         "SCOPE_EMPTY_HINT": "اتركه فارغًا للسماح بالكل. اختر قيمًا للسماح بها فقط.",
         "SCOPE_SHORT": {
           "RoleScope": "الأدوار",

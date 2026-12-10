@@ -179,7 +179,6 @@
           "RoleScope": "Kaikki roolit",
           "AccountTypeScope": "Kaikki tilityypit"
         },
-        "SCOPE_ALL_ANY": "Kaikki (ei rajoitusta)",
         "SCOPE_EMPTY_HINT": "Jätä tyhjäksi salliaksesi kaiken. Valitse arvot salliaksesi vain ne.",
         "SCOPE_SHORT": {
           "RoleScope": "Roolit",

@@ -179,7 +179,6 @@
           "RoleScope": "所有角色",
           "AccountTypeScope": "所有账户类型"
         },
-        "SCOPE_ALL_ANY": "全部（不限制）",
         "SCOPE_EMPTY_HINT": "留空表示全部允许。选择值则只允许这些值。",
         "SCOPE_SHORT": {
           "RoleScope": "角色",

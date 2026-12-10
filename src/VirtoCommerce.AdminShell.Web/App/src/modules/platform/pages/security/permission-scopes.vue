@@ -24,7 +24,7 @@
             :label="label(scope.type!)"
             :options="options[scope.type!] ?? []"
             :placeholder="allLabel(scope.type!)"
-            :hint="$t('PLATFORM.SECURITY.ROLE.SCOPE_EMPTY_HINT')"
+            :hint="allLabel(scope.type!) ? $t('PLATFORM.SECURITY.ROLE.SCOPE_EMPTY_HINT') : undefined"
             option-value="id"
             option-label="name"
             multiple
@@ -36,7 +36,7 @@
             option-value="id"
             option-label="id"
             :label="label(scope.type!)"
-            :hint="`${$t('PLATFORM.SECURITY.ROLE.SCOPE_TEXT_HINT')}. ${$t('PLATFORM.SECURITY.ROLE.SCOPE_EMPTY_HINT')}`"
+            :hint="$t('PLATFORM.SECURITY.ROLE.SCOPE_TEXT_HINT')"
             :placeholder="$t('PLATFORM.SECURITY.ROLE.SCOPE_TEXT_PLACEHOLDER')"
           />
         </template>
@@ -55,7 +55,6 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { api, currentLocale } from "../../api";
 import { decodeBladeParam } from "../../composables/bladeParam";
-import { isToggleScope } from "../../composables/scopeKind";
 
 defineBlade({
   url: "/scopes",
@@ -75,6 +74,14 @@ const param = computed(() => decodeBladeParam(rawParam.value));
 
 const search = (url: string, body: Record<string, unknown> = {}) => () =>
   api<{ results?: NamedEntity[] }>("POST", url, { take: 1000, sort: "name", ...body }).then((r) => r.results ?? []);
+
+// value-less scopes (registered without a selectFn in the legacy UI; the Task ones by TaskManagement)
+const TOGGLES = new Set([
+  "OnlyOrderResponsibleScope",
+  "AssociatedOrganizationsOnlyScope",
+  "TaskToMeScope",
+  "TaskToMyOrganizationScope",
+]);
 
 const roleNames = () =>
   api<{ results?: { name?: string }[] }>("POST", "/api/platform/security/roles/search", { take: 1000, sort: "name" }).then((r) =>
@@ -107,7 +114,7 @@ function pickerFor(type: string): (() => Promise<NamedEntity[]>) | undefined {
 }
 
 const kind = (type: string) => {
-  if (isToggleScope(type)) return "toggle";
+  if (TOGGLES.has(type) || /OnlyScope$/.test(type)) return "toggle";
   return pickerFor(type) ? "picker" : "text";
 };
 
@@ -123,10 +130,11 @@ const label = (type: string) => {
   return te(key) ? t(key) : type.replace(/([a-z])([A-Z])/g, "$1 $2");
 };
 
-// An empty picker is no limit, so it says what it allows: "All roles", or "All (not limited)" for other scope types
+// Role and account type scopes (this module's own): an empty picker is no limit, so it says what it allows ("All roles").
+// Other modules' scopes keep their plain picker.
 const allLabel = (type: string) => {
   const key = `PLATFORM.SECURITY.ROLE.SCOPE_ALL.${type}`;
-  return te(key) ? t(key) : t("PLATFORM.SECURITY.ROLE.SCOPE_ALL_ANY");
+  return te(key) ? t(key) : undefined;
 };
 
 const { loading, action: load } = useAsync(async () => {
