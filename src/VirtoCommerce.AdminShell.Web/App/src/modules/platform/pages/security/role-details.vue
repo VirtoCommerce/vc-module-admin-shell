@@ -99,7 +99,7 @@ interface PermissionRow {
   scopes: string;
 }
 
-const { t } = useI18n({ useScope: "global" });
+const { t, te } = useI18n({ useScope: "global" });
 const { param: rawParam, openBlade, closeSelf, replaceWith, callParent, exposeToChildren } = useBlade();
 // the role name, also when the blade was opened from the address
 const param = computed(() => decodeBladeParam(rawParam.value));
@@ -116,9 +116,24 @@ const keyword = ref("");
 const registry = computed(() => new Map(registered.value.map((p) => [p.name!, p])));
 // "—" for a permission without scopes; none assigned means all
 function scopesText(p: Permission, known?: CatalogPermission) {
-  if (!known?.availableScopes?.length) return "—";
+  const available = known?.availableScopes ?? [];
+  if (!available.length) return "—";
   if (!p.assignedScopes?.length) return t("PLATFORM.SECURITY.ROLE.SCOPES_ALL");
-  return p.assignedScopes.map((s) => s.label || s.scope || s.type).join(", ");
+  const value = (s: PermissionScope) => s.label || s.scope || s.type;
+  if (available.length === 1) return p.assignedScopes.map(value).join(", ");
+  // Several scope types limit independently: name each one, so a type left empty reads "all", not as missing
+  return available
+    .map((a) => {
+      const mine = p.assignedScopes!.filter((s) => s.type === a.type);
+      const values = mine.filter((s) => s.scope).map(value);
+      if (!mine.length) return `${shortLabel(a.type!)}: ${t("PLATFORM.SECURITY.ROLE.SCOPE_SHORT_ALL")}`;
+      return values.length ? `${shortLabel(a.type!)}: ${values.join(", ")}` : shortLabel(a.type!);
+    })
+    .join(" · ");
+}
+function shortLabel(type: string) {
+  const key = `PLATFORM.SECURITY.ROLE.SCOPE_SHORT.${type}`;
+  return te(key) ? t(key) : type.replace(/Scope$/, "").replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 const rows = computed<PermissionRow[]>(() =>
   (item.value.permissions ?? [])

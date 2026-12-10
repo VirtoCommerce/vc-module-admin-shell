@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "Opprett en brukerkonto",
         "ROLES": "Roller",
         "ADMINISTRATOR": "Administrator",
+        "ADMINISTRATOR_READONLY_HINT": "Bare en bruker med platform:security:update:administrator kan endre dette.",
         "EMAIL_CONFIRMED": "E-posten er bekreftet",
         "PASSWORD": "Passord",
         "PASSWORD_REPEAT": "Gjenta passord",
@@ -173,7 +174,18 @@
         "DELETE_CONFIRM": "Vil du slette rollen {name}?",
         "SCOPE_TEXT_HINT": "Omfangsverdier (ID-er), én per oppføring",
         "SCOPE_TEXT_PLACEHOLDER": "Skriv inn en verdi og trykk Enter",
-        "SCOPES_ALL": "Ikke begrenset (klikk for å legge til omfang)"
+        "SCOPES_ALL": "Ikke begrenset (klikk for å legge til omfang)",
+        "SCOPE_ALL": {
+          "RoleScope": "Alle roller",
+          "AccountTypeScope": "Alle kontotyper"
+        },
+        "SCOPE_ALL_ANY": "Alle (ingen begrensning)",
+        "SCOPE_EMPTY_HINT": "La stå tomt for å tillate alt. Velg verdier for å tillate bare dem.",
+        "SCOPE_SHORT": {
+          "RoleScope": "Roller",
+          "AccountTypeScope": "Kontotyper"
+        },
+        "SCOPE_SHORT_ALL": "alle"
       },
       "OAUTH": {
         "TITLE": "OAuth-applikasjoner",

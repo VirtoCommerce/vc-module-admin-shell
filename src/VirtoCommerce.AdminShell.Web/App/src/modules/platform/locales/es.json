@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "Crear una cuenta de usuario",
         "ROLES": "Roles",
         "ADMINISTRATOR": "Administrador",
+        "ADMINISTRATOR_READONLY_HINT": "Solo un usuario con platform:security:update:administrator puede cambiar esto.",
         "EMAIL_CONFIRMED": "Correo electrónico confirmado",
         "PASSWORD": "Contraseña",
         "PASSWORD_REPEAT": "Repetir contraseña",
@@ -173,7 +174,18 @@
         "DELETE_CONFIRM": "¿Eliminar el rol {name}?",
         "SCOPE_TEXT_HINT": "Valores de ámbito (ID), uno por entrada",
         "SCOPE_TEXT_PLACEHOLDER": "Escriba un valor y pulse Intro",
-        "SCOPES_ALL": "Sin límite (haga clic para añadir ámbitos)"
+        "SCOPES_ALL": "Sin límite (haga clic para añadir ámbitos)",
+        "SCOPE_ALL": {
+          "RoleScope": "Todos los roles",
+          "AccountTypeScope": "Todos los tipos de cuenta"
+        },
+        "SCOPE_ALL_ANY": "Todos (sin límite)",
+        "SCOPE_EMPTY_HINT": "Déjelo vacío para permitir todo. Elija valores para permitir solo esos.",
+        "SCOPE_SHORT": {
+          "RoleScope": "Roles",
+          "AccountTypeScope": "Tipos de cuenta"
+        },
+        "SCOPE_SHORT_ALL": "todos"
       },
       "OAUTH": {
         "TITLE": "Aplicaciones OAuth",

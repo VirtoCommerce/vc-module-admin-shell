@@ -66,12 +66,14 @@
           searchable
         />
         <VcRow class="tw-gap-4">
-          <!-- full access: only administrators and users with platform:security:update:administrator may see and grant it -->
-          <VcCol v-if="canManageAdministrators">
+          <!-- full access: only administrators and users with platform:security:update:administrator may grant it; the
+               others see an existing user's flag read-only, so they know whether the account is an administrator -->
+          <VcCol v-if="canManageAdministrators || !isNew">
             <VcSwitch
               v-model="item.isAdministrator"
               :label="$t('PLATFORM.SECURITY.USER.ADMINISTRATOR')"
-              :disabled="!canEditProfile"
+              :disabled="!canEditProfile || !canManageAdministrators"
+              :hint="canManageAdministrators ? undefined : $t('PLATFORM.SECURITY.USER.ADMINISTRATOR_READONLY_HINT')"
             />
           </VcCol>
           <VcCol v-if="!isNew">

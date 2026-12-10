@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "إنشاء حساب مستخدم",
         "ROLES": "الأدوار",
         "ADMINISTRATOR": "مسؤول",
+        "ADMINISTRATOR_READONLY_HINT": "لا يمكن تغيير هذا إلا لمستخدم لديه platform:security:update:administrator.",
         "EMAIL_CONFIRMED": "البريد الإلكتروني مؤكد",
         "PASSWORD": "كلمة المرور",
         "PASSWORD_REPEAT": "تكرار كلمة المرور",
@@ -173,7 +174,18 @@
         "DELETE_CONFIRM": "هل تريد حذف الدور {name}؟",
         "SCOPE_TEXT_HINT": "قيم النطاق (المعرّفات)، قيمة واحدة لكل إدخال",
         "SCOPE_TEXT_PLACEHOLDER": "اكتب قيمة واضغط Enter",
-        "SCOPES_ALL": "غير مقيّد (انقر لإضافة نطاقات)"
+        "SCOPES_ALL": "غير مقيّد (انقر لإضافة نطاقات)",
+        "SCOPE_ALL": {
+          "RoleScope": "كل الأدوار",
+          "AccountTypeScope": "كل أنواع الحسابات"
+        },
+        "SCOPE_ALL_ANY": "الكل (بلا قيود)",
+        "SCOPE_EMPTY_HINT": "اتركه فارغًا للسماح بالكل. اختر قيمًا للسماح بها فقط.",
+        "SCOPE_SHORT": {
+          "RoleScope": "الأدوار",
+          "AccountTypeScope": "أنواع الحسابات"
+        },
+        "SCOPE_SHORT_ALL": "الكل"
       },
       "OAUTH": {
         "TITLE": "تطبيقات OAuth",
