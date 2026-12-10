@@ -130,7 +130,7 @@ const label = (type: string) => {
   return te(key) ? t(key) : type.replace(/([a-z])([A-Z])/g, "$1 $2");
 };
 
-// Role and account type scopes (this module's own): an empty picker is no limit, so it says what it allows ("All roles").
+// The platform's role and account type scopes: an empty picker is no limit, so it says what it allows ("All roles").
 // Other modules' scopes keep their plain picker.
 const allLabel = (type: string) => {
   const key = `PLATFORM.SECURITY.ROLE.SCOPE_ALL.${type}`;

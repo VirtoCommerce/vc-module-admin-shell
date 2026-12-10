@@ -114,8 +114,8 @@ const selection = ref<PermissionRow[]>([]);
 const keyword = ref("");
 
 const registry = computed(() => new Map(registered.value.map((p) => [p.name!, p])));
-// "—" for a permission without scopes; none assigned means all. Role and account type scopes (this module's own) with
-// both types name each one, so a type left empty reads "all"; other modules' scopes list their values as before.
+// "—" for a permission without scopes; none assigned means all. With both of the platform's role and account type
+// scopes, each type is named, so a type left empty reads "all"; any other scopes list their values as before.
 const OWN_SCOPE_TYPES = new Set(["RoleScope", "AccountTypeScope"]);
 function scopesText(p: Permission, known?: CatalogPermission) {
   const available = known?.availableScopes ?? [];
