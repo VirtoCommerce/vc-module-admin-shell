@@ -36,7 +36,7 @@
             option-value="id"
             option-label="id"
             :label="label(scope.type!)"
-            :hint="$t('PLATFORM.SECURITY.ROLE.SCOPE_TEXT_HINT')"
+            :hint="`${$t('PLATFORM.SECURITY.ROLE.SCOPE_TEXT_HINT')}. ${$t('PLATFORM.SECURITY.ROLE.SCOPE_EMPTY_HINT')}`"
             :placeholder="$t('PLATFORM.SECURITY.ROLE.SCOPE_TEXT_PLACEHOLDER')"
           />
         </template>
@@ -55,6 +55,7 @@ import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { api, currentLocale } from "../../api";
 import { decodeBladeParam } from "../../composables/bladeParam";
+import { isToggleScope } from "../../composables/scopeKind";
 
 defineBlade({
   url: "/scopes",
@@ -74,14 +75,6 @@ const param = computed(() => decodeBladeParam(rawParam.value));
 
 const search = (url: string, body: Record<string, unknown> = {}) => () =>
   api<{ results?: NamedEntity[] }>("POST", url, { take: 1000, sort: "name", ...body }).then((r) => r.results ?? []);
-
-// value-less scopes (registered without a selectFn in the legacy UI; the Task ones by TaskManagement)
-const TOGGLES = new Set([
-  "OnlyOrderResponsibleScope",
-  "AssociatedOrganizationsOnlyScope",
-  "TaskToMeScope",
-  "TaskToMyOrganizationScope",
-]);
 
 const roleNames = () =>
   api<{ results?: { name?: string }[] }>("POST", "/api/platform/security/roles/search", { take: 1000, sort: "name" }).then((r) =>
@@ -114,7 +107,7 @@ function pickerFor(type: string): (() => Promise<NamedEntity[]>) | undefined {
 }
 
 const kind = (type: string) => {
-  if (TOGGLES.has(type) || /OnlyScope$/.test(type)) return "toggle";
+  if (isToggleScope(type)) return "toggle";
   return pickerFor(type) ? "picker" : "text";
 };
 
