@@ -57,7 +57,7 @@ import { PAGE_SIZE, useSearchableList } from "../../composables/list";
 defineBlade({
   url: "/changes",
   name: "PlatformSecurityUserChanges",
-  permissions: ["platform:security:access"],
+  permissions: ["platform:changelog:read"],
 });
 
 const { param, options } = useBlade<{ userName?: string }>();

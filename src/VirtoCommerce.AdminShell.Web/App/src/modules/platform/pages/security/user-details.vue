@@ -561,7 +561,7 @@ useBladeWidgets([
     id: "PlatformUserChanges",
     icon: "lucide-history",
     title: "PLATFORM.SECURITY.CHANGES.TITLE",
-    isVisible: computed(() => !isNew.value),
+    isVisible: computed(() => !isNew.value && hasAccess("platform:changelog:read")),
     onClick: () =>
       openBlade({
         name: "PlatformSecurityUserChanges",
