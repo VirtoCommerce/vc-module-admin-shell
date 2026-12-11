@@ -76,9 +76,16 @@ const kicker = computed(() => active.value?.section.title);
 const title = computed(() => activeTitle.value || String(route.params.appId ?? ""));
 const navigatesFromMenu = computed(() => !!active.value?.item.children?.length);
 
+/** Rules with the ones nested in blocks: vc-shell (2.14+) sets its :root variables inside `@layer vc-shell` */
+function nestedRules(rules: CSSRuleList): CSSRule[] {
+  return [...rules].flatMap((rule) =>
+    "cssRules" in rule ? [rule, ...nestedRules((rule as CSSGroupingRule).cssRules)] : [rule],
+  );
+}
+
 function readableRules(sheet: CSSStyleSheet): CSSRule[] {
   try {
-    return [...sheet.cssRules];
+    return nestedRules(sheet.cssRules);
   } catch {
     return []; // a stylesheet from another origin
   }
