@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "ユーザーアカウントを作成",
         "ROLES": "ロール",
         "ADMINISTRATOR": "管理者",
+        "ADMINISTRATOR_READONLY_HINT": "これを変更できるのは platform:security:update:administrator を持つユーザーだけです。",
         "EMAIL_CONFIRMED": "メール確認済み",
         "PASSWORD": "パスワード",
         "PASSWORD_REPEAT": "パスワード (確認)",
@@ -173,7 +174,17 @@
         "DELETE_CONFIRM": "ロール {name} を削除しますか？",
         "SCOPE_TEXT_HINT": "スコープの値 (ID)、1 エントリにつき 1 つ",
         "SCOPE_TEXT_PLACEHOLDER": "値を入力して Enter キーを押してください",
-        "SCOPES_ALL": "制限なし (クリックしてスコープを追加)"
+        "SCOPES_ALL": "制限なし (クリックしてスコープを追加)",
+        "SCOPE_ALL": {
+          "RoleScope": "すべてのロール",
+          "AccountTypeScope": "すべてのアカウントタイプ"
+        },
+        "SCOPE_EMPTY_HINT": "空のままにするとすべて許可されます。値を選ぶと、その値だけが許可されます。",
+        "SCOPE_SHORT": {
+          "RoleScope": "ロール",
+          "AccountTypeScope": "アカウントタイプ"
+        },
+        "SCOPE_SHORT_ALL": "すべて"
       },
       "OAUTH": {
         "TITLE": "OAuthアプリケーション",

@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "Создание учётной записи пользователя",
         "ROLES": "Роли",
         "ADMINISTRATOR": "Администратор",
+        "ADMINISTRATOR_READONLY_HINT": "Изменить это может только пользователь с разрешением platform:security:update:administrator.",
         "EMAIL_CONFIRMED": "Email подтверждён",
         "PASSWORD": "Пароль",
         "PASSWORD_REPEAT": "Повторите пароль",
@@ -173,7 +174,17 @@
         "DELETE_CONFIRM": "Удалить роль {name}?",
         "SCOPE_TEXT_HINT": "Значения области (идентификаторы), по одному в записи",
         "SCOPE_TEXT_PLACEHOLDER": "Введите значение и нажмите Enter",
-        "SCOPES_ALL": "Без ограничений (нажмите, чтобы добавить области)"
+        "SCOPES_ALL": "Без ограничений (нажмите, чтобы добавить области)",
+        "SCOPE_ALL": {
+          "RoleScope": "Все роли",
+          "AccountTypeScope": "Все типы аккаунта"
+        },
+        "SCOPE_EMPTY_HINT": "Оставьте пустым, чтобы разрешить всё. Выберите значения, чтобы разрешить только их.",
+        "SCOPE_SHORT": {
+          "RoleScope": "Роли",
+          "AccountTypeScope": "Типы аккаунта"
+        },
+        "SCOPE_SHORT_ALL": "все"
       },
       "OAUTH": {
         "TITLE": "OAuth-приложения",

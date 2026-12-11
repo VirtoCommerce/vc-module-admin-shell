@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "Skapa ett användarkonto",
         "ROLES": "Roller",
         "ADMINISTRATOR": "Administratör",
+        "ADMINISTRATOR_READONLY_HINT": "Endast en användare med platform:security:update:administrator kan ändra detta.",
         "EMAIL_CONFIRMED": "E-posten är bekräftad",
         "PASSWORD": "Lösenord",
         "PASSWORD_REPEAT": "Upprepa lösenord",
@@ -173,7 +174,17 @@
         "DELETE_CONFIRM": "Vill du ta bort rollen {name}?",
         "SCOPE_TEXT_HINT": "Omfångsvärden (id:n), ett per post",
         "SCOPE_TEXT_PLACEHOLDER": "Skriv ett värde och tryck på Enter",
-        "SCOPES_ALL": "Inte begränsad (klicka för att lägga till omfång)"
+        "SCOPES_ALL": "Inte begränsad (klicka för att lägga till omfång)",
+        "SCOPE_ALL": {
+          "RoleScope": "Alla roller",
+          "AccountTypeScope": "Alla kontotyper"
+        },
+        "SCOPE_EMPTY_HINT": "Lämna tomt för att tillåta allt. Välj värden för att bara tillåta dem.",
+        "SCOPE_SHORT": {
+          "RoleScope": "Roller",
+          "AccountTypeScope": "Kontotyper"
+        },
+        "SCOPE_SHORT_ALL": "alla"
       },
       "OAUTH": {
         "TITLE": "OAuth-applikationer",

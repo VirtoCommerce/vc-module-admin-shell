@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "Benutzerkonto erstellen",
         "ROLES": "Rollen",
         "ADMINISTRATOR": "Administrator",
+        "ADMINISTRATOR_READONLY_HINT": "Nur ein Benutzer mit platform:security:update:administrator kann dies ändern.",
         "EMAIL_CONFIRMED": "E-Mail bestätigt",
         "PASSWORD": "Passwort",
         "PASSWORD_REPEAT": "Passwort wiederholen",
@@ -173,7 +174,17 @@
         "DELETE_CONFIRM": "Die Rolle {name} löschen?",
         "SCOPE_TEXT_HINT": "Bereichswerte (IDs), einer pro Eintrag",
         "SCOPE_TEXT_PLACEHOLDER": "Wert eingeben und Enter drücken",
-        "SCOPES_ALL": "Nicht beschränkt (klicken, um Bereiche hinzuzufügen)"
+        "SCOPES_ALL": "Nicht beschränkt (klicken, um Bereiche hinzuzufügen)",
+        "SCOPE_ALL": {
+          "RoleScope": "Alle Rollen",
+          "AccountTypeScope": "Alle Kontotypen"
+        },
+        "SCOPE_EMPTY_HINT": "Leer lassen, um alles zu erlauben. Werte auswählen, um nur diese zu erlauben.",
+        "SCOPE_SHORT": {
+          "RoleScope": "Rollen",
+          "AccountTypeScope": "Kontotypen"
+        },
+        "SCOPE_SHORT_ALL": "alle"
       },
       "OAUTH": {
         "TITLE": "OAuth-Anwendungen",

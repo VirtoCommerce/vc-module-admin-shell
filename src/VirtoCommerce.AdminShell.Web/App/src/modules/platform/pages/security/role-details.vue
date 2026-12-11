@@ -99,7 +99,7 @@ interface PermissionRow {
   scopes: string;
 }
 
-const { t } = useI18n({ useScope: "global" });
+const { t, te } = useI18n({ useScope: "global" });
 const { param: rawParam, openBlade, closeSelf, replaceWith, callParent, exposeToChildren } = useBlade();
 // the role name, also when the blade was opened from the address
 const param = computed(() => decodeBladeParam(rawParam.value));
@@ -114,11 +114,28 @@ const selection = ref<PermissionRow[]>([]);
 const keyword = ref("");
 
 const registry = computed(() => new Map(registered.value.map((p) => [p.name!, p])));
-// "—" for a permission without scopes; none assigned means all
+// "—" for a permission without scopes; none assigned means all. With both of the platform's role and account type
+// scopes, each type is named, so a type left empty reads "all"; any other scopes list their values as before.
+const OWN_SCOPE_TYPES = new Set(["RoleScope", "AccountTypeScope"]);
 function scopesText(p: Permission, known?: CatalogPermission) {
-  if (!known?.availableScopes?.length) return "—";
-  if (!p.assignedScopes?.length) return t("PLATFORM.SECURITY.ROLE.SCOPES_ALL");
-  return p.assignedScopes.map((s) => s.label || s.scope || s.type).join(", ");
+  const available = known?.availableScopes ?? [];
+  const assigned = p.assignedScopes ?? [];
+  if (!available.length) return "—";
+  if (!assigned.length) return t("PLATFORM.SECURITY.ROLE.SCOPES_ALL");
+  const value = (s: PermissionScope) => s.label || s.scope || s.type;
+  const isOwn =
+    available.length > 1 && available.every((a) => OWN_SCOPE_TYPES.has(a.type!)) && assigned.every((s) => OWN_SCOPE_TYPES.has(s.type!));
+  if (!isOwn) return assigned.map(value).join(", ");
+  return available
+    .map((a) => {
+      const values = assigned.filter((s) => s.type === a.type && s.scope).map(value);
+      return `${shortLabel(a.type!)}: ${values.length ? values.join(", ") : t("PLATFORM.SECURITY.ROLE.SCOPE_SHORT_ALL")}`;
+    })
+    .join(" · ");
+}
+function shortLabel(type: string) {
+  const key = `PLATFORM.SECURITY.ROLE.SCOPE_SHORT.${type}`;
+  return te(key) ? t(key) : type.replace(/Scope$/, "").replace(/([a-z])([A-Z])/g, "$1 $2");
 }
 const rows = computed<PermissionRow[]>(() =>
   (item.value.permissions ?? [])

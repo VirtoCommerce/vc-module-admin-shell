@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "创建用户账户",
         "ROLES": "角色",
         "ADMINISTRATOR": "管理员",
+        "ADMINISTRATOR_READONLY_HINT": "只有拥有 platform:security:update:administrator 权限的用户才能更改此项。",
         "EMAIL_CONFIRMED": "电子邮件已确认",
         "PASSWORD": "密码",
         "PASSWORD_REPEAT": "重复密码",
@@ -173,7 +174,17 @@
         "DELETE_CONFIRM": "删除角色 {name}？",
         "SCOPE_TEXT_HINT": "范围值（ID），每项一个",
         "SCOPE_TEXT_PLACEHOLDER": "输入值后按 Enter",
-        "SCOPES_ALL": "不限（点击添加范围）"
+        "SCOPES_ALL": "不限（点击添加范围）",
+        "SCOPE_ALL": {
+          "RoleScope": "所有角色",
+          "AccountTypeScope": "所有账户类型"
+        },
+        "SCOPE_EMPTY_HINT": "留空表示全部允许。选择值则只允许这些值。",
+        "SCOPE_SHORT": {
+          "RoleScope": "角色",
+          "AccountTypeScope": "账户类型"
+        },
+        "SCOPE_SHORT_ALL": "全部"
       },
       "OAUTH": {
         "TITLE": "OAuth 应用",
