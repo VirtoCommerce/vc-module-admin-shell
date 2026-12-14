@@ -6,7 +6,27 @@
     :header="$t('SHELL.DASHBOARD.ALERTS.TITLE')"
     icon="lucide-bell"
   >
-    <template #actions>
+    <!-- "View all": in the header; on a phone under the list, where the header has no room beside the title -->
+    <template
+      v-if="!isMobile"
+      #actions
+    >
+      <button
+        type="button"
+        class="dash-view-all"
+        @click="router.push({ path: NOTIFICATIONS_ROUTE })"
+      >
+        {{ $t("SHELL.DASHBOARD.VIEW_ALL") }}
+        <VcIcon
+          icon="lucide-arrow-right"
+          size="xs"
+        />
+      </button>
+    </template>
+    <template
+      v-if="isMobile"
+      #footer
+    >
       <button
         type="button"
         class="dash-view-all"
@@ -70,7 +90,7 @@
 </template>
 
 <script lang="ts" setup>
-import { DashboardWidgetCard, useNotificationStore } from "@vc-shell/framework";
+import { DashboardWidgetCard, useNotificationStore, useResponsive } from "@vc-shell/framework";
 import { VcIcon } from "@vc-shell/framework/ui";
 import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
@@ -79,6 +99,7 @@ import { formatWhen } from "./api";
 
 const store = useNotificationStore();
 const router = useRouter();
+const { isMobile } = useResponsive();
 
 onMounted(() => {
   if (!store.history.value.length) store.loadHistory();
