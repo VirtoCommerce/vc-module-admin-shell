@@ -688,6 +688,22 @@
       "JSON_UNKNOWN_ROLES": "Roller som ikke finnes her: {roles}",
       "UNDO_ALL_CONFIRM": "Angre alle endringer i dashbordet? Reglene forsvinner; når du lagrer, gjelder modulenes oppsett og brukernes frihet til å endre sitt igjen.",
       "CHANGED_ELSEWHERE": "Noen andre har endret dashbordet i mellomtiden. Oppdater og gjør endringene på nytt."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Mine varsler",
+      "NOTIFICATION": "Varsel",
+      "STATUS": "Status",
+      "DATE": "Dato",
+      "UNREAD": "Ulest",
+      "MARK_READ": "Merk som lest",
+      "MARK_ALL_READ": "Merk alle som lest",
+      "EMPTY": "Ingen varsler ennå",
+      "KIND": {
+        "FAILED": "Mislyktes",
+        "SUCCEEDED": "Fullført",
+        "RUNNING": "Kjører",
+        "INFO": "Info"
+      }
     }
   }
 }

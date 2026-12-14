@@ -688,6 +688,22 @@
       "JSON_UNKNOWN_ROLES": "ここにないロール：{roles}",
       "UNDO_ALL_CONFIRM": "ダッシュボードの変更をすべて元に戻しますか？ルールは削除され、保存するとモジュールの配置とユーザーが自分の配置を変更できる状態に戻ります。",
       "CHANGED_ELSEWHERE": "その間に別のユーザーがダッシュボードを変更しました。更新してから、もう一度変更してください。"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "マイ通知",
+      "NOTIFICATION": "通知",
+      "STATUS": "ステータス",
+      "DATE": "日付",
+      "UNREAD": "未読",
+      "MARK_READ": "既読にする",
+      "MARK_ALL_READ": "すべて既読にする",
+      "EMPTY": "通知はまだありません",
+      "KIND": {
+        "FAILED": "失敗",
+        "SUCCEEDED": "成功",
+        "RUNNING": "実行中",
+        "INFO": "情報"
+      }
     }
   }
 }

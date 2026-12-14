@@ -688,6 +688,22 @@
       "JSON_UNKNOWN_ROLES": "Rooleja, joita täällä ei ole: {roles}",
       "UNDO_ALL_CONFIRM": "Kumotaanko kaikki koontinäytön muutokset? Säännöt poistuvat; tallennuksen jälkeen moduulien asettelu ja käyttäjien vapaus muuttaa omaansa ovat taas voimassa.",
       "CHANGED_ELSEWHERE": "Joku muu muutti koontinäyttöä sillä välin. Päivitä ja tee muutokset uudelleen."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Omat ilmoitukset",
+      "NOTIFICATION": "Ilmoitus",
+      "STATUS": "Tila",
+      "DATE": "Päivämäärä",
+      "UNREAD": "Lukematon",
+      "MARK_READ": "Merkitse luetuksi",
+      "MARK_ALL_READ": "Merkitse kaikki luetuiksi",
+      "EMPTY": "Ei vielä ilmoituksia",
+      "KIND": {
+        "FAILED": "Epäonnistui",
+        "SUCCEEDED": "Onnistui",
+        "RUNNING": "Käynnissä",
+        "INFO": "Tieto"
+      }
     }
   }
 }
