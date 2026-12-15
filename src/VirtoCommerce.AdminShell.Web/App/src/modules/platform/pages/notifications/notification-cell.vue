@@ -20,17 +20,13 @@
 </template>
 
 <script setup lang="ts">
-import { NotificationContextKey, useNotificationStore } from "@vc-shell/framework";
+import { NotificationContextKey } from "@vc-shell/framework";
 import { computed, provide } from "vue";
-import type { ShellNotification } from "../../../../shell/notifications";
+import { useNotificationTemplate, type ShellNotification } from "../../../../shell/notifications";
 
 const props = defineProps<{ notification: ShellNotification }>();
-const store = useNotificationStore();
 
-const template = computed(() => {
-  const type = props.notification.notifyType;
-  return type ? store.registry.get(type)?.template : undefined;
-});
+const template = useNotificationTemplate(() => props.notification);
 
 // a module's template reads its notification from this context, as in the bell
 provide(

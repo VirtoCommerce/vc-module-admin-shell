@@ -700,6 +700,7 @@
       "EMPTY": "لا توجد إشعارات بعد",
       "KIND": {
         "FAILED": "فشل",
+        "CANCELED": "ملغى",
         "SUCCEEDED": "نجح",
         "RUNNING": "قيد التشغيل",
         "INFO": "معلومات"

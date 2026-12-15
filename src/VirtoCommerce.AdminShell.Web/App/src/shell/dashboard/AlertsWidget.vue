@@ -1,5 +1,5 @@
 <!-- Alerts and Notifications (Dashboard.jsx AlertsWidget): the user's unread platform notifications
-     (job results, exports, system messages), live over SignalR; dismissing one marks it read. "View all" opens the
+     (job results, exports, system messages), live over SignalR; dismissing one marks it read, on the server too. "View all" opens the
      Notifications screen with every notification the platform keeps. -->
 <template>
   <DashboardWidgetCard
@@ -90,11 +90,11 @@
 </template>
 
 <script lang="ts" setup>
-import { DashboardWidgetCard, useNotificationStore, useResponsive } from "@vc-shell/framework";
+import { DashboardWidgetCard, notification, useNotificationStore, useResponsive } from "@vc-shell/framework";
 import { VcIcon } from "@vc-shell/framework/ui";
 import { computed, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { NOTIFICATIONS_ROUTE, notificationKind, type ShellNotification } from "../notifications";
+import { NOTIFICATIONS_ROUTE, markNotificationRead, notificationKind, type ShellNotification } from "../notifications";
 import { formatWhen } from "./api";
 
 const store = useNotificationStore();
@@ -112,11 +112,20 @@ const alerts = computed(() =>
     .slice(0, 3),
 );
 
-const dismiss = (alert: ShellNotification) => store.markAsRead(alert);
+// read here, in the bell and on My notifications; the server saves it, so it stays dismissed after a reload
+async function dismiss(alert: ShellNotification) {
+  store.markAsRead(alert);
+  if (!alert.id) return;
+  try {
+    await markNotificationRead(alert.id);
+  } catch (error) {
+    notification.error((error as Error).message);
+  }
+}
 
-// the card's stripe: a running job and an informational message both take the default one
+// the card's stripe: a running or canceled job and an informational message take the default one
 function kindOf(alert: ShellNotification): "danger" | "success" | "info" {
   const kind = notificationKind(alert);
-  return kind === "running" ? "info" : kind;
+  return kind === "danger" || kind === "success" ? kind : "info";
 }
 </script>

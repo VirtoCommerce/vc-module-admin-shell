@@ -700,6 +700,7 @@
       "EMPTY": "暂无通知",
       "KIND": {
         "FAILED": "失败",
+        "CANCELED": "已取消",
         "SUCCEEDED": "成功",
         "RUNNING": "运行中",
         "INFO": "信息"

@@ -22,7 +22,7 @@
       <VcColumn
         id="status"
         :title="$t('PLATFORM.NOTIFICATIONS.STATUS')"
-        width="150px"
+        :width="statusWidth"
         mobile-role="status"
       >
         <template #body="{ data }">
@@ -75,13 +75,14 @@ import {
   type IBladeToolbar,
 } from "@vc-shell/framework";
 import { VcBlade, VcColumn, VcDataTable, VcStatus } from "@vc-shell/framework/ui";
-import { computed, ref, watch } from "vue";
+import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { refreshItem } from "../../composables/blade";
 import { PAGE_SIZE } from "../../composables/list";
 import {
   markNotificationRead,
   notificationKind,
+  onPushNotification,
   type NotificationKind,
   type ShellNotification,
 } from "../../../../shell/notifications";
@@ -94,14 +95,30 @@ defineBlade({
   isWorkspace: true,
 });
 
-const STATUS: Record<NotificationKind, { variant: "danger" | "success" | "info" | "primary"; label: string }> = {
+const STATUS: Record<
+  NotificationKind,
+  { variant: "danger" | "warning" | "success" | "info" | "primary"; label: string }
+> = {
   danger: { variant: "danger", label: "PLATFORM.NOTIFICATIONS.KIND.FAILED" },
+  canceled: { variant: "warning", label: "PLATFORM.NOTIFICATIONS.KIND.CANCELED" },
   success: { variant: "success", label: "PLATFORM.NOTIFICATIONS.KIND.SUCCEEDED" },
   running: { variant: "primary", label: "PLATFORM.NOTIFICATIONS.KIND.RUNNING" },
   info: { variant: "info", label: "PLATFORM.NOTIFICATIONS.KIND.INFO" },
 };
 
 const { t } = useI18n({ useScope: "global" });
+
+// wide enough for the longest status in the UI's language ("Fehlgeschlagen"): the label, then the badge's dot and
+// padding (42px) and the cell's padding (36px), with some room to spare
+const measure = document.createElement("canvas").getContext("2d");
+function labelWidth(label: string) {
+  if (!measure) return label.length * 7;
+  measure.font = `500 12px ${getComputedStyle(document.body).fontFamily}`;
+  return measure.measureText(label).width;
+}
+const statusWidth = computed(
+  () => `${Math.ceil(Math.max(...Object.values(STATUS).map((x) => labelWidth(t(x.label))))) + 88}px`,
+);
 
 // as the Date column shows it: the user's regional format and time zone
 const formatDate = (value?: string | Date) => regionalSettings.formatDateTime(value);
@@ -123,6 +140,10 @@ const { loading, action: load } = useAsync(async () => {
   notifications.value = (result.notifyEvents ?? []) as ShellNotification[];
   totalCount.value = result.totalCount ?? 0;
   newCount.value = result.newCount ?? 0;
+  // a page past the last one (an old link, or fewer notifications since): the last page instead
+  if (!notifications.value.length && totalCount.value && pagination.skip >= totalCount.value) {
+    pagination.goToPage(Math.ceil(totalCount.value / PAGE_SIZE));
+  }
 });
 
 /** Marked read here, in the bell and on the dashboard; the server saves it. Opening a notification reads it. */
@@ -165,13 +186,22 @@ watch(
   () => pagination.skip,
   () => load(),
 );
-// a notification that arrives while the screen is open shows up on the first page
-watch(
-  () => store.realtime.value.length,
-  () => {
-    if (!pagination.skip && !loading.value) load();
-  },
-);
+// a notification pushed while the screen is open: a new one shows up on the first page, an update (a job that ended,
+// an index build's progress) wherever it is shown; a burst of them reloads once
+const RELOAD_DELAY = 1000;
+let reloadTimer: ReturnType<typeof setTimeout> | undefined;
+const stopListening = onPushNotification((message) => {
+  const shown = notifications.value.some((x) => x.id === message.id);
+  if ((pagination.skip && !shown) || reloadTimer) return;
+  reloadTimer = setTimeout(() => {
+    reloadTimer = undefined;
+    load();
+  }, RELOAD_DELAY);
+});
+onBeforeUnmount(() => {
+  stopListening();
+  clearTimeout(reloadTimer);
+});
 
 const toolbar = computed<IBladeToolbar[]>(() => [
   refreshItem(() => load()),
@@ -237,8 +267,33 @@ const toolbar = computed<IBladeToolbar[]>(() => [
   }
 
   &__row--new {
-    .platform-notification__title {
+    .platform-notification__title,
+    .vc-notification-template__title {
       font-weight: 700;
+    }
+  }
+
+  /* a module's template (a job's) drawn like the other rows: the Status column shows how it ended and the Date column
+     when, so its icon and its time (in the browser's language) are left out, and its text takes the rows' sizes */
+  &__cell .vc-notification-template {
+    &__icon-container,
+    &__time {
+      display: none;
+    }
+
+    &__title {
+      color: var(--color-neutral-900);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 20px;
+    }
+
+    &__content-body,
+    &__content-body .vc-hint {
+      color: var(--color-neutral-500);
+      font-size: 13px;
+      line-height: 18px;
+      margin: 0;
     }
   }
 }
@@ -251,12 +306,15 @@ const toolbar = computed<IBladeToolbar[]>(() => [
 
   &__title {
     color: var(--color-neutral-900);
+    font-size: 14px;
     font-weight: 500;
+    line-height: 20px;
   }
 
   &__text {
     color: var(--color-neutral-500);
     font-size: 13px;
+    line-height: 18px;
     white-space: normal;
   }
 }

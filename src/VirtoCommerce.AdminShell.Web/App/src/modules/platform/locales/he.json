@@ -700,6 +700,7 @@
       "EMPTY": "אין עדיין התראות",
       "KIND": {
         "FAILED": "נכשל",
+        "CANCELED": "בוטל",
         "SUCCEEDED": "הצליח",
         "RUNNING": "פועל",
         "INFO": "מידע"

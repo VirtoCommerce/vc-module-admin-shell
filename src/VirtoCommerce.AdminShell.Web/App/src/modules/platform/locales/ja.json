@@ -700,6 +700,7 @@
       "EMPTY": "通知はまだありません",
       "KIND": {
         "FAILED": "失敗",
+        "CANCELED": "キャンセル済み",
         "SUCCEEDED": "成功",
         "RUNNING": "実行中",
         "INFO": "情報"

@@ -700,6 +700,7 @@
       "EMPTY": "Inga aviseringar ännu",
       "KIND": {
         "FAILED": "Misslyckades",
+        "CANCELED": "Avbruten",
         "SUCCEEDED": "Lyckades",
         "RUNNING": "Pågår",
         "INFO": "Info"

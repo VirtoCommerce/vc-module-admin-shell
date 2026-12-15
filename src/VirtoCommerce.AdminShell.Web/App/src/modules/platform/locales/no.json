@@ -700,6 +700,7 @@
       "EMPTY": "Ingen varsler ennå",
       "KIND": {
         "FAILED": "Mislyktes",
+        "CANCELED": "Avbrutt",
         "SUCCEEDED": "Fullført",
         "RUNNING": "Kjører",
         "INFO": "Info"

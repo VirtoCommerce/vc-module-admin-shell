@@ -316,6 +316,24 @@
     line-height: 18px;
     overflow-wrap: anywhere;
   }
+
+  /* the time in the UI's language (NotificationItem): vc-shell's template writes its own in the browser's */
+  .vc-notification-template__time {
+    display: none;
+  }
+
+  &__time {
+    color: var(--color-neutral-500);
+    display: block;
+    font-size: 11px;
+    line-height: 14px;
+    margin-top: 2px;
+  }
+
+  /* under the text, past the template's icon (41px and its 1rem margin) */
+  &__body:has(.vc-notification-template__icon-container) &__time {
+    padding-inline-start: calc(41px + 1rem);
+  }
 }
 
 .as-panel {

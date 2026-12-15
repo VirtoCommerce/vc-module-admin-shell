@@ -700,6 +700,7 @@
       "EMPTY": "Ei vielä ilmoituksia",
       "KIND": {
         "FAILED": "Epäonnistui",
+        "CANCELED": "Peruutettu",
         "SUCCEEDED": "Onnistui",
         "RUNNING": "Käynnissä",
         "INFO": "Tieto"

@@ -29,23 +29,34 @@
           >{{ notification.description }}</span
         >
       </NotificationTemplate>
+      <time
+        v-if="when"
+        class="as-notif__time"
+        >{{ when }}</time
+      >
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { NotificationContextKey, NotificationTemplate, useNotificationStore } from "@vc-shell/framework";
+import { NotificationContextKey, NotificationTemplate } from "@vc-shell/framework";
 import { computed, provide } from "vue";
-import { NOTIFICATION_LOOK, notificationKind, type ShellNotification } from "./notifications";
+import { useI18n } from "vue-i18n";
+import {
+  NOTIFICATION_LOOK,
+  notificationKind,
+  relativeTime,
+  useNotificationTemplate,
+  type ShellNotification,
+} from "./notifications";
 
 const props = defineProps<{ notification: ShellNotification }>();
-const store = useNotificationStore();
+const { locale } = useI18n({ useScope: "global" });
 
-const template = computed(() => {
-  const type = props.notification.notifyType;
-  return type ? store.registry.get(type)?.template : undefined;
-});
+const template = useNotificationTemplate(() => props.notification);
 const look = computed(() => NOTIFICATION_LOOK[notificationKind(props.notification)]);
+// in the UI's language: vc-shell's template writes its own time in the browser's, so that one is hidden (_shell.scss)
+const when = computed(() => relativeTime(props.notification.created, locale.value));
 
 // a module's template reads its notification from this context, as in vc-shell's own bell
 provide(

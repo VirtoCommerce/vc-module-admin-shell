@@ -700,6 +700,7 @@
       "EMPTY": "Ancora nessuna notifica",
       "KIND": {
         "FAILED": "Non riuscito",
+        "CANCELED": "Annullato",
         "SUCCEEDED": "Riuscito",
         "RUNNING": "In corso",
         "INFO": "Informazione"

@@ -700,6 +700,7 @@
       "EMPTY": "Brak powiadomień",
       "KIND": {
         "FAILED": "Niepowodzenie",
+        "CANCELED": "Anulowano",
         "SUCCEEDED": "Powodzenie",
         "RUNNING": "W toku",
         "INFO": "Informacja"
