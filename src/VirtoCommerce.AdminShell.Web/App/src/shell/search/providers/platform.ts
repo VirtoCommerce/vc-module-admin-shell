@@ -13,11 +13,27 @@ import {
   type SettingSchema,
 } from "../../../modules/platform/composables/settings";
 import { globalSearch, type SearchItem } from "../globalSearch";
-import { openBlade } from "../navigation";
+import { goTo, openBlade } from "../navigation";
+import { NOTIFICATIONS_ROUTE } from "../../notifications";
 import { request } from "../../../api/http";
 import { rootedUrl } from "../../../utils/url";
 
 const MENU_ICON = "lucide-panel-left";
+
+/**
+ * The shell's screens that have their own way in instead of a menu item (bladeDiscovery's NOT_IN_MENU), found under
+ * Menu all the same. Title and place are translation keys; `keywords` are English words that find it in any language.
+ */
+const OWN_SCREENS = [
+  {
+    id: "shell.my-notifications",
+    title: "PLATFORM.NOTIFICATIONS.TITLE",
+    where: "SHELL.NAV.NOTIFICATIONS",
+    keywords: "notifications alerts jobs",
+    icon: "lucide-bell",
+    route: NOTIFICATIONS_ROUTE,
+  },
+];
 
 export function registerPlatformProviders(options: {
   menu: Ref<EffectiveMenu>;
@@ -27,6 +43,13 @@ export function registerPlatformProviders(options: {
 
   // Menu: every item of the user's menu (the server has left out what the user may not open); its place is the
   // description. Pinned and hidden items are found too: hiding an item tidies the panel, it doesn't make it unreachable.
+  const ownScreens = () =>
+    OWN_SCREENS.map((screen) => ({
+      ...screen,
+      title: globalSearch.translate(screen.title),
+      where: globalSearch.translate(screen.where),
+    }));
+
   function menuEntries() {
     const entries: { item: MenuItem; where: string }[] = [];
     for (const section of menu.value.sections) {
@@ -47,8 +70,8 @@ export function registerPlatformProviders(options: {
     order: 10,
     aliases: ["menu", "page", "pages"],
     isAvailable: () => menu.value.sections.length > 0,
-    search: (query, context) =>
-      globalSearch
+    search: (query, context) => [
+      ...globalSearch
         .rankItems(menuEntries(), query, (x) => [x.item.title, x.where, x.item.id], context.take)
         .map(({ item, where }) => ({
           id: item.id,
@@ -59,6 +82,16 @@ export function registerPlatformProviders(options: {
           external: item.target?.type === "url",
           execute: () => openMenuItem(item),
         })),
+      ...globalSearch
+        .rankItems(ownScreens(), query, (x) => [x.title, x.where, x.keywords], context.take)
+        .map((screen) => ({
+          id: screen.id,
+          title: screen.title,
+          description: screen.where,
+          icon: screen.icon,
+          execute: () => goTo({ path: screen.route }),
+        })),
+    ],
   });
 
   // Apps: the applications of the apps menu (AppMenu placement) the user may open; they open in a tab of their own.

@@ -688,6 +688,23 @@
       "JSON_UNKNOWN_ROLES": "Diese Rollen gibt es hier nicht: {roles}",
       "UNDO_ALL_CONFIRM": "Alle Änderungen am Dashboard rückgängig machen? Die Regeln entfallen; nach dem Speichern gelten wieder das Layout der Module und die Freiheit der Benutzer, ihres zu ändern.",
       "CHANGED_ELSEWHERE": "Jemand anderes hat das Dashboard inzwischen geändert. Aktualisieren Sie und nehmen Sie Ihre Änderungen erneut vor."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Meine Benachrichtigungen",
+      "NOTIFICATION": "Benachrichtigung",
+      "STATUS": "Status",
+      "DATE": "Datum",
+      "UNREAD": "Ungelesen",
+      "MARK_READ": "Als gelesen markieren",
+      "MARK_ALL_READ": "Alle als gelesen markieren",
+      "EMPTY": "Noch keine Benachrichtigungen",
+      "KIND": {
+        "FAILED": "Fehlgeschlagen",
+        "CANCELED": "Abgebrochen",
+        "SUCCEEDED": "Erfolgreich",
+        "RUNNING": "Läuft",
+        "INFO": "Info"
+      }
     }
   }
 }
