@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "יצירת חשבון משתמש",
         "ROLES": "תפקידים",
         "ADMINISTRATOR": "מנהל מערכת",
+        "ADMINISTRATOR_READONLY_HINT": "רק משתמש עם platform:security:update:administrator יכול לשנות זאת.",
         "EMAIL_CONFIRMED": "הדוא״ל אושר",
         "PASSWORD": "סיסמה",
         "PASSWORD_REPEAT": "אימות סיסמה",
@@ -173,7 +174,17 @@
         "DELETE_CONFIRM": "האם למחוק את התפקיד {name}?",
         "SCOPE_TEXT_HINT": "ערכי היקף (מזהים), אחד בכל רשומה",
         "SCOPE_TEXT_PLACEHOLDER": "יש להקליד ערך וללחוץ Enter",
-        "SCOPES_ALL": "ללא הגבלה (יש ללחוץ כדי להוסיף היקפים)"
+        "SCOPES_ALL": "ללא הגבלה (יש ללחוץ כדי להוסיף היקפים)",
+        "SCOPE_ALL": {
+          "RoleScope": "כל התפקידים",
+          "AccountTypeScope": "כל סוגי החשבונות"
+        },
+        "SCOPE_EMPTY_HINT": "השאירו ריק כדי לאפשר הכול. בחרו ערכים כדי לאפשר רק אותם.",
+        "SCOPE_SHORT": {
+          "RoleScope": "תפקידים",
+          "AccountTypeScope": "סוגי חשבונות"
+        },
+        "SCOPE_SHORT_ALL": "הכול"
       },
       "OAUTH": {
         "TITLE": "אפליקציות OAuth",

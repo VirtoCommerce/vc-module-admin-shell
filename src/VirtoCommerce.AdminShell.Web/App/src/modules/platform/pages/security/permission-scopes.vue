@@ -23,6 +23,8 @@
             v-model="values[scope.type!]"
             :label="label(scope.type!)"
             :options="options[scope.type!] ?? []"
+            :placeholder="allLabel(scope.type!)"
+            :hint="allLabel(scope.type!) ? $t('PLATFORM.SECURITY.ROLE.SCOPE_EMPTY_HINT') : undefined"
             option-value="id"
             option-label="name"
             multiple
@@ -126,6 +128,13 @@ const toggles = ref<Record<string, boolean>>({});
 const label = (type: string) => {
   const key = `PLATFORM.SECURITY.ROLE.SCOPE_TYPES.${type}`;
   return te(key) ? t(key) : type.replace(/([a-z])([A-Z])/g, "$1 $2");
+};
+
+// The platform's role and account type scopes: an empty picker is no limit, so it says what it allows ("All roles").
+// Other modules' scopes keep their plain picker.
+const allLabel = (type: string) => {
+  const key = `PLATFORM.SECURITY.ROLE.SCOPE_ALL.${type}`;
+  return te(key) ? t(key) : undefined;
 };
 
 const { loading, action: load } = useAsync(async () => {

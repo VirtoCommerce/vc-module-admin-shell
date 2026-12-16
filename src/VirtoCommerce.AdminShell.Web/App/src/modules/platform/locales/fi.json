@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "Luo käyttäjätili",
         "ROLES": "Roolit",
         "ADMINISTRATOR": "Järjestelmänvalvoja",
+        "ADMINISTRATOR_READONLY_HINT": "Vain käyttäjä, jolla on platform:security:update:administrator, voi muuttaa tätä.",
         "EMAIL_CONFIRMED": "Sähköposti vahvistettu",
         "PASSWORD": "Salasana",
         "PASSWORD_REPEAT": "Toista salasana",
@@ -173,7 +174,17 @@
         "DELETE_CONFIRM": "Poistetaanko rooli {name}?",
         "SCOPE_TEXT_HINT": "Laajuuden arvot (ID:t), yksi kuhunkin kohtaan",
         "SCOPE_TEXT_PLACEHOLDER": "Kirjoita arvo ja paina Enter",
-        "SCOPES_ALL": "Ei rajattu (lisää laajuuksia napsauttamalla)"
+        "SCOPES_ALL": "Ei rajattu (lisää laajuuksia napsauttamalla)",
+        "SCOPE_ALL": {
+          "RoleScope": "Kaikki roolit",
+          "AccountTypeScope": "Kaikki tilityypit"
+        },
+        "SCOPE_EMPTY_HINT": "Jätä tyhjäksi salliaksesi kaiken. Valitse arvot salliaksesi vain ne.",
+        "SCOPE_SHORT": {
+          "RoleScope": "Roolit",
+          "AccountTypeScope": "Tilityypit"
+        },
+        "SCOPE_SHORT_ALL": "kaikki"
       },
       "OAUTH": {
         "TITLE": "OAuth-sovellukset",

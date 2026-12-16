@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "Criar uma conta de usuário",
         "ROLES": "Funções",
         "ADMINISTRATOR": "Administrador",
+        "ADMINISTRATOR_READONLY_HINT": "Apenas um usuário com platform:security:update:administrator pode alterar isto.",
         "EMAIL_CONFIRMED": "E-mail confirmado",
         "PASSWORD": "Senha",
         "PASSWORD_REPEAT": "Repetir senha",
@@ -173,7 +174,17 @@
         "DELETE_CONFIRM": "Excluir a função {name}?",
         "SCOPE_TEXT_HINT": "Valores do escopo (IDs), um por entrada",
         "SCOPE_TEXT_PLACEHOLDER": "Digite um valor e pressione Enter",
-        "SCOPES_ALL": "Sem limite (clique para adicionar escopos)"
+        "SCOPES_ALL": "Sem limite (clique para adicionar escopos)",
+        "SCOPE_ALL": {
+          "RoleScope": "Todas as funções",
+          "AccountTypeScope": "Todos os tipos de conta"
+        },
+        "SCOPE_EMPTY_HINT": "Deixe vazio para permitir tudo. Escolha valores para permitir apenas esses.",
+        "SCOPE_SHORT": {
+          "RoleScope": "Funções",
+          "AccountTypeScope": "Tipos de conta"
+        },
+        "SCOPE_SHORT_ALL": "todos"
       },
       "OAUTH": {
         "TITLE": "Aplicativos OAuth",

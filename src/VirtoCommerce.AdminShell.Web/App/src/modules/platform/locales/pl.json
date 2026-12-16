@@ -98,6 +98,7 @@
         "NEW_SUBTITLE": "Utwórz konto użytkownika",
         "ROLES": "Role",
         "ADMINISTRATOR": "Administrator",
+        "ADMINISTRATOR_READONLY_HINT": "Tylko użytkownik z uprawnieniem platform:security:update:administrator może to zmienić.",
         "EMAIL_CONFIRMED": "Email potwierdzony",
         "PASSWORD": "Hasło",
         "PASSWORD_REPEAT": "Powtórz hasło",
@@ -173,7 +174,17 @@
         "DELETE_CONFIRM": "Usunąć rolę {name}?",
         "SCOPE_TEXT_HINT": "Wartości zakresu (identyfikatory), jedna na wpis",
         "SCOPE_TEXT_PLACEHOLDER": "Wpisz wartość i naciśnij Enter",
-        "SCOPES_ALL": "Bez ograniczeń (kliknij, aby dodać zakresy)"
+        "SCOPES_ALL": "Bez ograniczeń (kliknij, aby dodać zakresy)",
+        "SCOPE_ALL": {
+          "RoleScope": "Wszystkie role",
+          "AccountTypeScope": "Wszystkie typy kont"
+        },
+        "SCOPE_EMPTY_HINT": "Pozostaw puste, aby zezwolić na wszystko. Wybierz wartości, aby zezwolić tylko na nie.",
+        "SCOPE_SHORT": {
+          "RoleScope": "Role",
+          "AccountTypeScope": "Typy kont"
+        },
+        "SCOPE_SHORT_ALL": "wszystkie"
       },
       "OAUTH": {
         "TITLE": "Aplikacje OAuth",

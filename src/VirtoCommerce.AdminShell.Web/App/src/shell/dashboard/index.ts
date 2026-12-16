@@ -24,9 +24,8 @@ registerDashboardWidget({
   component: markRaw(ActivityWidget),
   size: { width: 5, height: 5 },
   position: { x: 7, y: 0 },
-  // the change log spans every object type and user, and its endpoint asks for no permission:
-  // shown to those who may audit accounts (legacy shows it only in the user details)
-  permissions: ["platform:security:read"],
+  // the change log spans every object type and user: its endpoint needs platform:changelog:read
+  permissions: ["platform:changelog:read"],
 });
 
 registerDashboardWidget({
