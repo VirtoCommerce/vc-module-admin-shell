@@ -6,7 +6,7 @@ import type { UserDetail } from "@vc-shell/framework";
 import type { Router } from "vue-router";
 import { canAccessAdminUI } from "./adminUIAccess";
 import { forgetHidden } from "./moduleErrors";
-import { oauthReturnUrl } from "./oauthReturn";
+import { getSafeAuthorizationReturnUrl } from "../utils/url";
 
 // the sign-in pages themselves, which a finished sign-in must not land on again
 const SIGN_IN_PATHS = ["/login", "/sign-in-code"];
@@ -23,11 +23,10 @@ export function takeRedirectTarget() {
 export async function goAfterSignIn(router: Router, user: UserDetail | undefined) {
   // a hidden notice about modules that failed to start shows again after a sign-in
   forgetHidden();
-  // an OAuth authorization request that sent the browser here (an agent's sign-in) goes on, as in the AngularJS admin:
-  // also for a user the platform keeps out of the admin UI, but not past an expired password
-  const authorizationRequest = oauthReturnUrl(window.location);
-  if (authorizationRequest && !user?.passwordExpired) {
-    window.location.assign(authorizationRequest);
+  // as the AngularJS admin: an OAuth request goes on, also for a user kept out of the admin UI, not past an expired password
+  const authorizationReturnUrl = getSafeAuthorizationReturnUrl();
+  if (authorizationReturnUrl && !user?.passwordExpired) {
+    window.location.assign(authorizationReturnUrl);
     return;
   }
   // as the AngularJS admin: a user the platform keeps out of the admin UI isn't sent through a password change first

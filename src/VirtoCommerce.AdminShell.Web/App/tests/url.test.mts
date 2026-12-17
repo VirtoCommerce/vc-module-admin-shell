@@ -1,8 +1,8 @@
-// Which OAuth authorization request a finished sign-in goes back to (src/shell/oauthReturn.ts).
+// The OAuth authorization request a finished sign-in goes back to (src/utils/url.ts).
 // Runs on Node's own test runner, which strips the TypeScript types itself: node --test tests/
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { oauthReturnUrl } from "../src/shell/oauthReturn.ts";
+import { getSafeAuthorizationReturnUrl } from "../src/utils/url.ts";
 
 const origin = "https://platform.example";
 const at = (returnUrl?: string) => ({
@@ -12,11 +12,14 @@ const at = (returnUrl?: string) => ({
 
 test("the platform's authorization request goes on after the sign-in", () => {
   const request = "/connect/authorize?response_type=code&client_id=mcp-client&state=opaque";
-  assert.equal(oauthReturnUrl(at(request)), request);
+  assert.equal(getSafeAuthorizationReturnUrl(at(request)), request);
 });
 
 test("an absolute address of the same platform goes on as a local one", () => {
-  assert.equal(oauthReturnUrl(at(`${origin}/connect/authorize?client_id=x`)), "/connect/authorize?client_id=x");
+  assert.equal(
+    getSafeAuthorizationReturnUrl(at(`${origin}/connect/authorize?client_id=x`)),
+    "/connect/authorize?client_id=x",
+  );
 });
 
 for (const returnUrl of [
@@ -29,6 +32,6 @@ for (const returnUrl of [
   "/connect/authorize/../../api/platform/security/users",
 ]) {
   test(`any other return address is not an authorization request: ${returnUrl}`, () => {
-    assert.equal(oauthReturnUrl(at(returnUrl)), undefined);
+    assert.equal(getSafeAuthorizationReturnUrl(at(returnUrl)), undefined);
   });
 }
