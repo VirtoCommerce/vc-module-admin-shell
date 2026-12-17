@@ -32,7 +32,7 @@
               v-model="item.email"
               type="email"
               :label="$t('PLATFORM.SECURITY.USERS.EMAIL')"
-              :disabled="!canEditProfile"
+              :disabled="!canEditProfile || !canChangeEmail"
             />
           </VcCol>
         </VcRow>
@@ -43,7 +43,10 @@
               :label="$t('PLATFORM.SECURITY.USERS.ACCOUNT_TYPE')"
               :options="accountTypeOptions"
               :clearable="false"
-              :disabled="!isNew && (!canManageTarget || !hasAccess('platform:security:update:accounttype') || administratorTypeLocked)"
+              :disabled="
+                !isNew &&
+                (!canManageTarget || !hasAccess('platform:security:update:accounttype') || administratorTypeLocked)
+              "
             />
           </VcCol>
           <VcCol>
@@ -73,7 +76,9 @@
               v-model="item.isAdministrator"
               :label="$t('PLATFORM.SECURITY.USER.ADMINISTRATOR')"
               :disabled="!canEditProfile || !canManageAdministrators"
-              :label-tooltip="canManageAdministrators ? undefined : $t('PLATFORM.SECURITY.USER.ADMINISTRATOR_READONLY_HINT')"
+              :label-tooltip="
+                canManageAdministrators ? undefined : $t('PLATFORM.SECURITY.USER.ADMINISTRATOR_READONLY_HINT')
+              "
             />
           </VcCol>
           <VcCol v-if="!isNew">
@@ -86,7 +91,28 @@
         </VcRow>
 
         <template v-if="isNew">
-          <VcRow class="tw-gap-4">
+          <!-- a password only from a user who may manage sign-in methods; without one an employee or integration account
+               signs in with SSO or an API key, and its Password method is turned off -->
+          <VcSwitch
+            v-if="canSetPassword"
+            v-model="setPassword"
+            :label="$t('PLATFORM.SECURITY.USER_SIGN_IN.SET_PASSWORD')"
+          />
+          <VcBanner
+            v-if="!setPassword"
+            variant="info"
+            icon="lucide-shield-check"
+          >
+            {{
+              isCustomerType
+                ? $t("PLATFORM.SECURITY.USER_SIGN_IN.NO_PASSWORD_CUSTOMER")
+                : $t("PLATFORM.SECURITY.USER_SIGN_IN.NO_PASSWORD_EMPLOYEE")
+            }}
+          </VcBanner>
+          <VcRow
+            v-if="setPassword"
+            class="tw-gap-4"
+          >
             <VcCol>
               <VcInput
                 v-model="password"
@@ -202,6 +228,7 @@ import {
   useLoading,
   usePermissions,
   usePopup,
+  useUser,
   type ApplicationUser,
   type IBladeToolbar,
 } from "@vc-shell/framework";
@@ -231,6 +258,7 @@ import {
   useSecurityLookups,
 } from "../../composables/security";
 import { allowAll, isAssignable, isRefusal, type UserManagementOptions } from "../../composables/userManagement";
+import { getUserSignInMethods } from "../../composables/userSignInMethods";
 
 defineBlade({
   url: "/user",
@@ -250,12 +278,15 @@ const item = ref<ApplicationUser>({ roles: [] });
 const locked = ref(false);
 // what the signed-in user may do with this account and its roles, as the platform checks it on save
 const managementOptions = ref<UserManagementOptions>(allowAll);
-const passwordChangeEnabled = ref(false);
-const passwordLogin = ref(true);
 const apiKeyCount = ref(0);
 const sessionCount = ref(0);
 const password = ref("");
 const passwordRepeat = ref("");
+// a new account gets a password only with platform:security:update:password (the platform refuses it otherwise)
+const canSetPassword = computed(() => hasAccess("platform:security:update:password"));
+const setPassword = ref(false);
+const isCustomerType = computed(() => !item.value.userType || item.value.userType === "Customer");
+const activeSignInMethods = ref(0);
 const { errors: passwordErrors, check: checkPassword } = usePasswordCheck(() => item.value.userName, password);
 
 const title = computed(() => (isNew.value ? t("PLATFORM.SECURITY.USER.NEW_TITLE") : (item.value.userName ?? "")));
@@ -274,6 +305,13 @@ const canManageTarget = computed(() => isNew.value || managementOptions.value.ca
 // The profile (name, email, status, administrator switch) is edited only by a user who may save it
 const canEditProfile = computed(() =>
   isNew.value ? hasAccess("platform:security:create") : canManageTarget.value && hasAccess("platform:security:update"),
+);
+
+// A set-password link goes to the email: another user's email is changed only with platform:security:update:email
+// (the platform checks its account type scope on save)
+const { user: currentUser } = useUser();
+const canChangeEmail = computed(
+  () => isNew.value || item.value.id === currentUser.value?.id || hasAccess("platform:security:update:email"),
 );
 
 // A value the options don't list (or no options: the account options could not be read) is still shown
@@ -306,7 +344,9 @@ const roleOptions = computed(() =>
 const roleIds = computed({
   get: () => (item.value.roles ?? []).map((r) => r.id!),
   set: (ids: string[]) => {
-    const kept = (item.value.roles ?? []).filter((r) => !ids.includes(r.id!) && !isAssignable(managementOptions.value, r.name));
+    const kept = (item.value.roles ?? []).filter(
+      (r) => !ids.includes(r.id!) && !isAssignable(managementOptions.value, r.name),
+    );
     item.value.roles = [
       ...ids.map((id) => item.value.roles?.find((r) => r.id === id) ?? lookups.roles.value.find((r) => r.id === id)!),
       ...kept,
@@ -317,7 +357,9 @@ const roleIds = computed({
 const valid = computed(
   () =>
     !!item.value.userName &&
-    (!isNew.value || ((!password.value || !passwordErrors.value) && password.value === passwordRepeat.value)),
+    (!isNew.value ||
+      !setPassword.value ||
+      (!!password.value && !passwordErrors.value && password.value === passwordRepeat.value)),
 );
 
 const form = usePlatformBladeForm({
@@ -346,29 +388,23 @@ const { loading: loadLoading, action: load } = useAsync(async () => {
     return;
   }
   const user = await client.getUserById(param.value!);
-  const [changeEnabled, loginTypes, options] = await Promise.all([
-    client.passwordChangeEnabled(),
-    client.getLoginTypes(),
-    loadUserManagementOptions(user.id),
-    refreshAccount(user.id!),
-  ]);
+  const [options] = await Promise.all([loadUserManagementOptions(user.id), refreshAccount(user.id!)]);
   item.value = user;
   managementOptions.value = options;
-  // typed as UserLockedResult but the endpoint returns { enabled }
-  passwordChangeEnabled.value = !!(changeEnabled as { enabled?: boolean }).enabled;
-  passwordLogin.value = (loginTypes ?? []).some((x) => x.authenticationType === "Password" && x.enabled);
   form.setBaseline();
 });
 
 // the lock state and the widget counts: what the toolbar actions and the child blades change besides the user itself
 async function refreshAccount(userId = item.value.id!) {
   const client = await getApiClient();
-  const [lockState, keys, sessions] = await Promise.all([
+  const [lockState, keys, sessions, signIn] = await Promise.all([
     client.isUserLocked(userId),
     client.getUserApiKeys(userId),
     client.searchUserSessions(userId, { userId, take: 0 }),
+    getUserSignInMethods(userId).catch(() => undefined),
   ]);
   locked.value = !!lockState.locked;
+  activeSignInMethods.value = signIn ? signIn.methods.filter((m) => m.isActive).length : 0;
   apiKeyCount.value = keys?.length ?? 0;
   sessionCount.value = sessions.totalCount ?? 0;
 }
@@ -392,7 +428,11 @@ const reload = () => (form.isModified.value ? refreshAccount() : load());
 const { loading: saveLoading, action: save } = useAsync(async () => {
   const client = await getApiClient();
   if (isNew.value) {
-    ensureSucceeded(await securityCall(client.create({ ...item.value, password: password.value || undefined })));
+    ensureSucceeded(
+      await securityCall(
+        client.create({ ...item.value, password: (setPassword.value && password.value) || undefined }),
+      ),
+    );
     const created = await client.getUserByName(item.value.userName!);
     notification.success(t("PLATFORM.COMMON.SAVED"));
     form.setBaseline();
@@ -442,14 +482,6 @@ const toolbar = computed<IBladeToolbar[]>(() =>
             return load();
           },
         }),
-        {
-          id: "password",
-          title: t("SHELL.ACCOUNT.CHANGE_PASSWORD"),
-          icon: "lucide-key-round",
-          permissions: ["platform:security:update"],
-          isVisible: computed(() => passwordChangeEnabled.value && passwordLogin.value && canManageTarget.value),
-          clickHandler: () => openBlade({ name: "PlatformSecurityUserPassword", param: item.value.userName }),
-        },
         {
           id: "lock",
           title: t("PLATFORM.SECURITY.USER.LOCK"),
@@ -536,6 +568,14 @@ async function loginOnBehalf() {
 }
 
 useBladeWidgets([
+  {
+    id: "PlatformUserSignInMethods",
+    icon: "lucide-shield-check",
+    title: "PLATFORM.SECURITY.USER_SIGN_IN.TITLE",
+    badge: computed(() => activeSignInMethods.value),
+    isVisible: computed(() => !isNew.value),
+    onClick: () => openBlade({ name: "PlatformSecurityUserSignInMethods", param: item.value.id }),
+  },
   {
     id: "PlatformUserApiKeys",
     icon: "lucide-key",

@@ -20,6 +20,7 @@ export { default as PlatformSecurityUserDetails } from "./security/user-details.
 export { default as PlatformSecurityUserPassword } from "./security/user-password.vue";
 export { default as PlatformSecurityUserApiKeys } from "./security/user-apikeys.vue";
 export { default as PlatformSecurityUserSessions } from "./security/user-sessions.vue";
+export { default as PlatformSecurityUserSignInMethods } from "./security/user-sign-in-methods.vue";
 export { default as PlatformSecurityUserChanges } from "./security/user-changes.vue";
 export { default as PlatformSecurityRoles } from "./security/roles.vue";
 export { default as PlatformSecurityRoleDetails } from "./security/role-details.vue";
