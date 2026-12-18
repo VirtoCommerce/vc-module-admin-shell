@@ -19,6 +19,9 @@ export interface UserSignInMethod {
   logoUrl?: string;
   priority?: number;
   isActive: boolean;
+  // the account has a setting of its own for the method; otherwise the method follows the account type defaults
+  isCustom?: boolean;
+  isActiveByDefault?: boolean;
   canCreateKey?: boolean;
   canRenameKey?: boolean;
   canDeleteKey?: boolean;
@@ -66,7 +69,8 @@ const base = (userId: string) => `/api/platform/security/users/${encodeURICompon
 export const getUserSignInMethods = (userId: string) =>
   call<UserSignInMethods>("GET", `${base(userId)}/sign-in-methods`);
 
-export const updateUserSignInMethods = (userId: string, states: { name: string; isActive: boolean }[]) =>
+// isActive null returns the method to the account type defaults
+export const updateUserSignInMethods = (userId: string, states: { name: string; isActive: boolean | null }[]) =>
   call<UserSignInMethods>("PUT", `${base(userId)}/sign-in-methods`, states);
 
 export const removeUserSignInKey = (userId: string, methodName: string, keyId: string) =>

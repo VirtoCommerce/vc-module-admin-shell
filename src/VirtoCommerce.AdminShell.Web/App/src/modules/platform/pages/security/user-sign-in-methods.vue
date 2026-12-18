@@ -66,7 +66,46 @@
               {{ method.title }}
             </h3>
             <span class="platform-usim__state">{{ method.state }}</span>
+            <span
+              v-if="method.isCustom"
+              class="platform-usim__default"
+            >
+              {{
+                $t("PLATFORM.SECURITY.USER_SIGN_IN.DEFAULT_IS", {
+                  type: data?.accountType || "-",
+                  state: method.isActiveByDefault
+                    ? $t("PLATFORM.SECURITY.USER_SIGN_IN.ON")
+                    : $t("PLATFORM.SECURITY.USER_SIGN_IN.OFF"),
+                })
+              }}
+            </span>
           </div>
+          <!-- where the state comes from: the account type defaults, or a setting of the account -->
+          <span
+            class="platform-usim__origin"
+            :class="{ 'platform-usim__origin--custom': method.isCustom }"
+            :title="
+              method.isCustom
+                ? $t('PLATFORM.SECURITY.USER_SIGN_IN.CUSTOM_HINT')
+                : $t('PLATFORM.SECURITY.USER_SIGN_IN.DEFAULT_HINT', { type: data?.accountType || '-' })
+            "
+          >
+            {{
+              method.isCustom
+                ? $t("PLATFORM.SECURITY.USER_SIGN_IN.CUSTOM")
+                : $t("PLATFORM.SECURITY.USER_SIGN_IN.DEFAULT")
+            }}
+          </span>
+          <VcButton
+            v-if="data?.canUpdateMethods && method.isCustom"
+            size="sm"
+            text
+            icon="lucide-rotate-ccw"
+            :disabled="loading"
+            :title="$t('PLATFORM.SECURITY.USER_SIGN_IN.RESET_METHOD')"
+            :aria-label="`${$t('PLATFORM.SECURITY.USER_SIGN_IN.RESET_METHOD')}: ${method.title}`"
+            @click="resetToDefault(method.name)"
+          />
           <!-- the switch shows the state to a user who may change it; a read-only user sees the state as a status -->
           <VcStatus
             v-if="!data?.canUpdateMethods"
@@ -189,7 +228,6 @@ import { useI18n } from "vue-i18n";
 import { rootedUrl } from "../../../../utils/url";
 import { regionalSettings } from "../../../../shell/regionalSettings";
 import { signInMethods } from "../../../../shell/signInMethods";
-import { refreshItem } from "../../composables/blade";
 import { ensureSucceeded, securityCall } from "../../composables/security";
 import {
   removeUserSignInKey,
@@ -212,13 +250,15 @@ const { param, openBlade, callParent, exposeToChildren } = useBlade();
 const { showConfirmation } = usePopup();
 
 const data = ref<UserSignInMethods>();
-// the switches as edited; saved together
-const states = ref<Record<string, boolean>>({});
+// the switches as edited, saved together: true or false is a setting of the account, null follows the account type defaults
+const states = ref<Record<string, boolean | null>>({});
 
-const isDirty = computed(() => (data.value?.methods ?? []).some((m) => states.value[m.name] !== m.isActive));
-const noActiveMethod = computed(
-  () => !!data.value?.methods.length && data.value.methods.every((m) => !states.value[m.name]),
-);
+const savedState = (m: UserSignInMethod) => (m.isCustom ? m.isActive : null);
+const isActive = (m: UserSignInMethod) => states.value[m.name] ?? !!m.isActiveByDefault;
+
+const isDirty = computed(() => (data.value?.methods ?? []).some((m) => states.value[m.name] !== savedState(m)));
+const noActiveMethod = computed(() => !!data.value?.methods.length && data.value.methods.every((m) => !isActive(m)));
+const hasCustom = computed(() => (data.value?.methods ?? []).some((m) => states.value[m.name] != null));
 
 const date = (value?: string) => regionalSettings.formatDate(value, { dateStyle: "medium" }) || undefined;
 
@@ -244,13 +284,13 @@ function state(method: UserSignInMethod) {
 }
 
 function warning(method: UserSignInMethod) {
-  const isActive = states.value[method.name];
-  if (method.isActive && !isActive) {
+  const active = isActive(method);
+  if (method.isActive && !active) {
     return method.kind === "Password" && method.keys?.length
       ? t("PLATFORM.SECURITY.USER_SIGN_IN.WILL_REMOVE_PASSWORD")
       : t("PLATFORM.SECURITY.USER_SIGN_IN.WILL_SIGN_OUT");
   }
-  if (!method.isActive && isActive && method.kind === "Password")
+  if (!method.isActive && active && method.kind === "Password")
     return t("PLATFORM.SECURITY.USER_SIGN_IN.WILL_NEED_PASSWORD");
   return undefined;
 }
@@ -273,7 +313,8 @@ const rows = computed(() =>
               ? "lucide-mail"
               : "lucide-fingerprint"),
       logo: rootedUrl(method.logoUrl),
-      isActive: !!states.value[method.name],
+      isActive: isActive(method),
+      isCustom: states.value[method.name] != null,
       savedActive: method.isActive,
       state: state(method),
       warning: warning(method),
@@ -285,8 +326,16 @@ function toggle(name: string, value: boolean) {
   states.value = { ...states.value, [name]: value };
 }
 
+function resetToDefault(name: string) {
+  states.value = { ...states.value, [name]: null };
+}
+
+function resetAllToDefaults() {
+  states.value = Object.fromEntries((data.value?.methods ?? []).map((m) => [m.name, null]));
+}
+
 function resetStates() {
-  states.value = Object.fromEntries((data.value?.methods ?? []).map((m) => [m.name, m.isActive]));
+  states.value = Object.fromEntries((data.value?.methods ?? []).map((m) => [m.name, savedState(m)]));
 }
 
 const { loading: loadLoading, action: load } = useAsync(async () => {
@@ -299,7 +348,7 @@ async function changed() {
 }
 
 const { loading: saveLoading, action: save } = useAsync(async () => {
-  const turnedOff = (data.value?.methods ?? []).filter((m) => m.isActive && !states.value[m.name]);
+  const turnedOff = (data.value?.methods ?? []).filter((m) => m.isActive && !isActive(m));
   if (turnedOff.length) {
     const removesPassword = turnedOff.some((m) => m.kind === "Password" && m.keys?.length);
     const message = removesPassword
@@ -374,13 +423,20 @@ const toolbar = ref<IBladeToolbar[]>([
     clickHandler: () => save(),
   },
   {
+    id: "defaults",
+    title: t("PLATFORM.SECURITY.USER_SIGN_IN.RESET_ALL"),
+    icon: "lucide-rotate-ccw",
+    isVisible: computed(() => !!data.value?.canUpdateMethods),
+    disabled: computed(() => !hasCustom.value || loading.value),
+    clickHandler: () => resetAllToDefaults(),
+  },
+  {
     id: "reset",
     title: t("PLATFORM.COMMON.RESET"),
     icon: "lucide-undo-2",
     disabled: computed(() => !isDirty.value),
     clickHandler: () => resetStates(),
   },
-  refreshItem(() => load()),
 ]);
 
 // the temporary password blade reloads the methods (the password is set now)
@@ -464,6 +520,27 @@ load();
 .platform-usim__state {
   color: var(--color-neutral-500);
   font-size: 12px;
+}
+
+.platform-usim__default {
+  color: var(--color-neutral-500);
+  font-size: 12px;
+}
+
+.platform-usim__origin {
+  background: var(--color-neutral-100);
+  border-radius: 999px;
+  color: var(--color-neutral-600);
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  padding: 0 8px;
+
+  &--custom {
+    background: var(--color-warning-50, #fff8e6);
+    color: var(--color-warning-700, #8a5a00);
+  }
 }
 
 .platform-usim__warning {
