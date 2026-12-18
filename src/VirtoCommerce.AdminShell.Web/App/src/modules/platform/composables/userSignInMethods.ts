@@ -49,7 +49,7 @@ class RequestError extends Error {
     public status: number,
     public response: string,
   ) {
-    super(`${status}${response ? `: ${response}` : ""}`);
+    super(response ? `${status}: ${response}` : String(status));
   }
 }
 

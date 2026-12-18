@@ -243,6 +243,9 @@ const data = ref<UserSignInMethods>();
 // the switches as edited, saved together: true or false is a setting of the account, null follows the account type defaults
 const states = ref<Record<string, boolean | null>>({});
 
+// the icon of a method its provider gives none, by kind
+const kindIcons: Record<string, string> = { Password: "lucide-lock", External: "lucide-globe", OTP: "lucide-mail" };
+
 const savedState = (m: UserSignInMethod) => (m.isCustom ? m.isActive : null);
 const isActive = (m: UserSignInMethod) => states.value[m.name] ?? !!m.isActiveByDefault;
 
@@ -293,15 +296,7 @@ const rows = computed(() =>
       ...method,
       keys: method.keys ?? [],
       title: title(method),
-      icon:
-        signInMethods.get(method.name)?.icon ??
-        (method.kind === "Password"
-          ? "lucide-lock"
-          : method.kind === "External"
-            ? "lucide-globe"
-            : method.kind === "OTP"
-              ? "lucide-mail"
-              : "lucide-fingerprint"),
+      icon: signInMethods.get(method.name)?.icon ?? kindIcons[method.kind ?? ""] ?? "lucide-fingerprint",
       logo: rootedUrl(method.logoUrl),
       isActive: isActive(method),
       isCustom: states.value[method.name] != null,
@@ -350,7 +345,7 @@ const { loading: saveLoading, action: save } = useAsync(async () => {
   data.value = await securityCall(
     updateUserSignInMethods(
       param.value!,
-      Object.entries(states.value).map(([name, isActive]) => ({ name, isActive })),
+      Object.entries(states.value).map(([name, setting]) => ({ name, isActive: setting })),
     ),
   );
   resetStates();
