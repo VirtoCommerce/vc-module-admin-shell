@@ -96,16 +96,6 @@
                 : $t("PLATFORM.SECURITY.USER_SIGN_IN.DEFAULT")
             }}
           </span>
-          <VcButton
-            v-if="data?.canUpdateMethods && method.isCustom"
-            size="sm"
-            text
-            icon="lucide-rotate-ccw"
-            :disabled="loading"
-            :title="$t('PLATFORM.SECURITY.USER_SIGN_IN.RESET_METHOD')"
-            :aria-label="`${$t('PLATFORM.SECURITY.USER_SIGN_IN.RESET_METHOD')}: ${method.title}`"
-            @click="resetToDefault(method.name)"
-          />
           <!-- the switch shows the state to a user who may change it; a read-only user sees the state as a status -->
           <VcStatus
             v-if="!data?.canUpdateMethods"
@@ -322,12 +312,10 @@ const rows = computed(() =>
 );
 type Row = (typeof rows.value)[number];
 
+// switching a method to its account type default makes it follow the default again; the other value is a setting of the account
 function toggle(name: string, value: boolean) {
-  states.value = { ...states.value, [name]: value };
-}
-
-function resetToDefault(name: string) {
-  states.value = { ...states.value, [name]: null };
+  const method = data.value?.methods.find((m) => m.name === name);
+  states.value = { ...states.value, [name]: method && value === !!method.isActiveByDefault ? null : value };
 }
 
 function resetAllToDefaults() {
@@ -423,19 +411,21 @@ const toolbar = ref<IBladeToolbar[]>([
     clickHandler: () => save(),
   },
   {
-    id: "defaults",
-    title: t("PLATFORM.SECURITY.USER_SIGN_IN.RESET_ALL"),
-    icon: "lucide-rotate-ccw",
-    isVisible: computed(() => !!data.value?.canUpdateMethods),
-    disabled: computed(() => !hasCustom.value || loading.value),
-    clickHandler: () => resetAllToDefaults(),
-  },
-  {
     id: "reset",
     title: t("PLATFORM.COMMON.RESET"),
     icon: "lucide-undo-2",
     disabled: computed(() => !isDirty.value),
     clickHandler: () => resetStates(),
+  },
+  // returns every method to the account type defaults, apart from undoing the edits
+  {
+    id: "defaults",
+    title: t("PLATFORM.SECURITY.USER_SIGN_IN.RESET_ALL"),
+    icon: "lucide-rotate-ccw",
+    separator: "left",
+    isVisible: computed(() => !!data.value?.canUpdateMethods),
+    disabled: computed(() => !hasCustom.value || loading.value),
+    clickHandler: () => resetAllToDefaults(),
   },
 ]);
 

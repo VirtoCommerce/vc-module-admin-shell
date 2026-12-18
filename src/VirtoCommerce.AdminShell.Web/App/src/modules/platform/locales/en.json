@@ -366,7 +366,6 @@
         "DEFAULT_HINT": "Follows the sign-in methods set for the {type} account type",
         "CUSTOM_HINT": "Set for this account; changing the account type defaults does not affect it",
         "DEFAULT_IS": "Account type {type}: {state}",
-        "RESET_METHOD": "Reset to default",
         "RESET_ALL": "Reset to defaults",
         "ACTIVE": "Active",
         "ON": "On",
