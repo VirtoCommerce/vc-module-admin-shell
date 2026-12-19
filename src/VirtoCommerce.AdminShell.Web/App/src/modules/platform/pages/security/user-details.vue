@@ -282,8 +282,8 @@ const apiKeyCount = ref(0);
 const sessionCount = ref(0);
 const password = ref("");
 const passwordRepeat = ref("");
-// a new account gets a password only with platform:security:update:password (the platform refuses it otherwise)
-const canSetPassword = computed(() => hasAccess("platform:security:update:password"));
+// a new account gets a password only with platform:security:update:credentials (the platform refuses it otherwise)
+const canSetPassword = computed(() => hasAccess("platform:security:update:credentials"));
 const setPassword = ref(false);
 const isCustomerType = computed(() => !item.value.userType || item.value.userType === "Customer");
 const activeSignInMethods = ref(0);
@@ -307,11 +307,12 @@ const canEditProfile = computed(() =>
   isNew.value ? hasAccess("platform:security:create") : canManageTarget.value && hasAccess("platform:security:update"),
 );
 
-// A set-password link goes to the email: another user's email is changed only with platform:security:update:email
+// An SSO sign-in links by email and a set-password link goes to it: another user's email is changed only with
+// platform:security:update:credentials
 // (the platform checks its account type scope on save)
 const { user: currentUser } = useUser();
 const canChangeEmail = computed(
-  () => isNew.value || item.value.id === currentUser.value?.id || hasAccess("platform:security:update:email"),
+  () => isNew.value || item.value.id === currentUser.value?.id || hasAccess("platform:security:update:credentials"),
 );
 
 // A value the options don't list (or no options: the account options could not be read) is still shown
