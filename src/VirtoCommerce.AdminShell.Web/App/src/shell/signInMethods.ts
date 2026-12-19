@@ -26,6 +26,8 @@ export interface SignInMethod {
   displayName?: string;
   logoUrl?: string;
   priority?: number;
+  /** In a user's list: whether the method is enabled for the user (an administrator can turn it off) */
+  isActive?: boolean;
   canCreateKey?: boolean;
   canRenameKey?: boolean;
   canDeleteKey?: boolean;

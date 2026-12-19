@@ -10,34 +10,53 @@
       selection-mode="multiple"
       :items="sessions"
       :total-count="totalCount"
-      :state-key="'PLATFORM_USER_SESSIONS'"
+      :state-key="'PLATFORM_USER_SESSIONS_V2'"
       :empty-state="{ icon: 'lucide-monitor-smartphone', title: $t('PLATFORM.SECURITY.SESSIONS.EMPTY') }"
     >
-      <VcColumn
-        id="ipAddress"
-        :title="$t('PLATFORM.SECURITY.SESSIONS.IP')"
-        always-visible
-      />
+      <!-- the browser or app is what tells sessions apart: it wraps, with the IP address underneath -->
       <VcColumn
         id="userAgent"
         :title="$t('PLATFORM.SECURITY.SESSIONS.USER_AGENT')"
-      />
+        always-visible
+      >
+        <template #body="{ data }">
+          <div class="platform-session">
+            <span class="platform-session__agent">{{ data.userAgent || "—" }}</span>
+            <span class="platform-session__ip">{{ data.ipAddress }}</span>
+          </div>
+        </template>
+      </VcColumn>
+      <!-- when it started and when it ends, in one column that wraps instead of cutting the dates off -->
       <VcColumn
         id="createdDate"
         :title="$t('PLATFORM.SECURITY.USER.CREATED')"
-        type="date-ago"
-      />
-      <VcColumn
-        id="expirationDate"
-        :title="$t('PLATFORM.SECURITY.SESSIONS.EXPIRES')"
-        type="datetime"
-      />
+        width="44%"
+      >
+        <template #body="{ data }">
+          <div class="platform-session">
+            <span>{{ when(data.createdDate) }}</span>
+            <span class="platform-session__ip"
+              >{{ $t("PLATFORM.SECURITY.SESSIONS.EXPIRES") }}: {{ when(data.expirationDate) }}</span
+            >
+          </div>
+        </template>
+      </VcColumn>
     </VcDataTable>
   </VcBlade>
 </template>
 
 <script setup lang="ts">
-import { SecurityClient, useApiClient, useAsync, useBlade, useLoading, usePopup, type IBladeToolbar, type UserSession } from "@vc-shell/framework";
+import { regionalSettings } from "../../../../shell/regionalSettings";
+import {
+  SecurityClient,
+  useApiClient,
+  useAsync,
+  useBlade,
+  useLoading,
+  usePopup,
+  type IBladeToolbar,
+  type UserSession,
+} from "@vc-shell/framework";
 import { VcBlade, VcColumn, VcDataTable } from "@vc-shell/framework/ui";
 import { computed, ref } from "vue";
 import { useI18n } from "vue-i18n";
@@ -84,7 +103,9 @@ const toolbar = ref<IBladeToolbar[]>([
     permissions: ["platform:security:revokeToken"],
     disabled: computed(() => !selection.value.length),
     async clickHandler() {
-      if (await showConfirmation(t("PLATFORM.SECURITY.SESSIONS.TERMINATE_CONFIRM", { count: selection.value.length }))) {
+      if (
+        await showConfirmation(t("PLATFORM.SECURITY.SESSIONS.TERMINATE_CONFIRM", { count: selection.value.length }))
+      ) {
         await terminate(selection.value.map((s) => s.id!));
       }
     },
@@ -104,4 +125,25 @@ const toolbar = ref<IBladeToolbar[]>([
 ]);
 
 load();
+
+// a date in the user's regional format, short enough for a narrow blade
+const when = (value?: Date | string) =>
+  value ? regionalSettings.formatDateTime(value, { dateStyle: "medium", timeStyle: "short" }) : "—";
 </script>
+
+<style lang="scss">
+.platform-session {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  &__agent {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  &__ip {
+    font-size: 12px;
+    color: var(--color-neutral-500);
+  }
+}
+</style>
