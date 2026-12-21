@@ -1,6 +1,21 @@
 {
   "language_name": "Suomi",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "Nopea turvatarkistus",
+      "TEXT": "Suojataksesi tilin vahvista, ettet ole robotti.",
+      "LOADING": "Ladataan tarkistusta…",
+      "LOAD_ERROR": "Tarkistusta ei voitu ladata.",
+      "RETRY": "Yritä uudelleen",
+      "CANCEL": "Peruuta",
+      "CLOSE": "Sulje",
+      "SIMULATOR_BUTTON": "En ole robotti",
+      "SIMULATOR_NOTE": "Testitarkistus: alusta käyttää captcha-simulaattoria.",
+      "ERRORS": {
+        "FAILED": "Turvatarkistus ei onnistunut. Yritä uudelleen.",
+        "UNAVAILABLE": "Turvatarkistus ei ole tilapäisesti käytettävissä. Yritä uudelleen muutaman minuutin kuluttua."
+      }
+    },
     "NAV": {
       "SECTIONS": "Osiot",
       "HOME": "{name}, etusivu",

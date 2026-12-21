@@ -1,6 +1,21 @@
 {
   "language_name": "Svenska",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "Snabb säkerhetskontroll",
+      "TEXT": "Bekräfta att du inte är en robot för att skydda kontot.",
+      "LOADING": "Läser in kontrollen…",
+      "LOAD_ERROR": "Kontrollen kunde inte läsas in.",
+      "RETRY": "Försök igen",
+      "CANCEL": "Avbryt",
+      "CLOSE": "Stäng",
+      "SIMULATOR_BUTTON": "Jag är inte en robot",
+      "SIMULATOR_NOTE": "Testkontroll: plattformen använder captcha-simulatorn.",
+      "ERRORS": {
+        "FAILED": "Säkerhetskontrollen godkändes inte. Försök igen.",
+        "UNAVAILABLE": "Säkerhetskontrollen är tillfälligt otillgänglig. Försök igen om några minuter."
+      }
+    },
     "NAV": {
       "SECTIONS": "Avsnitt",
       "HOME": "{name}, startsida",

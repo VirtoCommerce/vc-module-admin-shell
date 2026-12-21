@@ -1,6 +1,21 @@
 {
   "language_name": "Italiano",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "Controllo di sicurezza rapido",
+      "TEXT": "Per proteggere l'account, conferma di non essere un robot.",
+      "LOADING": "Caricamento del controllo…",
+      "LOAD_ERROR": "Impossibile caricare il controllo.",
+      "RETRY": "Riprova",
+      "CANCEL": "Annulla",
+      "CLOSE": "Chiudi",
+      "SIMULATOR_BUTTON": "Non sono un robot",
+      "SIMULATOR_NOTE": "Controllo di prova: la piattaforma usa il simulatore captcha.",
+      "ERRORS": {
+        "FAILED": "Il controllo di sicurezza non è stato superato. Riprova.",
+        "UNAVAILABLE": "Il controllo di sicurezza non è temporaneamente disponibile. Riprova tra qualche minuto."
+      }
+    },
     "NAV": {
       "SECTIONS": "Sezioni",
       "HOME": "{name}, home",

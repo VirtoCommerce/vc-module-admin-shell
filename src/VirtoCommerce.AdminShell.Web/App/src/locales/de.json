@@ -1,6 +1,21 @@
 {
   "language_name": "Deutsch",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "Kurze Sicherheitsprüfung",
+      "TEXT": "Bestätigen Sie zum Schutz des Kontos, dass Sie kein Roboter sind.",
+      "LOADING": "Prüfung wird geladen…",
+      "LOAD_ERROR": "Die Prüfung konnte nicht geladen werden.",
+      "RETRY": "Erneut versuchen",
+      "CANCEL": "Abbrechen",
+      "CLOSE": "Schließen",
+      "SIMULATOR_BUTTON": "Ich bin kein Roboter",
+      "SIMULATOR_NOTE": "Testprüfung: Die Plattform verwendet den Captcha-Simulator.",
+      "ERRORS": {
+        "FAILED": "Die Sicherheitsprüfung wurde nicht bestanden. Bitte versuchen Sie es erneut.",
+        "UNAVAILABLE": "Die Sicherheitsprüfung ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in einigen Minuten erneut."
+      }
+    },
     "NAV": {
       "SECTIONS": "Bereiche",
       "HOME": "{name}, Startseite",

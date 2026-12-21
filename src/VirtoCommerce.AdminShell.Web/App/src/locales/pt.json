@@ -1,6 +1,21 @@
 {
   "language_name": "Português",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "Verificação de segurança rápida",
+      "TEXT": "Para proteger a conta, confirme que você não é um robô.",
+      "LOADING": "Carregando a verificação…",
+      "LOAD_ERROR": "Não foi possível carregar a verificação.",
+      "RETRY": "Tentar novamente",
+      "CANCEL": "Cancelar",
+      "CLOSE": "Fechar",
+      "SIMULATOR_BUTTON": "Não sou um robô",
+      "SIMULATOR_NOTE": "Verificação de teste: a plataforma usa o simulador de captcha.",
+      "ERRORS": {
+        "FAILED": "A verificação de segurança não foi concluída. Tente novamente.",
+        "UNAVAILABLE": "A verificação de segurança está temporariamente indisponível. Tente novamente em alguns minutos."
+      }
+    },
     "NAV": {
       "SECTIONS": "Seções",
       "HOME": "{name}, início",
