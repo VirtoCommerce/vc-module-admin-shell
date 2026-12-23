@@ -413,7 +413,8 @@ const toolbar = ref<IBladeToolbar[]>([
 
 .platform-tiles {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  // four columns where they fit; narrower, fewer and wider ones, so long user names stay readable
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px;
 }
 
@@ -438,7 +439,8 @@ const toolbar = ref<IBladeToolbar[]>([
 
 .platform-breakdowns {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  // four columns where they fit; narrower, fewer and wider ones, so long user names stay readable
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px 40px;
 }
 
@@ -461,13 +463,13 @@ const toolbar = ref<IBladeToolbar[]>([
     cursor: pointer;
     text-align: left;
   }
-  // a long key (a reason in words, a long user name) wraps to two lines, then is cut; it never runs into its count
+  // a long key (a reason in words, a long user name) wraps to three lines, then is cut; it never runs into its count
   &__key {
     min-width: 0;
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
     overflow: hidden;
     overflow-wrap: anywhere;
   }

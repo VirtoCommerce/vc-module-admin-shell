@@ -167,7 +167,8 @@
               </VcCol>
             </VcRow>
             <VcRow class="tw-gap-4">
-              <VcCol>
+              <!-- not recorded for passwords set before the date was kept: an empty date would read as no password -->
+              <VcCol v-if="item.lastPasswordChangedDate">
                 <VcField
                   :label="$t('PLATFORM.SECURITY.USER.PASSWORD_CHANGED')"
                   :model-value="realDate(item.lastPasswordChangedDate)"
@@ -289,7 +290,10 @@ const isCustomerType = computed(() => !item.value.userType || item.value.userTyp
 const activeSignInMethods = ref(0);
 const { errors: passwordErrors, check: checkPassword } = usePasswordCheck(() => item.value.userName, password);
 
-const title = computed(() => (isNew.value ? t("PLATFORM.SECURITY.USER.NEW_TITLE") : (item.value.userName ?? "")));
+// until the user is loaded the blade has a title of its own: an empty one shows the blade's name in the breadcrumb
+const title = computed(() =>
+  isNew.value ? t("PLATFORM.SECURITY.USER.NEW_TITLE") : item.value.userName || t("PLATFORM.SECURITY.USER.TITLE"),
+);
 // seeded accounts carry DateTime.MinValue
 const realDate = (date?: Date) => (date && new Date(date).getFullYear() > 1900 ? date : undefined);
 

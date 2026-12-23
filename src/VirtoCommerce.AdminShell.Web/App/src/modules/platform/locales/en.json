@@ -95,6 +95,7 @@
       "USER": {
         "NOT_MANAGEABLE": "You cannot change this account:",
         "NEW_TITLE": "New user",
+        "TITLE": "User",
         "NEW_SUBTITLE": "Create a user account",
         "ROLES": "Roles",
         "ADMINISTRATOR": "Administrator",
@@ -389,7 +390,8 @@
         "REVOKED": "The key was revoked",
         "LINK_SENT": "The set-password link was sent",
         "CONFIRM_OFF": "Turn off {methods} for {user}? {user} will be signed out everywhere.",
-        "CONFIRM_OFF_PASSWORD": "Turn off password sign-in for {user}? The password will be removed and {user} signed out everywhere.",
+        "CONFIRM_OFF_PASSWORD": "The password will be removed.",
+        "CONFIRM_OFF_ALL": "With every method off, {user} can only use API keys.",
         "CONFIRM_UNLINK": "Unlink the {method} account from {user}? {user} will be signed out everywhere.",
         "CONFIRM_REVOKE": "Revoke the key {key} of {user}? {user} will be signed out everywhere.",
         "CONFIRM_SEND_LINK": "Send {user} an email with a link to set a password?",

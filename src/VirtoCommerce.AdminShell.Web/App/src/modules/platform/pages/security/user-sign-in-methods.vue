@@ -337,13 +337,16 @@ async function changed() {
 const { loading: saveLoading, action: save } = useAsync(async () => {
   const turnedOff = (data.value?.methods ?? []).filter((m) => m.isActive && !isActive(m));
   if (turnedOff.length) {
-    const removesPassword = turnedOff.some((m) => m.kind === "Password" && m.keys?.length);
-    const message = removesPassword
-      ? t("PLATFORM.SECURITY.USER_SIGN_IN.CONFIRM_OFF_PASSWORD", { user: data.value?.userName })
-      : t("PLATFORM.SECURITY.USER_SIGN_IN.CONFIRM_OFF", {
-          user: data.value?.userName,
-          methods: turnedOff.map(title).join(", "),
-        });
+    // every method turned off is named, then what else the save does: the password removed, no way to sign in left
+    const user = data.value?.userName;
+    const message = [
+      t("PLATFORM.SECURITY.USER_SIGN_IN.CONFIRM_OFF", { user, methods: turnedOff.map(title).join(", ") }),
+      turnedOff.some((m) => m.kind === "Password" && m.keys?.length) &&
+        t("PLATFORM.SECURITY.USER_SIGN_IN.CONFIRM_OFF_PASSWORD"),
+      noActiveMethod.value && t("PLATFORM.SECURITY.USER_SIGN_IN.CONFIRM_OFF_ALL", { user }),
+    ]
+      .filter(Boolean)
+      .join(" ");
     if (!(await showConfirmation(message))) return;
   }
   data.value = await securityCall(
@@ -519,7 +522,7 @@ load();
 .platform-usim__origin {
   background: var(--color-neutral-100);
   border-radius: 999px;
-  color: var(--color-neutral-600);
+  color: var(--color-neutral-700);
   flex-shrink: 0;
   font-size: 11px;
   font-weight: 500;
