@@ -751,6 +751,23 @@
       "JSON_UNKNOWN_ROLES": "Ruoli non presenti qui: {roles}",
       "UNDO_ALL_CONFIRM": "Annullare tutte le modifiche alla dashboard? Le regole vengono rimosse; dopo il salvataggio tornano il layout dei moduli e la libertà degli utenti di cambiare il proprio.",
       "CHANGED_ELSEWHERE": "Qualcun altro ha modificato la dashboard nel frattempo. Aggiorna e ripeti le modifiche."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Le mie notifiche",
+      "NOTIFICATION": "Notifica",
+      "STATUS": "Stato",
+      "DATE": "Data",
+      "UNREAD": "Non letta",
+      "MARK_READ": "Segna come letta",
+      "MARK_ALL_READ": "Segna tutte come lette",
+      "EMPTY": "Ancora nessuna notifica",
+      "KIND": {
+        "FAILED": "Non riuscito",
+        "CANCELED": "Annullato",
+        "SUCCEEDED": "Riuscito",
+        "RUNNING": "In corso",
+        "INFO": "Informazione"
+      }
     }
   }
 }

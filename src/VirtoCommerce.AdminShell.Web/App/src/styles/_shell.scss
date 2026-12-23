@@ -224,6 +224,118 @@
   }
 }
 
+/* the bell's list (NotificationsDropdown): the latest notifications, each with its kind's icon, and "View all" */
+/* the popover sets the height (max 520px, less on a short window): the list scrolls in it and "View all" stays below */
+.vc-popover__content:has(> .as-notifs) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.as-notifs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+
+  &__list {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  &__empty {
+    align-items: center;
+    color: var(--color-neutral-500);
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    gap: 8px;
+    padding: 28px 16px;
+  }
+
+  &__all {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid var(--color-neutral-200);
+    color: var(--color-primary-500);
+    cursor: pointer;
+    display: flex;
+    flex: none;
+    font-size: 13px;
+    font-weight: 600;
+    gap: 6px;
+    justify-content: center;
+    padding: 12px 16px;
+    width: 100%;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--color-neutral-50);
+      color: var(--color-primary-600);
+    }
+  }
+}
+
+/* one notification: unread dot, then the module's template or vc-shell's with the kind's icon */
+.as-notif {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--color-neutral-100);
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px 10px 8px;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &--new {
+    background: color-mix(in srgb, var(--color-primary-500) 6%, transparent);
+  }
+
+  &__dot {
+    border-radius: 999px;
+    flex: none;
+    height: 8px;
+    margin-top: 14px;
+    width: 8px;
+  }
+
+  &--new &__dot {
+    background: var(--color-primary-500);
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__text {
+    color: var(--color-neutral-500);
+    font-size: 13px;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+  }
+
+  /* the time in the UI's language (NotificationItem): vc-shell's template writes its own in the browser's */
+  .vc-notification-template__time {
+    display: none;
+  }
+
+  &__time {
+    color: var(--color-neutral-500);
+    display: block;
+    font-size: 11px;
+    line-height: 14px;
+    margin-top: 2px;
+  }
+
+  /* under the text, past the template's icon (41px and its 1rem margin) */
+  &__body:has(.vc-notification-template__icon-container) &__time {
+    padding-inline-start: calc(41px + 1rem);
+  }
+}
+
 .as-panel {
   background: var(--as-panel);
   box-shadow: var(--as-panel-edge);

@@ -34,3 +34,4 @@ export { default as PlatformModuleDetails } from "./modules/details.vue";
 export { default as PlatformModulesProgress } from "./modules/progress.vue";
 export { default as PlatformDynamicPropertyDetails } from "./dynamic-properties/property-details.vue";
 export { default as PlatformDynamicPropertyDictionary } from "./dynamic-properties/dictionary.vue";
+export { default as PlatformMyNotifications } from "./notifications/list.vue";

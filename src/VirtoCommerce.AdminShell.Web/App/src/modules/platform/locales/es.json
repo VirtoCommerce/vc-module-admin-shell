@@ -751,6 +751,23 @@
       "JSON_UNKNOWN_ROLES": "Roles que no existen aquí: {roles}",
       "UNDO_ALL_CONFIRM": "¿Deshacer todos los cambios del panel? Las reglas se eliminan; al guardar vuelven el diseño de los módulos y la libertad de los usuarios de cambiar el suyo.",
       "CHANGED_ELSEWHERE": "Otra persona cambió el panel mientras tanto. Actualice y vuelva a hacer sus cambios."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Mis notificaciones",
+      "NOTIFICATION": "Notificación",
+      "STATUS": "Estado",
+      "DATE": "Fecha",
+      "UNREAD": "No leída",
+      "MARK_READ": "Marcar como leída",
+      "MARK_ALL_READ": "Marcar todas como leídas",
+      "EMPTY": "Aún no hay notificaciones",
+      "KIND": {
+        "FAILED": "Error",
+        "CANCELED": "Cancelado",
+        "SUCCEEDED": "Correcto",
+        "RUNNING": "En curso",
+        "INFO": "Información"
+      }
     }
   }
 }
