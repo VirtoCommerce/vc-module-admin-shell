@@ -660,6 +660,28 @@
   font-weight: 500;
 }
 
+/* a widget's "View all" in its header (Alerts and notifications -> the Notifications screen) */
+.dash-view-all {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--color-primary-500);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 4px;
+  padding: 4px 8px;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-neutral-100);
+    color: var(--color-primary-600);
+  }
+}
+
 /* nothing to show yet */
 .dash-empty {
   align-items: center;

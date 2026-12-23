@@ -1,10 +1,44 @@
 <!-- Alerts and Notifications (Dashboard.jsx AlertsWidget): the user's unread platform notifications
-     (job results, exports, system messages), live over SignalR; dismissing one marks it read -->
+     (job results, exports, system messages), live over SignalR; dismissing one marks it read, on the server too. "View all" opens the
+     Notifications screen with every notification the platform keeps. -->
 <template>
   <DashboardWidgetCard
     :header="$t('SHELL.DASHBOARD.ALERTS.TITLE')"
     icon="lucide-bell"
   >
+    <!-- "View all": in the header; on a phone under the list, where the header has no room beside the title -->
+    <template
+      v-if="!isMobile"
+      #actions
+    >
+      <button
+        type="button"
+        class="dash-view-all"
+        @click="router.push({ path: NOTIFICATIONS_ROUTE })"
+      >
+        {{ $t("SHELL.DASHBOARD.VIEW_ALL") }}
+        <VcIcon
+          icon="lucide-arrow-right"
+          size="xs"
+        />
+      </button>
+    </template>
+    <template
+      v-if="isMobile"
+      #footer
+    >
+      <button
+        type="button"
+        class="dash-view-all"
+        @click="router.push({ path: NOTIFICATIONS_ROUTE })"
+      >
+        {{ $t("SHELL.DASHBOARD.VIEW_ALL") }}
+        <VcIcon
+          icon="lucide-arrow-right"
+          size="xs"
+        />
+      </button>
+    </template>
     <template #content>
       <div
         v-if="alerts.length"
@@ -56,41 +90,42 @@
 </template>
 
 <script lang="ts" setup>
-import { DashboardWidgetCard, useNotificationStore } from "@vc-shell/framework";
+import { DashboardWidgetCard, notification, useNotificationStore, useResponsive } from "@vc-shell/framework";
 import { VcIcon } from "@vc-shell/framework/ui";
 import { computed, onMounted } from "vue";
+import { useRouter } from "vue-router";
+import { NOTIFICATIONS_ROUTE, markNotificationRead, notificationKind, type ShellNotification } from "../notifications";
 import { formatWhen } from "./api";
 
-interface Alert {
-  id?: string;
-  title?: string;
-  description?: string;
-  notifyType?: string;
-  created?: string | Date;
-  isNew?: boolean;
-  finished?: string | Date;
-  errorCount?: number;
-  errors?: unknown[];
-}
-
 const store = useNotificationStore();
+const router = useRouter();
+const { isMobile } = useResponsive();
 
 onMounted(() => {
   if (!store.history.value.length) store.loadHistory();
 });
 
 const alerts = computed(() =>
-  (store.history.value as Alert[])
+  (store.history.value as ShellNotification[])
     .filter((x) => x.isNew)
     .sort((a, b) => new Date(b.created ?? 0).getTime() - new Date(a.created ?? 0).getTime())
     .slice(0, 3),
 );
 
-const dismiss = (alert: Alert) => store.markAsRead(alert as Parameters<typeof store.markAsRead>[0]);
+// read here, in the bell and on My notifications; the server saves it, so it stays dismissed after a reload
+async function dismiss(alert: ShellNotification) {
+  store.markAsRead(alert);
+  if (!alert.id) return;
+  try {
+    await markNotificationRead(alert.id);
+  } catch (error) {
+    notification.error((error as Error).message);
+  }
+}
 
-// job-style notifications carry errors / a finish time; everything else is informational
-function kindOf(alert: Alert): "danger" | "success" | "info" {
-  if (alert.errorCount || alert.errors?.length || /error|fail/i.test(`${alert.notifyType} ${alert.title}`)) return "danger";
-  return alert.finished ? "success" : "info";
+// the card's stripe: a running or canceled job and an informational message take the default one
+function kindOf(alert: ShellNotification): "danger" | "success" | "info" {
+  const kind = notificationKind(alert);
+  return kind === "danger" || kind === "success" ? kind : "info";
 }
 </script>

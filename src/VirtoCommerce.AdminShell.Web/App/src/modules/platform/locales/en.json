@@ -688,6 +688,23 @@
       "JSON_UNKNOWN_ROLES": "Roles that aren't here: {roles}",
       "UNDO_ALL_CONFIRM": "Undo all changes to the dashboard? The rules go, the modules' layout and the users' freedom to change theirs apply again once you save.",
       "CHANGED_ELSEWHERE": "Someone else changed the dashboard meanwhile. Refresh, then make your changes again."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "My notifications",
+      "NOTIFICATION": "Notification",
+      "STATUS": "Status",
+      "DATE": "Date",
+      "UNREAD": "Unread",
+      "MARK_READ": "Mark as read",
+      "MARK_ALL_READ": "Mark all as read",
+      "EMPTY": "No notifications yet",
+      "KIND": {
+        "FAILED": "Failed",
+        "CANCELED": "Canceled",
+        "SUCCEEDED": "Succeeded",
+        "RUNNING": "Running",
+        "INFO": "Info"
+      }
     }
   }
 }

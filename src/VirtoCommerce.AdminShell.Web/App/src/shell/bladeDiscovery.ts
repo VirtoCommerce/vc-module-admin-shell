@@ -20,8 +20,9 @@ interface BladeRegistry {
   registeredBladesMap: ComputedRef<ReadonlyMap<string, BladeRegistration>>;
 }
 
-/** the host's workspace blades that have their own way in: the profile is the avatar menu's, the rest are steps of a screen */
-const NOT_IN_MENU = new Set(["/user-profile", "/modules-advanced", "/module-progress"]);
+/** the host's workspace blades that have their own way in: the profile is the avatar menu's, Notifications the bell's
+ * and the dashboard's "View all", the rest are steps of a screen */
+const NOT_IN_MENU = new Set(["/user-profile", "/my-notifications", "/modules-advanced", "/module-progress"]);
 
 // "PlatformSecuritySignInLog" -> "Platform Security Sign In Log", the title of a blade that has no menuItem
 const humanize = (name: string) =>
