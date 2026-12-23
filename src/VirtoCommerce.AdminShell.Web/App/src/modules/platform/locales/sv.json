@@ -688,6 +688,23 @@
       "JSON_UNKNOWN_ROLES": "Roller som inte finns här: {roles}",
       "UNDO_ALL_CONFIRM": "Ångra alla ändringar av instrumentpanelen? Reglerna försvinner; när du sparar gäller modulernas layout och användarnas frihet att ändra sin igen.",
       "CHANGED_ELSEWHERE": "Någon annan har ändrat instrumentpanelen under tiden. Uppdatera och gör dina ändringar igen."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Mina aviseringar",
+      "NOTIFICATION": "Avisering",
+      "STATUS": "Status",
+      "DATE": "Datum",
+      "UNREAD": "Oläst",
+      "MARK_READ": "Markera som läst",
+      "MARK_ALL_READ": "Markera alla som lästa",
+      "EMPTY": "Inga aviseringar ännu",
+      "KIND": {
+        "FAILED": "Misslyckades",
+        "CANCELED": "Avbruten",
+        "SUCCEEDED": "Lyckades",
+        "RUNNING": "Pågår",
+        "INFO": "Info"
+      }
     }
   }
 }

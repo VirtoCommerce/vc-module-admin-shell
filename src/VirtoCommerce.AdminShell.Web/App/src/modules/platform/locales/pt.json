@@ -688,6 +688,23 @@
       "JSON_UNKNOWN_ROLES": "Funções que não existem aqui: {roles}",
       "UNDO_ALL_CONFIRM": "Desfazer todas as alterações do painel? As regras são removidas; ao salvar, voltam o layout dos módulos e a liberdade dos usuários de mudar o seu.",
       "CHANGED_ELSEWHERE": "Outra pessoa alterou o painel nesse meio-tempo. Atualize e faça suas alterações novamente."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "As minhas notificações",
+      "NOTIFICATION": "Notificação",
+      "STATUS": "Estado",
+      "DATE": "Data",
+      "UNREAD": "Não lida",
+      "MARK_READ": "Marcar como lida",
+      "MARK_ALL_READ": "Marcar todas como lidas",
+      "EMPTY": "Ainda não há notificações",
+      "KIND": {
+        "FAILED": "Falhou",
+        "CANCELED": "Cancelado",
+        "SUCCEEDED": "Concluído",
+        "RUNNING": "Em execução",
+        "INFO": "Informação"
+      }
     }
   }
 }

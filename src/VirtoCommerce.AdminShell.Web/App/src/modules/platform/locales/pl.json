@@ -688,6 +688,23 @@
       "JSON_UNKNOWN_ROLES": "Ról nie ma tutaj: {roles}",
       "UNDO_ALL_CONFIRM": "Cofnąć wszystkie zmiany pulpitu? Reguły znikną, a po zapisaniu znów obowiązuje układ modułów i swoboda użytkowników w zmianie własnego.",
       "CHANGED_ELSEWHERE": "Ktoś inny w międzyczasie zmienił pulpit. Odśwież i wprowadź zmiany ponownie."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Moje powiadomienia",
+      "NOTIFICATION": "Powiadomienie",
+      "STATUS": "Status",
+      "DATE": "Data",
+      "UNREAD": "Nieprzeczytane",
+      "MARK_READ": "Oznacz jako przeczytane",
+      "MARK_ALL_READ": "Oznacz wszystkie jako przeczytane",
+      "EMPTY": "Brak powiadomień",
+      "KIND": {
+        "FAILED": "Niepowodzenie",
+        "CANCELED": "Anulowano",
+        "SUCCEEDED": "Powodzenie",
+        "RUNNING": "W toku",
+        "INFO": "Informacja"
+      }
     }
   }
 }

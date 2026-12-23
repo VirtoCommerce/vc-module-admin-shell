@@ -90,10 +90,11 @@
       v-model:show="notificationsOpen"
       :anchor-ref="bellRef"
       placement="right-end"
-      width="320px"
+      width="340px"
+      :max-height="520"
       :content-scrollable="false"
     >
-      <NotificationDropdown />
+      <NotificationsDropdown @view-all="openAllNotifications" />
     </VcPopover>
 
     <!-- folded, a rail button shows its section over the page; the panel stays folded until "keep open" -->
@@ -286,7 +287,7 @@
 </template>
 
 <script setup lang="ts">
-import { NotificationDropdown, formatBadgeCount, useNotificationStore, useTheme } from "@vc-shell/framework";
+import { formatBadgeCount, useNotificationStore, useTheme } from "@vc-shell/framework";
 import { VcIcon, VcPopover } from "@vc-shell/framework/ui";
 import { onClickOutside, useEventListener } from "@vueuse/core";
 import { computed, ref, watch } from "vue";
@@ -302,6 +303,8 @@ import logoMark from "/assets/logo-mark.svg";
 import darkLogo from "/assets/logo-shell-dark.svg";
 import lightLogo from "/assets/logo-shell.svg";
 import { brandLogo, brandMark, companyName } from "./branding";
+import { NOTIFICATIONS_ROUTE } from "./notifications";
+import NotificationsDropdown from "./NotificationsDropdown.vue";
 
 const props = defineProps<{
   /** inside the phone drawer: the panel is always shown and its button closes the drawer */
@@ -337,6 +340,10 @@ const notifications = useNotificationStore();
 
 const bellRef = ref<HTMLElement | null>(null);
 const notificationsOpen = ref(false);
+function openAllNotifications() {
+  notificationsOpen.value = false;
+  router.push({ path: NOTIFICATIONS_ROUTE });
+}
 const avatarRef = ref<HTMLElement | null>(null);
 const userMenuOpen = ref(false);
 // folded panel: the section shown over the page by its rail button, until an item is picked or the user clicks away

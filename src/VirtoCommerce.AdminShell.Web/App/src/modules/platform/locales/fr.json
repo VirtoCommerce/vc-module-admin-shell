@@ -688,6 +688,23 @@
       "JSON_UNKNOWN_ROLES": "Rôles absents ici : {roles}",
       "UNDO_ALL_CONFIRM": "Annuler toutes les modifications du tableau de bord ? Les règles disparaissent ; après l'enregistrement, la disposition des modules et la liberté des utilisateurs de modifier la leur s'appliquent à nouveau.",
       "CHANGED_ELSEWHERE": "Quelqu'un d'autre a modifié le tableau de bord entre-temps. Actualisez, puis refaites vos modifications."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Mes notifications",
+      "NOTIFICATION": "Notification",
+      "STATUS": "Statut",
+      "DATE": "Date",
+      "UNREAD": "Non lue",
+      "MARK_READ": "Marquer comme lue",
+      "MARK_ALL_READ": "Tout marquer comme lu",
+      "EMPTY": "Aucune notification pour l'instant",
+      "KIND": {
+        "FAILED": "Échec",
+        "CANCELED": "Annulé",
+        "SUCCEEDED": "Réussi",
+        "RUNNING": "En cours",
+        "INFO": "Info"
+      }
     }
   }
 }
