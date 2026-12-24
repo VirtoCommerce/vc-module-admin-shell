@@ -451,7 +451,7 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
 
   /* muted text loses contrast on a highlight */
   .as-gs__descr mark,
-  .as-gs__row--active .as-gs__descr {
+  .as-gs:not(.as-gs--sheet) .as-gs__row--active .as-gs__descr {
     color: var(--as-p-ink-2);
   }
 

@@ -8,7 +8,7 @@
     <nav
       class="as-rail"
       :aria-label="$t('SHELL.NAV.SECTIONS')"
-      @scroll.passive="flyout = null"
+      @scroll.passive="alignFlyout"
     >
       <button
         type="button"
@@ -400,7 +400,12 @@ const pagesOf = (group: Group, item: MenuItem) =>
 // the flyout opens level with its rail button and moves up only as far as it needs to fit; Settings, the longest, takes
 // the whole height
 const FLYOUT_GAP = 12;
+let flyoutButton: HTMLElement | undefined;
 const buttonTop = ref(0);
+function alignFlyout() {
+  if (!flyoutButton) return;
+  buttonTop.value = flyoutButton.getBoundingClientRect().top - (navRef.value?.getBoundingClientRect().top ?? 0);
+}
 const panelRef = ref<HTMLElement | null>(null);
 const { height: navHeight } = useElementSize(navRef);
 const { height: panelHeight } = useElementSize(panelRef, undefined, { box: "border-box" });
@@ -439,8 +444,8 @@ function pickSection(id: string, event: MouseEvent) {
     panelSection.value = id;
     return;
   }
-  const button = event.currentTarget as HTMLElement;
-  buttonTop.value = button.getBoundingClientRect().top - (navRef.value?.getBoundingClientRect().top ?? 0);
+  flyoutButton = event.currentTarget as HTMLElement;
+  alignFlyout();
   flyout.value = flyout.value === id ? null : id;
 }
 
