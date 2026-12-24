@@ -37,7 +37,8 @@
         "VIRTO": "Virto",
         "WARM": "暖色",
         "BLUE": "蓝色",
-        "INDIGO": "靛蓝"
+        "INDIGO": "靛蓝",
+        "GLASS": "玻璃"
       },
       "SIGN_OUT": "退出登录",
       "BUILD": "构建 {version}"

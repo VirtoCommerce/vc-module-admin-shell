@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "Тема",
-          "description": "Цвета Admin Shell: Virto, Тёплая, Синяя, Индиго или пользовательская тема"
+          "description": "Цвета Admin Shell: Virto, Тёплая, Синяя, Индиго, Стекло или пользовательская тема"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "Тема по умолчанию",
-          "description": "Тема страницы входа и пользователей, которые её не выбрали: virto, warm, blue, indigo или id файла темы"
+          "description": "Тема страницы входа и пользователей, которые её не выбрали: virto, warm, blue, indigo, glass или id файла темы"
         },
         "Appearance": {
           "title": "Оформление по умолчанию",

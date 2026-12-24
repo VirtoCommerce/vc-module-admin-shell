@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "Motyw",
-          "description": "Kolory Admin Shell: Virto, Ciepły, Niebieski, Indygo lub motyw niestandardowy"
+          "description": "Kolory Admin Shell: Virto, Ciepły, Niebieski, Indygo, Szkło lub motyw niestandardowy"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "Motyw domyślny",
-          "description": "Motyw strony logowania i użytkowników, którzy go nie wybrali: virto, warm, blue, indigo lub id pliku motywu"
+          "description": "Motyw strony logowania i użytkowników, którzy go nie wybrali: virto, warm, blue, indigo, glass lub id pliku motywu"
         },
         "Appearance": {
           "title": "Domyślny wygląd",

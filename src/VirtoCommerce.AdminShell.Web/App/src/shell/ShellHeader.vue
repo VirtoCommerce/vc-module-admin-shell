@@ -30,6 +30,7 @@
           class="as-crumbs__item"
           :class="{ 'as-crumbs__item--shown': crumb.shown, 'as-crumbs__item--current': crumb.current }"
           :aria-current="crumb.current ? 'page' : undefined"
+          :title="crumb.title"
           @click="crumb.current || closeChildren(crumb.id)"
         >
           {{ crumb.title }}
@@ -39,6 +40,10 @@
     <span class="as-header__spacer" />
 
     <ShellSearch shortcut />
+    <div
+      ref="headerActions"
+      class="as-header__actions"
+    />
   </header>
 </template>
 
@@ -48,7 +53,7 @@ import type { BladeDescriptor } from "@vc-shell/framework";
 import { VcIcon } from "@vc-shell/framework/ui";
 import { computed } from "vue";
 import { useAdminMenu } from "../composables/useAdminMenu";
-import { panelOpen, panelSection } from "./navState";
+import { headerActions, panelOpen, panelSection } from "./navState";
 import ShellSearch from "./ShellSearch.vue";
 
 const { blades, closeChildren } = useBladeStack();

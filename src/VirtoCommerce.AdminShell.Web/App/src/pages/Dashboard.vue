@@ -49,12 +49,10 @@
       </button>
     </div>
     <div
-      class="as-dashboard__actions"
-      :class="{ 'as-dashboard__actions--everyone': editingAll }"
-      :style="editingAll ? undefined : { right: resetRight }"
+      v-if="editingAll"
+      class="as-dashboard__actions as-dashboard__actions--everyone"
     >
       <button
-        v-if="editingAll"
         type="button"
         class="as-dashboard__reset"
         :aria-expanded="panelOpen"
@@ -68,19 +66,6 @@
         {{ $t("SHELL.DASHBOARD.WIDGETS") }}
       </button>
       <button
-        v-if="dashboardState.canManage && !editingAll"
-        type="button"
-        class="as-dashboard__reset"
-        @click="startEveryone"
-      >
-        <VcIcon
-          icon="lucide-users"
-          size="xs"
-        />
-        {{ $t("SHELL.DASHBOARD.CUSTOMIZE_ALL") }}
-      </button>
-      <button
-        v-if="editingAll || canReset"
         type="button"
         class="as-dashboard__reset"
         @click="resetLayout"
@@ -89,9 +74,46 @@
           icon="lucide-rotate-ccw"
           size="xs"
         />
-        {{ editingAll ? $t("SHELL.DASHBOARD.EVERYONE.MODULE_DEFAULTS") : $t("SHELL.DASHBOARD.RESET_LAYOUT") }}
+        {{ $t("SHELL.DASHBOARD.EVERYONE.MODULE_DEFAULTS") }}
       </button>
     </div>
+    <!-- in the shell's header, right of the search; a phone has no header, so there they stay on the page -->
+    <Teleport
+      v-else
+      :to="headerActions"
+      :disabled="!headerActions"
+    >
+      <div
+        v-if="dashboardState.canManage || canReset"
+        class="as-dashboard__actions"
+        :style="{ right: resetRight }"
+      >
+        <button
+          v-if="dashboardState.canManage"
+          type="button"
+          class="as-dashboard__reset"
+          @click="startEveryone"
+        >
+          <VcIcon
+            icon="lucide-users"
+            size="xs"
+          />
+          {{ $t("SHELL.DASHBOARD.CUSTOMIZE_ALL") }}
+        </button>
+        <button
+          v-if="canReset"
+          type="button"
+          class="as-dashboard__reset"
+          @click="resetLayout"
+        >
+          <VcIcon
+            icon="lucide-rotate-ccw"
+            size="xs"
+          />
+          {{ $t("SHELL.DASHBOARD.RESET_LAYOUT") }}
+        </button>
+      </div>
+    </Teleport>
     <!-- the widgets list while customizing: which widgets everyone sees -->
     <div
       v-if="panelOpen && editingAll"
@@ -167,6 +189,7 @@ import {
   type WidgetLayout,
 } from "../shell/dashboard/layers";
 import WelcomeCard from "../shell/dashboard/WelcomeCard.vue";
+import { headerActions } from "../shell/navState";
 
 const { t, te } = useI18n({ useScope: "global" });
 const { showConfirmation } = usePopup();
@@ -187,6 +210,8 @@ const registry = useDashboard();
 const dashboardState = ref<EffectiveDashboard>(OPEN_DASHBOARD);
 const synced = ref(false);
 const ready = ref(false);
+// the first read is over: until then nobody knows whether there is a layout to reset
+const loaded = ref(false);
 // customizing for everyone: the widgets hidden in the layer for everyone being edited
 const editingAll = ref(false);
 const everyoneHidden = ref<string[]>([]);
@@ -198,7 +223,10 @@ const canMove = computed(() => editingAll.value || dashboardState.value.personal
 const canResize = computed(() => editingAll.value || dashboardState.value.personalization.allowResize);
 // Reset layout only once the user has placed or sized a widget (or when the server's layout can't be read, as before)
 const canReset = computed(
-  () => (canMove.value || canResize.value) && (!synced.value || Object.keys(dashboardState.value.layout).length > 0),
+  () =>
+    loaded.value &&
+    (canMove.value || canResize.value) &&
+    (!synced.value || Object.keys(dashboardState.value.layout).length > 0),
 );
 
 // the widgets as each mode places them: while customizing, the modules' own (the layout for everyone comes in as the
@@ -324,6 +352,8 @@ function toggleWidget(id: string, show: boolean) {
 // a change of mode changes the widgets the grid shows: the grid goes away first and starts again with the new ones and
 // their layout, so it never moves a widget the new mode doesn't have
 async function switchMode(change: () => Promise<void> | void) {
+  // a press on a header button is outside the root, so it does not reach arm()
+  armed = false;
   ready.value = false;
   panelOpen.value = false;
   await nextTick();
@@ -478,6 +508,7 @@ onMounted(async () => {
   resizeObserver = new ResizeObserver(() => alignReset());
   if (root.value) resizeObserver.observe(root.value);
   await load();
+  loaded.value = true;
   ready.value = true;
   // the configurator's "Customize on Home" opens Home in this mode
   if (route.query.customize && dashboardState.value.canManage) await startEveryone();
@@ -519,7 +550,7 @@ async function resetLayout() {
 </script>
 
 <style lang="scss">
-// the grid scrolls inside the workspace; the actions sit in its 24px top margin, so the cards keep their place
+// the grid scrolls inside the workspace; on a phone the actions sit in its 24px top margin, so the cards keep their place
 .as-dashboard {
   height: 100%;
   position: relative;
@@ -638,6 +669,29 @@ async function resetLayout() {
   &:hover,
   &[aria-expanded="true"] {
     color: var(--color-primary-500);
+  }
+}
+
+.as-header__actions {
+  .as-dashboard__actions {
+    gap: 8px;
+    position: static;
+  }
+
+  .as-dashboard__reset {
+    border-radius: 10px;
+    box-shadow: var(--as-ring);
+    color: var(--as-text);
+    font-size: 13px;
+    font-weight: 600;
+    gap: 7px;
+    height: 36px;
+    padding: 0 12px;
+    white-space: nowrap;
+
+    &:hover {
+      color: var(--color-primary-500);
+    }
   }
 }
 

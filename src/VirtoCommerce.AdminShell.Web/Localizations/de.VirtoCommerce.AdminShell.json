@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "Design",
-          "description": "Die Farben der Admin Shell: Virto, Warm, Blau, Indigo oder ein eigenes Design"
+          "description": "Die Farben der Admin Shell: Virto, Warm, Blau, Indigo, Glas oder ein eigenes Design"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "Standarddesign",
-          "description": "Das Design der Anmeldeseite und der Benutzer, die keines gewählt haben: virto, warm, blue, indigo oder die ID einer Designdatei"
+          "description": "Das Design der Anmeldeseite und der Benutzer, die keines gewählt haben: virto, warm, blue, indigo, glass oder die ID einer Designdatei"
         },
         "Appearance": {
           "title": "Standarddarstellung",

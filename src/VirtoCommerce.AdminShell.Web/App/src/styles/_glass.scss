@@ -1,0 +1,932 @@
+@use "sass:list";
+
+/* Glass, over its palette in _themes.scss: the one theme with a material of its own. Cards, blades, menus and popups are
+   frosted glass: a gradient fill, a thin light edge, a soft shadow and, on what floats, a blur of the page behind it.
+   Light and dark set the colors only (--as-glass-*); every size, gap and corner is in the shared rules below, so
+   switching the appearance moves nothing. */
+
+$glass: ':root[data-color-theme="glass"]';
+$light: '#{$glass}:not([data-theme="dark"])';
+$dark: '#{$glass}[data-theme="dark"]';
+$desktop: ".vc-app:not(.vc-app--mobile)";
+
+/* what floats over the page: its glass is a layer of its own, as a blur on the box itself would make the box the
+   container of the fixed lists that open from it */
+$popups: ".as-panel--flyout, .as-gs:not(.as-gs--sheet), .vc-popover, .vc-popup__panel";
+/* and the small lists, with nothing fixed inside */
+$lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropdown__dropdown--floating, .vc-table-row-actions__dropdown, .vc-column-filter__overlay";
+
+/* ---- light: white glass on a soft gradient, a blue accent ---- */
+#{$light} {
+  --as-glass-ground:
+    radial-gradient(48% 62% at 8% 34%, rgba(178, 194, 215, 0.55), rgba(178, 194, 215, 0.24) 46%, transparent),
+    radial-gradient(40% 52% at 96% 6%, rgba(200, 191, 229, 0.54), rgba(200, 191, 229, 0.23) 46%, transparent),
+    radial-gradient(36% 40% at 55% 0%, rgba(255, 226, 205, 0.54), rgba(255, 226, 205, 0.23) 46%, transparent),
+    radial-gradient(46% 52% at 94% 96%, rgba(191, 217, 221, 0.55), rgba(191, 217, 221, 0.24) 46%, transparent),
+    radial-gradient(40% 44% at 4% 98%, rgba(239, 227, 225, 0.71), rgba(239, 227, 225, 0.31) 46%, transparent),
+    linear-gradient(var(--as-p-bg), var(--as-p-bg));
+  --as-glass-line: rgba(27, 32, 48, 0.1);
+
+  --as-glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.735), rgba(255, 255, 255, 0.72));
+  --as-glass-raised: linear-gradient(180deg, rgba(255, 255, 255, 0.91), rgba(255, 255, 255, 0.88));
+  --as-glass-blade: var(--as-glass-fill);
+  --as-glass-table-card: var(--as-glass-raised);
+  --as-glass-edge: linear-gradient(160deg, rgba(255, 255, 255, 0.99), rgba(255, 255, 255, 0.89) 50%, rgba(255, 255, 255, 0.6));
+  --as-glass-shadow: 0 1px 2px rgba(27, 33, 50, 0.055), 0 7px 22px -7px rgba(27, 33, 50, 0.1);
+  --as-glass-blur: blur(30px);
+
+  /* floating surfaces */
+  --as-glass-float: linear-gradient(180deg, rgba(255, 255, 255, 0.44), rgba(255, 255, 255, 0.36));
+  --as-glass-float-edge: linear-gradient(160deg, rgba(255, 255, 255, 0.99), rgba(255, 255, 255, 0.48));
+  --as-glass-float-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  --as-glass-float-glow: none;
+  --as-glass-float-shadow:
+    0 0 0 0.5px rgba(27, 33, 50, 0.07), 0 2px 6px -2px rgba(37, 48, 69, 0.085), 0 12px 32px -6px rgba(37, 48, 69, 0.2);
+  --as-glass-drawer: rgba(250, 250, 252, 0.94);
+
+  --as-glass-control: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.72) 62%, rgba(255, 255, 255, 0.84));
+  --as-glass-control-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(27, 33, 50, 0.06),
+    0 1px 3px rgba(27, 33, 50, 0.085), 0 4px 12px -3px rgba(27, 33, 50, 0.09);
+  --as-glass-field: rgba(255, 255, 255, 0.82);
+  --as-glass-well: rgba(116, 116, 128, 0.1);
+  --as-glass-well-line: transparent;
+  --as-glass-search: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.68));
+  --as-glass-search-shadow: var(--as-glass-control-shadow);
+
+  --as-glass-accent: rgba(73, 140, 212, 0.125);
+  --as-glass-accent-ring: none;
+  --as-glass-tile-shadow: none;
+  --as-glass-primary: var(--as-p-primary);
+  --as-glass-primary-text: var(--as-p-on-primary);
+  --as-glass-primary-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28), 0 3px 8px -2px rgba(73, 140, 212, 0.3);
+  --as-glass-page: var(--as-p-primary);
+  --as-glass-page-text: var(--as-p-on-primary);
+  --as-glass-count: var(--as-p-primary);
+  --as-glass-count-text: var(--as-p-on-primary);
+  --as-glass-badge-ring: #ffffff;
+
+  --as-glass-head: #f6f6f9;
+  --as-glass-row: #fafafb;
+  --as-glass-row-hover: #ffffff;
+  --as-glass-row-chosen: #dfe9f4;
+  --as-glass-row-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.68));
+  --as-glass-row-fill-hover: linear-gradient(#ffffff, #ffffff);
+  --as-glass-row-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.89), 0 0 0 0.5px rgba(37, 48, 69, 0.05), 0 1px 2px rgba(37, 48, 69, 0.07),
+    0 4px 12px -2px rgba(37, 48, 69, 0.13);
+  --as-glass-chosen: linear-gradient(rgba(73, 140, 212, 0.05), rgba(73, 140, 212, 0.05));
+  --as-glass-chosen-ring: inset 0 0 0 1px rgba(73, 140, 212, 0.35);
+  --as-glass-chosen-bar: 0 0 0 0 transparent;
+  --as-glass-cell-line: var(--as-glass-line);
+  --as-glass-cell-line-top: var(--as-glass-line);
+  --as-glass-cell-hover: rgba(73, 140, 212, 0.07);
+  --as-glass-cell-link: var(--as-p-ink);
+  --as-glass-alert-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.89), 0 1px 2px rgba(27, 33, 50, 0.04);
+
+  --as-glass-trend: #498cd4;
+  --as-glass-metric: #498cd4;
+  --as-glass-violet: #6950d8;
+  --as-glass-info: #498cd4;
+  --as-glass-grid: rgba(27, 32, 48, 0.1);
+  --as-glass-glow: 0 0 transparent;
+  --as-glass-bar-done: #2f8f5b;
+  --as-glass-bar-warning: #c98612;
+  --as-glass-bar-text: var(--as-p-ink);
+  --as-glass-status-fill: 12%;
+  --as-glass-status-line: 48%;
+  --as-glass-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* the shell's chrome and vc-shell's parts */
+  --as-rail: linear-gradient(160deg, rgba(255, 255, 255, 0.73), rgba(255, 255, 255, 0.65));
+  --as-rail-active: var(--as-p-primary-ink);
+  --as-nav-text: var(--as-p-primary-ink);
+  --checkbox-bg-color: #ffffff;
+  --checkbox-border-color: #8e929e;
+  --switch-inactive-color: #d3d4db;
+  --search-field-bg: var(--as-glass-well);
+
+  /* the state colors, dark enough to read on white glass */
+  --color-success-400: #20ad67;
+  --color-success-500: #138352;
+  --color-success-600: #0f7046;
+  --color-danger-400: #ff5262;
+  --color-danger-500: #d3313a;
+  --color-danger-600: #bd2b33;
+  --success-600: var(--color-success-600);
+  --danger-600: var(--color-danger-600);
+}
+
+/* ---- dark: graphite glass, a yellow accent ---- */
+#{$dark} {
+  /* the light caught by a surface's top edge */
+  --as-glass-rim: linear-gradient(90deg, transparent, rgba(215, 225, 255, 0.16) 38%, transparent) top / 100% 1px no-repeat;
+  --as-glass-ground: radial-gradient(84% 84% at 53% 9%, #171b2a, #0d0f18 50%, #090b0f);
+  --as-glass-line: rgba(255, 255, 255, 0.08);
+
+  --as-glass-fill: var(--as-glass-rim), linear-gradient(145deg, #11131b, #131620 42%, #0f1119 85%);
+  --as-glass-raised: var(--as-glass-rim), linear-gradient(165deg, #202431 8%, #1b1e29 32%, #181b25 64%, #14161e 93%);
+  --as-glass-blade: var(--as-glass-raised);
+  --as-glass-table-card: var(--as-glass-fill);
+  --as-glass-edge: linear-gradient(
+    174deg,
+    rgba(224, 233, 255, 0.17),
+    rgba(166, 172, 202, 0.085) 27%,
+    rgba(146, 156, 202, 0.055) 84%,
+    rgba(179, 192, 221, 0.08)
+  );
+  --as-glass-shadow: 0 7px 20px rgba(2, 3, 8, 0.14), 0 2px 4px rgba(2, 3, 8, 0.15);
+  --as-glass-blur: none;
+
+  /* floating surfaces */
+  --as-glass-float:
+    var(--as-glass-rim), linear-gradient(165deg, rgba(44, 48, 62, 0.44) 8%, rgba(34, 38, 50, 0.4) 40%, rgba(26, 29, 39, 0.38) 93%);
+  --as-glass-float-edge: linear-gradient(
+    170deg,
+    rgba(228, 232, 245, 0.26),
+    rgba(190, 196, 214, 0.12) 30%,
+    rgba(180, 186, 204, 0.09) 75%,
+    rgba(210, 215, 228, 0.13)
+  );
+  --as-glass-float-ring: inset 0 1px 0 rgba(228, 232, 245, 0.16), inset 0 0 0 1px rgba(190, 196, 214, 0.12);
+  --as-glass-float-glow: inset 0 1px 2px rgba(255, 255, 255, 0.06);
+  --as-glass-float-shadow: 0 18px 40px -6px rgba(2, 3, 8, 0.55), 0 4px 10px rgba(2, 3, 8, 0.3);
+  --as-glass-drawer:
+    var(--as-glass-rim),
+    linear-gradient(
+      165deg,
+      rgba(38, 42, 55, 0.67) 8%,
+      rgba(31, 34, 45, 0.62) 32%,
+      rgba(27, 30, 40, 0.64) 64%,
+      rgba(22, 24, 32, 0.73) 93%
+    );
+
+  --as-glass-control: var(--as-glass-rim), linear-gradient(180deg, #2d313e, #222531);
+  --as-glass-control-shadow: inset 0 1px 0 rgba(224, 233, 255, 0.11), inset 0 0 0 1px rgba(172, 184, 220, 0.07);
+  --as-glass-field: #10121a;
+  --as-glass-well: var(--as-glass-field);
+  --as-glass-well-line: #2b2f3c;
+  --as-glass-search: var(--as-glass-well);
+  --as-glass-search-shadow: inset 0 0 0 1px var(--as-glass-well-line);
+
+  --as-glass-accent: linear-gradient(180deg, rgba(255, 206, 74, 0.21), rgba(252, 183, 49, 0.1));
+  --as-glass-accent-ring: inset 0 0 0 1px rgba(255, 203, 69, 0.34);
+  --as-glass-tile-shadow: inset 0 0 0 1px rgba(255, 203, 69, 0.23), 0 0 24px -6px rgba(255, 203, 69, 0.3);
+  --as-glass-primary: var(--as-glass-rim), var(--as-glass-accent);
+  --as-glass-primary-text: var(--as-p-primary);
+  --as-glass-primary-shadow: var(--as-glass-accent-ring);
+  --as-glass-page: var(--as-glass-accent);
+  --as-glass-page-text: var(--as-p-primary);
+  --as-glass-count: color-mix(in srgb, var(--as-p-primary) 18%, transparent);
+  --as-glass-count-text: var(--as-p-primary);
+  --as-glass-badge-ring: #12141c;
+
+  --as-glass-head: #12151e;
+  --as-glass-row: #1e212c;
+  --as-glass-row-hover: #262a37;
+  --as-glass-row-chosen: #282419;
+  --as-glass-row-fill: linear-gradient(175deg, #1d202b, #202431 48%, #1b1e29);
+  --as-glass-row-fill-hover: linear-gradient(175deg, #242836, #282c3b 48%, #222634);
+  --as-glass-row-shadow:
+    inset 0 1px 0 rgba(224, 233, 255, 0.11), inset 0 0 0 1px rgba(172, 184, 220, 0.07), 0 2px 3px rgba(2, 3, 8, 0.14);
+  --as-glass-chosen: linear-gradient(170deg, rgba(255, 203, 69, 0.155), rgba(255, 203, 69, 0.05) 86%);
+  --as-glass-chosen-ring: inset 0 0 0 1px rgba(255, 203, 69, 0.44);
+  --as-glass-chosen-bar: inset calc(3px * var(--vc-inline-sign, 1)) 0 0 var(--as-p-primary);
+  --as-glass-cell-line: rgba(172, 184, 220, 0.07);
+  --as-glass-cell-line-top: rgba(224, 233, 255, 0.17);
+  --as-glass-cell-hover: var(--as-glass-row-hover);
+  --as-glass-cell-link: #e6e9f3;
+  --as-glass-alert-shadow: var(--as-glass-row-shadow);
+
+  --as-glass-trend: var(--as-p-primary);
+  --as-glass-metric: var(--as-p-primary);
+  --as-glass-violet: #a9b6e0;
+  --as-glass-info: #a9b6e0;
+  --as-glass-grid: rgba(255, 255, 255, 0.12);
+  --as-glass-glow: 0 0 20px -4px color-mix(in srgb, currentcolor 30%, transparent);
+  --as-glass-bar-done: #5fd39a;
+  --as-glass-bar-warning: #ffcb45;
+  --as-glass-bar-text: #ffffff;
+  --as-glass-status-fill: 8%;
+  --as-glass-status-line: 29%;
+  --as-glass-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3c9d6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* the shell's chrome and vc-shell's parts */
+  --as-rail: linear-gradient(116deg, #161923, #10121a 45%, #0d0f15 89%);
+  --as-nav-text: var(--as-p-primary);
+  --checkbox-bg-color: #141620;
+  --checkbox-border-color: #626a7c;
+  /* on is green: the accent's yellow reads as a warning on a switch */
+  --switch-active-color: #2b9a70;
+  --switch-hover-active-color: #33ab7e;
+  --switch-focus-ring-color: color-mix(in srgb, #62daae 40%, transparent);
+  --switch-inactive-color: #454b5e;
+  --search-field-bg: var(--as-glass-field);
+
+  /* the state colors, bright enough to read on graphite */
+  --color-success-400: #62daae;
+  --color-success-500: #62daae;
+  --color-danger-400: #ff7878;
+  --color-danger-500: #ff686e;
+
+  /* the blades' glass is raised: their rows step up with it */
+  #{$desktop} .as-workspace .vc-blade {
+    --as-glass-head: #1a1d27;
+    --as-glass-row: #232733;
+    --as-glass-row-hover: #2b2f3e;
+    --as-glass-row-fill: linear-gradient(175deg, #222632, #262a38 48%, #20242f);
+    --as-glass-row-fill-hover: linear-gradient(175deg, #2a2e3d, #2f3344 48%, #282c3a);
+  }
+}
+
+/* both, with the weight of the palette in _themes.scss, or its tokens would win */
+#{$light},
+#{$dark} {
+  --as-glass-float-blur: blur(16px);
+  --as-rail-tile: transparent;
+  --as-divider: var(--as-glass-line);
+  --as-nav-bg: var(--as-glass-accent);
+  --as-nav-ring: var(--as-glass-accent-ring);
+  --as-panel-edge: inset -1px 0 0 var(--as-glass-line);
+  --as-ring: inset 0 0 0 1px var(--as-glass-line), var(--as-glass-shadow);
+  --as-menu-shadow: var(--as-glass-float-shadow);
+  --as-glass-badge: #d9363e;
+  --switch-thumb-color: #ffffff;
+  --success-400: var(--color-success-400);
+  --success-500: var(--color-success-500);
+  --danger-400: var(--color-danger-400);
+  --danger-500: var(--color-danger-500);
+
+  --input-background-color: var(--as-glass-field);
+  --input-border-color: var(--as-p-line);
+  --input-border-radius: 10px;
+  --select-background-color: var(--as-glass-field);
+  --select-border-color: var(--as-p-line);
+  --select-border-radius: 10px;
+  --textarea-background-color: var(--as-glass-field);
+  --textarea-border-color: var(--as-p-line);
+  --textarea-border-radius: 10px;
+  --date-picker-border-radius: 10px;
+  --search-field-border: var(--as-glass-well-line);
+  --search-field-radius: 10px;
+  --checkbox-border-radius: var(--radius-sm);
+  --checkbox-icon-color: var(--as-p-on-primary);
+  --button-border-radius: 10px;
+  --button-secondary-text-color: var(--as-p-ink-2);
+  --card-background: transparent;
+  --card-border-color: var(--as-glass-line);
+  --card-border-radius: var(--radius-xl);
+  --card-header-background: transparent;
+  --dashboard-widget-card-border-radius: 18px;
+  --gridstack-widget-border-radius: 18px;
+  --gridstack-dashboard-background: transparent;
+  --blade-toolbar-widgets-bg-color: transparent;
+  --table-footer-bg: transparent;
+  --pagination-item-color-current: var(--as-glass-page-text);
+  --pagination-item-background-color-current: transparent;
+}
+
+/* a layer of glass under the box's content */
+@mixin layer($fill, $blur) {
+  background: transparent;
+  border-color: transparent;
+  isolation: isolate;
+
+  &::after {
+    backdrop-filter: $blur;
+    background: $fill;
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+  }
+}
+
+/* the thin light edge: a gradient, so it is a masked layer over the box and not a border */
+@mixin edge($paint) {
+  &::before {
+    background: $paint;
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+    padding: 1px;
+    pointer-events: none;
+    position: absolute;
+    z-index: 1;
+  }
+}
+
+/* the small uppercase labels */
+@mixin caption {
+  color: var(--as-p-muted);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  /* spacing breaks the joined letters */
+  &:lang(ar) {
+    letter-spacing: 0;
+  }
+
+  /* the monospace stack has no Arabic or Hebrew of its own (_rtl.scss) */
+  &:lang(ar),
+  &:lang(he) {
+    font-family: var(--font-sans);
+  }
+}
+
+#{$glass} {
+  .vc-app {
+    background: var(--as-glass-ground) fixed;
+  }
+
+  .vc-app__workspace,
+  .vc-container,
+  .vc-blade-header,
+  .vc-blade-toolbar,
+  .vc-table-search-header,
+  .vc-data-table__search-header.vc-data-table__search-header,
+  .vc-table-composition__header,
+  .vc-table-composition__body {
+    background: transparent;
+  }
+
+  /* ---- surfaces: the section panel, blades, widgets, an app's frame ---- */
+  .as-panel {
+    @include layer(var(--as-glass-fill), var(--as-glass-blur));
+  }
+
+  .as-panel:not(.as-panel--flyout) {
+    box-shadow: none;
+    position: relative;
+
+    &::after {
+      box-shadow: var(--as-panel-edge);
+    }
+  }
+
+  #{$desktop} .as-workspace .vc-blade {
+    @include layer(var(--as-glass-blade), var(--as-glass-blur));
+
+    border-radius: 18px;
+    box-shadow: var(--as-glass-shadow);
+  }
+
+  /* the current blade beside its parent keeps the shell's accent line on this pseudo-element */
+  #{$desktop} .as-workspace .vc-blade:not(.as-workspace--stacked .vc-blade--expanded) {
+    @include edge(var(--as-glass-edge));
+  }
+
+  #{$desktop} .as-workspace--stacked .vc-blade--expanded::after {
+    box-shadow: var(--as-glass-chosen-ring);
+  }
+
+  .dashboard-widget-card {
+    @include layer(var(--as-glass-raised), var(--as-glass-blur));
+    @include edge(var(--as-glass-edge));
+
+    box-shadow: var(--as-glass-shadow);
+    position: relative;
+
+    &:has(.dash-table)::after {
+      background: var(--as-glass-table-card);
+    }
+  }
+
+  #{$desktop} .as-frame {
+    @include edge(var(--as-glass-edge));
+
+    background: var(--as-glass-raised);
+    border-radius: 18px;
+    box-shadow: var(--as-glass-shadow);
+    position: relative;
+  }
+
+  /* ---- floating surfaces ---- */
+  :is(#{$popups}) {
+    @include layer(var(--as-glass-float), var(--as-glass-float-blur));
+    @include edge(var(--as-glass-float-edge));
+
+    box-shadow: var(--as-glass-float-shadow);
+
+    &::after {
+      box-shadow: var(--as-glass-float-glow);
+    }
+  }
+
+  :is(#{$lists}) {
+    backdrop-filter: var(--as-glass-float-blur);
+    background: var(--as-glass-float);
+    border-color: transparent;
+    box-shadow: var(--as-glass-float-ring), var(--as-glass-float-shadow);
+  }
+
+  .as-panel--flyout,
+  .vc-popover {
+    border-radius: 18px;
+  }
+
+  .vc-popover__content,
+  .vc-popover__header,
+  .vc-popover__footer {
+    background: transparent;
+  }
+
+  /* sticky: the results scroll under it */
+  .as-gs:not(.as-gs--sheet) .as-gs__head {
+    backdrop-filter: var(--as-glass-float-blur);
+    background: var(--as-glass-sticky, transparent);
+  }
+
+  .as-gs__head-title {
+    color: var(--as-p-muted);
+  }
+
+  /* muted text loses contrast on a highlight */
+  .as-gs__descr mark,
+  .as-gs:not(.as-gs--sheet) .as-gs__row--active .as-gs__descr {
+    color: var(--as-p-ink-2);
+  }
+
+  .as-drawer {
+    .as-panel::after {
+      backdrop-filter: var(--as-glass-float-blur);
+      background: var(--as-glass-drawer);
+    }
+
+    .as-rail {
+      background: var(--as-rail), var(--as-p-bg);
+    }
+  }
+
+  /* ---- rail and section menu ---- */
+  .as-rail {
+    box-shadow: inset -1px 0 0 var(--as-glass-line);
+
+    &__item--active,
+    &__item--active:hover {
+      background: var(--as-glass-accent);
+      border-radius: 14px;
+      box-shadow: var(--as-glass-tile-shadow);
+    }
+
+    /* the rail is a gradient here, so the badge's ring has a color of its own */
+    &__badge {
+      background: var(--as-glass-badge);
+      box-shadow: 0 0 0 1.5px var(--as-glass-badge-ring);
+    }
+  }
+
+  .as-panel__body {
+    gap: 12px;
+  }
+
+  .as-panel__label {
+    @include caption;
+  }
+
+  .as-panel--flyout .as-panel__label {
+    color: var(--as-p-ink-2);
+  }
+
+  .as-panel__group + .as-panel__group {
+    border-top: 1px solid var(--as-glass-line);
+    margin-top: 0;
+    padding-top: 12px;
+  }
+
+  .as-panel .as-item {
+    border-radius: 9px;
+    height: 35px;
+
+    &__main {
+      font-size: 13.5px;
+    }
+
+    &__count:not(.as-item__count--total) {
+      background: var(--as-glass-count);
+      color: var(--as-glass-count-text);
+    }
+  }
+
+  .as-notif--new {
+    background: color-mix(in srgb, var(--as-p-ink) 4%, transparent);
+  }
+
+  .as-notif .vc-notification-template__icon-container {
+    --color-primary-500: var(--as-glass-info);
+    --primary-500: var(--as-glass-info);
+  }
+
+  /* ---- header ---- */
+  .as-header__menu {
+    background: transparent;
+    box-shadow: none;
+    color: var(--as-p-muted);
+
+    &:hover {
+      background: var(--as-glass-row-fill);
+      color: var(--as-p-ink);
+    }
+  }
+
+  .as-search {
+    background: var(--as-glass-search);
+
+    &:not(.as-search--open, :focus-within) {
+      box-shadow: var(--as-glass-search-shadow);
+    }
+  }
+
+  /* ---- buttons and controls ---- */
+  .vc-button.vc-button-primary:not(.vc-button--text) {
+    background: var(--as-glass-primary);
+    border-color: transparent;
+    color: var(--as-glass-primary-text);
+
+    /* the focus ring is a shadow too */
+    &:not(:focus-visible) {
+      box-shadow: var(--as-glass-primary-shadow);
+    }
+  }
+
+  .vc-button.vc-button-secondary:not(.vc-button--text),
+  .vc-button.vc-button-outline:not(.vc-button--text),
+  .as-crumbs__item--current,
+  .as-header__actions .as-dashboard__reset {
+    background: var(--as-glass-control);
+    border-color: transparent;
+
+    &:not(:focus-visible) {
+      box-shadow: var(--as-glass-control-shadow);
+    }
+  }
+
+  .vc-button.vc-button--selected:not(.vc-button--text),
+  .vc-table-search-header__actions .vc-button.vc-button[aria-expanded="true"] {
+    background: var(--as-glass-accent);
+    color: var(--as-p-primary);
+
+    &:not(:focus-visible) {
+      box-shadow: var(--as-glass-accent-ring);
+    }
+  }
+
+  .vc-pagination__item--current,
+  .vc-pagination__item--current:hover {
+    background: var(--as-glass-page);
+    border-radius: 10px;
+  }
+
+  /* the native arrow keeps its own distance from the edge: a chevron of the theme's, 10px from it like the text */
+  .dash-select {
+    appearance: none;
+    background:
+      var(--as-glass-chevron) no-repeat right 7px center / 12px 12px,
+      var(--as-glass-control);
+    border-color: transparent;
+    border-radius: 10px;
+    box-shadow: var(--as-glass-control-shadow);
+    box-sizing: border-box;
+    color: var(--as-p-ink-2);
+    cursor: pointer;
+    font-weight: 600;
+    height: 28px;
+    line-height: 18px;
+    padding: 0 25px 0 10px;
+
+    option {
+      background: var(--as-p-plate);
+    }
+  }
+
+  /* ---- blades and tables: rows are cards of glass ---- */
+  .vc-blade-header,
+  .vc-blade-toolbar,
+  .vc-table-search-header {
+    border-color: var(--as-glass-line);
+  }
+
+  .vc-blade-header__subtitle {
+    color: var(--as-p-muted);
+  }
+
+  .vc-table-composition.vc-table-composition {
+    --table-header-bg: var(--as-glass-head);
+    --table-header-text-color: var(--as-p-muted);
+    --table-header-border-color: transparent;
+    --table-row-bg-odd: var(--as-glass-row);
+    --table-row-bg-even: var(--as-glass-row);
+    --table-row-bg-hover: var(--as-glass-row-hover);
+    --table-row-bg-selected: var(--as-glass-row-chosen);
+  }
+
+  .vc-table-composition__head,
+  .vc-table-composition__head--sorted {
+    @include caption;
+  }
+
+  .vc-table-composition__header {
+    padding: 0 12px;
+  }
+
+  .vc-data-table__row-wrapper {
+    padding: 3px 12px;
+
+    > .vc-table-composition__row:not(.vc-table-composition__row--header) {
+      background-image: var(--as-glass-row-fill);
+      border-bottom: 0;
+      border-radius: 12px;
+      box-shadow: var(--as-glass-row-shadow);
+      min-height: 54px;
+    }
+
+    > .vc-table-composition__row--clickable:hover {
+      background-image: var(--as-glass-row-fill-hover);
+    }
+
+    > .vc-table-composition__row--selected.vc-table-composition__row--selected {
+      background-image: var(--as-glass-chosen);
+      box-shadow: var(--as-glass-chosen-bar), var(--as-glass-chosen-ring);
+    }
+  }
+
+  .vc-data-table__pagination {
+    border-top: 1px solid var(--as-glass-line);
+  }
+
+  .vc-data-table__page-info {
+    background: transparent;
+    border: 0;
+    color: var(--as-p-muted);
+    padding: 0;
+  }
+
+  /* ---- statuses: an outline, a tint and a lit dot ---- */
+  .vc-status:not(.vc-status--dot, .vc-status--extended) {
+    border-radius: 999px;
+
+    .vc-status__content {
+      @include caption;
+
+      color: var(--status-text-color);
+      letter-spacing: 0.08em;
+    }
+
+    /* custom.scss sizes the dot with !important */
+    &::before {
+      background-color: var(--as-status-color);
+      box-shadow: var(--as-status-glow, none);
+      height: 6px !important;
+      width: 6px !important;
+    }
+  }
+
+  /* ---- dashboard ---- */
+  .dash-metric {
+    border-color: var(--as-glass-line);
+
+    &__label {
+      @include caption;
+    }
+
+    &__value {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+
+    &__icon--blue {
+      color: var(--as-glass-metric);
+    }
+
+    &__icon--amber {
+      color: var(--as-glass-violet);
+    }
+
+    &__icon--green {
+      color: var(--color-success-500);
+    }
+  }
+
+  .dash-metric__icon,
+  .dash-empty > .vc-icon {
+    background: color-mix(in srgb, currentcolor 14%, transparent);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, currentcolor 28%, transparent),
+      var(--as-glass-glow);
+  }
+
+  /* an empty widget's icon, in the metrics' circle */
+  .dash-empty > .vc-icon {
+    border-radius: 999px;
+    box-sizing: border-box;
+    color: var(--color-primary-500);
+    flex: none;
+    font-size: 22px;
+    height: 44px;
+    padding: 11px;
+    width: 44px;
+  }
+
+  .dash-count {
+    background: var(--as-glass-accent);
+    border-color: transparent;
+    color: var(--as-p-primary-ink);
+  }
+
+  .dash-alert {
+    background: var(--as-glass-row-fill);
+    border-color: transparent;
+    border-radius: 12px;
+    box-shadow: var(--as-glass-alert-shadow);
+    overflow: hidden;
+
+    &::before {
+      border-radius: 0;
+      bottom: 0;
+      left: 0;
+      top: 0;
+      width: 3px;
+    }
+  }
+
+  .dash-table {
+    margin: 6px -4px 0;
+
+    table {
+      border-collapse: separate;
+      border-spacing: 0 6px;
+    }
+
+    th {
+      @include caption;
+
+      background: transparent;
+      padding-block: 6px 4px;
+    }
+
+    td {
+      background: var(--as-glass-row);
+      border-block: 1px solid var(--as-glass-cell-line);
+      border-top-color: var(--as-glass-cell-line-top);
+      padding-block: 10px;
+    }
+
+    td:first-child {
+      border-left: 1px solid var(--as-glass-cell-line);
+      border-radius: 9px 0 0 9px;
+    }
+
+    td:last-child {
+      border-radius: 0 9px 9px 0;
+      border-right: 1px solid var(--as-glass-cell-line);
+    }
+
+    :is(th, td):first-child {
+      padding-left: 17px;
+    }
+
+    :is(th, td):last-child {
+      padding-right: 17px;
+    }
+
+    .dash-link {
+      color: var(--as-glass-cell-link);
+    }
+
+    tr.dash-table__row--link:hover {
+      background: transparent;
+
+      td {
+        background: var(--as-glass-cell-hover);
+      }
+
+      .dash-link {
+        color: var(--as-p-primary);
+      }
+    }
+  }
+
+  /* line charts (the Orders module's sales trend) draw with the shell's tokens: the theme's accent for the line, its faint line for the grid */
+  .dashboard-widget-card .trend-chart {
+    --border-default: var(--as-glass-grid);
+    --color-info-500: var(--as-glass-trend);
+
+    &__line {
+      filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--as-glass-trend) 45%, transparent));
+    }
+
+    &__tick,
+    &__label:not(.trend-chart__label--active) {
+      fill: var(--as-p-muted);
+    }
+
+    &__label--active {
+      fill: var(--as-p-primary);
+    }
+  }
+
+  /* bars of tinted glass. A widget sets its bars' colors inline, with the shell's state tokens (docs/dashboard-widgets.md);
+     the tint follows the token, green when it names none of these */
+  .dash-bars {
+    --as-bar: var(--as-glass-bar-done);
+
+    :is([style*="--color-warning"], .dash-bars__track:has([style*="--color-warning"])) {
+      --as-bar: var(--as-glass-bar-warning);
+    }
+
+    :is([style*="--color-danger"], .dash-bars__track:has([style*="--color-danger"])) {
+      --as-bar: var(--color-danger-500);
+    }
+
+    :is([style*="--color-info"], .dash-bars__track:has([style*="--color-info"])) {
+      --as-bar: var(--as-glass-info);
+    }
+
+    :is([style*="--color-primary"], .dash-bars__track:has([style*="--color-primary"])) {
+      --as-bar: var(--as-p-primary);
+    }
+
+    &__track {
+      background: color-mix(in srgb, var(--as-bar) 9%, transparent) !important;
+      border-radius: 12px;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--as-bar) 20%, transparent);
+      overflow: visible;
+    }
+
+    &__fill {
+      background: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--as-bar) 44%, transparent),
+        color-mix(in srgb, var(--as-bar) 18%, transparent)
+      ) !important;
+      border-radius: 12px;
+      box-shadow:
+        inset 0 0 0 1px color-mix(in srgb, var(--as-bar) 55%, transparent),
+        inset 0 1px 0 color-mix(in srgb, #ffffff 45%, transparent),
+        0 0 24px -4px color-mix(in srgb, var(--as-bar) 55%, transparent);
+
+      &[style*="height: 0%"] {
+        box-shadow: none;
+      }
+    }
+
+    &__value {
+      color: var(--as-glass-bar-text);
+    }
+
+    &__legend-row span {
+      background: var(--as-bar) !important;
+      box-shadow: 0 0 8px color-mix(in srgb, var(--as-bar) 60%, transparent);
+    }
+  }
+}
+
+/* each status's color and its text's: dark lightens the shell's own colors, light has brighter ones with a dark text */
+$statuses: (
+  "success": #12b76a #086a3f,
+  "warning": #f59e0b #8a4b00,
+  "danger": #f0384a #b01829,
+  "info": #0ea5e9 #08658f,
+  "light-danger": #fb7185 #b02c46,
+  "info-dark": #6366f1 #4346c4,
+  "primary": #2f80ed #1c5aa8,
+);
+
+@each $status, $colors in $statuses {
+  #{$light} .vc-status--#{$status} {
+    --as-status-color: #{list.nth($colors, 1)};
+    --status-text-color: #{list.nth($colors, 2)};
+  }
+
+  #{$dark} .vc-status--#{$status} {
+    --as-status-color: var(--status-#{$status}-main-color);
+    --as-status-glow: 0 0 8px 1px color-mix(in srgb, var(--as-status-color) 45%, transparent);
+    --status-text-color: color-mix(in srgb, var(--as-status-color) 88%, #ffffff);
+  }
+
+  #{$glass} .vc-status--#{$status}:not(.vc-status--dot, .vc-status--extended) {
+    --status-bg-color: color-mix(in srgb, var(--as-status-color) var(--as-glass-status-fill), transparent);
+    --status-border-color: color-mix(in srgb, var(--as-status-color) var(--as-glass-status-line), transparent);
+  }
+}
+
+/* no blur in the browser: solid surfaces, or the text would lie on the page's */
+@supports not (backdrop-filter: blur(1px)) {
+  #{$light},
+  #{$dark} {
+    --as-glass-fill: var(--as-p-plate);
+    --as-glass-raised: var(--as-p-plate);
+    --as-glass-float: var(--as-p-plate);
+    --as-glass-drawer: var(--as-p-plate);
+    --as-glass-sticky: var(--as-p-plate);
+  }
+}

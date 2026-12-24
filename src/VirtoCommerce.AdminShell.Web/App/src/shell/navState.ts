@@ -1,5 +1,5 @@
 import { useStorage } from "@vueuse/core";
-import { ref } from "vue";
+import { ref, shallowRef } from "vue";
 import { railLabelOf } from "./menuTitles";
 
 // Shared by the rail, the header and the phone drawer: which section's panel shows and whether the panel is open.
@@ -15,6 +15,9 @@ export const foldedGroups = useStorage<Record<string, boolean>>("adminShell.fold
 });
 
 export const toggleFolded = (key: string) => (foldedGroups.value = { ...foldedGroups.value, [key]: !foldedGroups.value[key] });
+
+/** The place in the header, right of the search, for the open page's own actions; none on phones, which have no header */
+export const headerActions = shallowRef<HTMLElement | null>(null);
 
 /** Phones: the menu drawer */
 export const drawerOpen = ref(false);
