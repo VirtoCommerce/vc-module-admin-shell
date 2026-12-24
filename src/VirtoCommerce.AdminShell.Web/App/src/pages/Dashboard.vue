@@ -84,6 +84,7 @@
       :disabled="!headerActions"
     >
       <div
+        v-if="dashboardState.canManage || canReset"
         class="as-dashboard__actions"
         :style="{ right: resetRight }"
       >
@@ -209,6 +210,8 @@ const registry = useDashboard();
 const dashboardState = ref<EffectiveDashboard>(OPEN_DASHBOARD);
 const synced = ref(false);
 const ready = ref(false);
+// the first read is over: until then nobody knows whether there is a layout to reset
+const loaded = ref(false);
 // customizing for everyone: the widgets hidden in the layer for everyone being edited
 const editingAll = ref(false);
 const everyoneHidden = ref<string[]>([]);
@@ -220,7 +223,10 @@ const canMove = computed(() => editingAll.value || dashboardState.value.personal
 const canResize = computed(() => editingAll.value || dashboardState.value.personalization.allowResize);
 // Reset layout only once the user has placed or sized a widget (or when the server's layout can't be read, as before)
 const canReset = computed(
-  () => (canMove.value || canResize.value) && (!synced.value || Object.keys(dashboardState.value.layout).length > 0),
+  () =>
+    loaded.value &&
+    (canMove.value || canResize.value) &&
+    (!synced.value || Object.keys(dashboardState.value.layout).length > 0),
 );
 
 // the widgets as each mode places them: while customizing, the modules' own (the layout for everyone comes in as the
@@ -346,6 +352,8 @@ function toggleWidget(id: string, show: boolean) {
 // a change of mode changes the widgets the grid shows: the grid goes away first and starts again with the new ones and
 // their layout, so it never moves a widget the new mode doesn't have
 async function switchMode(change: () => Promise<void> | void) {
+  // a press on a header button is outside the root, so it does not reach arm()
+  armed = false;
   ready.value = false;
   panelOpen.value = false;
   await nextTick();
@@ -500,6 +508,7 @@ onMounted(async () => {
   resizeObserver = new ResizeObserver(() => alignReset());
   if (root.value) resizeObserver.observe(root.value);
   await load();
+  loaded.value = true;
   ready.value = true;
   // the configurator's "Customize on Home" opens Home in this mode
   if (route.query.customize && dashboardState.value.canManage) await startEveryone();
@@ -679,6 +688,10 @@ async function resetLayout() {
     height: 36px;
     padding: 0 12px;
     white-space: nowrap;
+
+    &:hover {
+      color: var(--color-primary-500);
+    }
   }
 }
 

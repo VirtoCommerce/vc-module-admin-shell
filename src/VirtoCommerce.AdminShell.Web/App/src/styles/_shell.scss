@@ -702,8 +702,9 @@
 
   /* takes the room the blade path leaves, up to 600px, before the spacer does */
   .as-search {
-    flex: 1000 0 240px;
+    flex: 1000 1 240px;
     max-width: 600px;
+    min-width: 140px;
   }
 
   /* the open page's own actions (Dashboard) */
@@ -742,6 +743,7 @@
 .as-crumbs {
   align-items: center;
   display: flex;
+  flex-shrink: 1000;
   gap: 2px;
   min-width: 0;
 

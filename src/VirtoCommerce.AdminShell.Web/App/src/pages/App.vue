@@ -55,7 +55,7 @@ const avatarColors = computed(() => {
   if (colorTheme.value !== "glass") return { from: "#FFB224", to: "#FFB224", text: "#1A1206" };
   return currentThemeKey.value === "dark"
     ? { from: "#343947", to: "#252936", text: "#F0F1F7" }
-    : { from: "#5F8FE6", to: "#4459BD", text: "#FFFFFF" };
+    : { from: "#4F7AD0", to: "#4459BD", text: "#FFFFFF" };
 });
 
 // the user's initials, used when the user has no picture

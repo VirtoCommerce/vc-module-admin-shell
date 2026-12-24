@@ -241,7 +241,7 @@ Use these classes for a widget that looks like the others in both themes (define
 | `.dash-feed` (`__item`, `__dot`, `__title`, `__text`, `__meta`) | An activity list. |
 | `.dash-alerts`, `.dash-alert` (`--success\|--danger`), `.dash-dismiss` | Alerts with a dismiss button. |
 | `.dash-donut` (`__chart`, `__center`, `__total`, `__legend`, …) | A donut with a legend. |
-| `.dash-bars` (`__bar`, `__track`, `__fill`, `__value`, `__chip`, `__legend`) | Vertical percentage bars. |
+| `.dash-bars` (`__bar`, `__track`, `__fill`, `__value`, `__chip`, `__legend`) | Vertical percentage bars. Color them inline with the state tokens (`--color-success-*`, `--color-warning-*`, `--color-danger-*`, `--color-info-*`, `--color-primary-*`): Glass draws the bars as tinted glass and takes the tint from the token's name. |
 | `.dash-count` | A count pill next to the actions. |
 
 Styles that only one widget needs go into the widget's own `<style scoped>`. Use the design tokens (`--color-neutral-600`, `--bg-*`, …) rather than fixed colours.

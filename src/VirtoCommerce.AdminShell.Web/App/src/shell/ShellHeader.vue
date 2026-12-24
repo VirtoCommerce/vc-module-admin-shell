@@ -30,6 +30,7 @@
           class="as-crumbs__item"
           :class="{ 'as-crumbs__item--shown': crumb.shown, 'as-crumbs__item--current': crumb.current }"
           :aria-current="crumb.current ? 'page' : undefined"
+          :title="crumb.title"
           @click="crumb.current || closeChildren(crumb.id)"
         >
           {{ crumb.title }}

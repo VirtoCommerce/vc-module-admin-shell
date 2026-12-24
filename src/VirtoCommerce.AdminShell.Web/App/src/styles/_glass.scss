@@ -12,7 +12,7 @@ $desktop: ".vc-app:not(.vc-app--mobile)";
 
 /* what floats over the page: its glass is a layer of its own, as a blur on the box itself would make the box the
    container of the fixed lists that open from it */
-$popups: ".as-panel--flyout, .as-gs, .vc-popover, .vc-popup__panel";
+$popups: ".as-panel--flyout, .as-gs:not(.as-gs--sheet), .vc-popover, .vc-popup__panel";
 /* and the small lists, with nothing fixed inside */
 $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropdown__dropdown--floating, .vc-table-row-actions__dropdown, .vc-column-filter__overlay";
 
@@ -27,7 +27,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
     linear-gradient(var(--as-p-bg), var(--as-p-bg));
   --as-glass-line: rgba(27, 32, 48, 0.1);
 
-  /* surfaces */
   --as-glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.735), rgba(255, 255, 255, 0.72));
   --as-glass-raised: linear-gradient(180deg, rgba(255, 255, 255, 0.91), rgba(255, 255, 255, 0.88));
   --as-glass-blade: var(--as-glass-fill);
@@ -45,7 +44,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
     0 0 0 0.5px rgba(27, 33, 50, 0.07), 0 2px 6px -2px rgba(37, 48, 69, 0.085), 0 12px 32px -6px rgba(37, 48, 69, 0.2);
   --as-glass-drawer: rgba(250, 250, 252, 0.94);
 
-  /* controls and fields */
   --as-glass-control: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.72) 62%, rgba(255, 255, 255, 0.84));
   --as-glass-control-shadow:
     inset 0 1px 2px rgba(255, 255, 255, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(27, 33, 50, 0.06),
@@ -56,7 +54,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --as-glass-search: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.68));
   --as-glass-search-shadow: var(--as-glass-control-shadow);
 
-  /* the accent */
   --as-glass-accent: rgba(73, 140, 212, 0.125);
   --as-glass-accent-ring: none;
   --as-glass-tile-shadow: none;
@@ -67,10 +64,8 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --as-glass-page-text: var(--as-p-on-primary);
   --as-glass-count: var(--as-p-primary);
   --as-glass-count-text: var(--as-p-on-primary);
-  --as-glass-badge: #d9363e;
   --as-glass-badge-ring: #ffffff;
 
-  /* rows */
   --as-glass-head: #f6f6f9;
   --as-glass-row: #fafafb;
   --as-glass-row-hover: #ffffff;
@@ -89,7 +84,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --as-glass-cell-link: var(--as-p-ink);
   --as-glass-alert-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.89), 0 1px 2px rgba(27, 33, 50, 0.04);
 
-  /* charts and marks */
   --as-glass-trend: #498cd4;
   --as-glass-metric: #498cd4;
   --as-glass-violet: #6950d8;
@@ -101,7 +95,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --as-glass-bar-text: var(--as-p-ink);
   --as-glass-status-fill: 12%;
   --as-glass-status-line: 48%;
-  --as-glass-status-glow: 0 0 0 2.5px color-mix(in srgb, var(--as-status-color) 24%, transparent);
   --as-glass-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
   /* the shell's chrome and vc-shell's parts */
@@ -111,7 +104,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --checkbox-bg-color: #ffffff;
   --checkbox-border-color: #8e929e;
   --switch-inactive-color: #d3d4db;
-  --switch-thumb-color: #ffffff;
   --search-field-bg: var(--as-glass-well);
 
   /* the state colors, dark enough to read on white glass */
@@ -132,7 +124,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --as-glass-ground: radial-gradient(84% 84% at 53% 9%, #171b2a, #0d0f18 50%, #090b0f);
   --as-glass-line: rgba(255, 255, 255, 0.08);
 
-  /* surfaces */
   --as-glass-fill: var(--as-glass-rim), linear-gradient(145deg, #11131b, #131620 42%, #0f1119 85%);
   --as-glass-raised: var(--as-glass-rim), linear-gradient(165deg, #202431 8%, #1b1e29 32%, #181b25 64%, #14161e 93%);
   --as-glass-blade: var(--as-glass-raised);
@@ -170,7 +161,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
       rgba(22, 24, 32, 0.73) 93%
     );
 
-  /* controls and fields */
   --as-glass-control: var(--as-glass-rim), linear-gradient(180deg, #2d313e, #222531);
   --as-glass-control-shadow: inset 0 1px 0 rgba(224, 233, 255, 0.11), inset 0 0 0 1px rgba(172, 184, 220, 0.07);
   --as-glass-field: #10121a;
@@ -179,7 +169,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --as-glass-search: var(--as-glass-well);
   --as-glass-search-shadow: inset 0 0 0 1px var(--as-glass-well-line);
 
-  /* the accent */
   --as-glass-accent: linear-gradient(180deg, rgba(255, 206, 74, 0.21), rgba(252, 183, 49, 0.1));
   --as-glass-accent-ring: inset 0 0 0 1px rgba(255, 203, 69, 0.34);
   --as-glass-tile-shadow: inset 0 0 0 1px rgba(255, 203, 69, 0.23), 0 0 24px -6px rgba(255, 203, 69, 0.3);
@@ -190,10 +179,8 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --as-glass-page-text: var(--as-p-primary);
   --as-glass-count: color-mix(in srgb, var(--as-p-primary) 18%, transparent);
   --as-glass-count-text: var(--as-p-primary);
-  --as-glass-badge: #d9363e;
   --as-glass-badge-ring: #12141c;
 
-  /* rows */
   --as-glass-head: #12151e;
   --as-glass-row: #1e212c;
   --as-glass-row-hover: #262a37;
@@ -204,14 +191,13 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
     inset 0 1px 0 rgba(224, 233, 255, 0.11), inset 0 0 0 1px rgba(172, 184, 220, 0.07), 0 2px 3px rgba(2, 3, 8, 0.14);
   --as-glass-chosen: linear-gradient(170deg, rgba(255, 203, 69, 0.155), rgba(255, 203, 69, 0.05) 86%);
   --as-glass-chosen-ring: inset 0 0 0 1px rgba(255, 203, 69, 0.44);
-  --as-glass-chosen-bar: inset 3px 0 0 var(--as-p-primary);
+  --as-glass-chosen-bar: inset calc(3px * var(--vc-inline-sign, 1)) 0 0 var(--as-p-primary);
   --as-glass-cell-line: rgba(172, 184, 220, 0.07);
   --as-glass-cell-line-top: rgba(224, 233, 255, 0.17);
   --as-glass-cell-hover: var(--as-glass-row-hover);
   --as-glass-cell-link: #e6e9f3;
   --as-glass-alert-shadow: var(--as-glass-row-shadow);
 
-  /* charts and marks */
   --as-glass-trend: var(--as-p-primary);
   --as-glass-metric: var(--as-p-primary);
   --as-glass-violet: #a9b6e0;
@@ -223,7 +209,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --as-glass-bar-text: #ffffff;
   --as-glass-status-fill: 8%;
   --as-glass-status-line: 29%;
-  --as-glass-status-glow: 0 0 8px 1px color-mix(in srgb, var(--as-status-color) 45%, transparent);
   --as-glass-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c3c9d6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 
   /* the shell's chrome and vc-shell's parts */
@@ -236,7 +221,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --switch-hover-active-color: #33ab7e;
   --switch-focus-ring-color: color-mix(in srgb, #62daae 40%, transparent);
   --switch-inactive-color: #454b5e;
-  --switch-thumb-color: #ffffff;
   --search-field-bg: var(--as-glass-field);
 
   /* the state colors, bright enough to read on graphite */
@@ -255,8 +239,9 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   }
 }
 
-/* ---- both ---- */
-#{$glass} {
+/* both, with the weight of the palette in _themes.scss, or its tokens would win */
+#{$light},
+#{$dark} {
   --as-glass-float-blur: blur(16px);
   --as-rail-tile: transparent;
   --as-divider: var(--as-glass-line);
@@ -265,6 +250,8 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --as-panel-edge: inset -1px 0 0 var(--as-glass-line);
   --as-ring: inset 0 0 0 1px var(--as-glass-line), var(--as-glass-shadow);
   --as-menu-shadow: var(--as-glass-float-shadow);
+  --as-glass-badge: #d9363e;
+  --switch-thumb-color: #ffffff;
   --success-400: var(--color-success-400);
   --success-500: var(--color-success-500);
   --danger-400: var(--color-danger-400);
@@ -286,9 +273,6 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   --checkbox-icon-color: var(--as-p-on-primary);
   --button-border-radius: 10px;
   --button-secondary-text-color: var(--as-p-ink-2);
-  --button-secondary-border-color: transparent;
-  --button-outline-border-color: transparent;
-  --vc-dropdown-radius: var(--radius-xl);
   --card-background: transparent;
   --card-border-color: var(--as-glass-line);
   --card-border-radius: var(--radius-xl);
@@ -349,6 +333,12 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   /* spacing breaks the joined letters */
   &:lang(ar) {
     letter-spacing: 0;
+  }
+
+  /* the monospace stack has no Arabic or Hebrew of its own (_rtl.scss) */
+  &:lang(ar),
+  &:lang(he) {
+    font-family: var(--font-sans);
   }
 }
 
@@ -445,13 +435,23 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
 
   .vc-popover__content,
   .vc-popover__header,
-  .vc-popover__footer,
-  .as-gs__head {
+  .vc-popover__footer {
     background: transparent;
   }
 
-  /* a match in a muted line loses contrast on its highlight */
-  .as-gs__descr mark {
+  /* sticky: the results scroll under it */
+  .as-gs:not(.as-gs--sheet) .as-gs__head {
+    backdrop-filter: var(--as-glass-float-blur);
+    background: var(--as-glass-sticky, transparent);
+  }
+
+  .as-gs__head-title {
+    color: var(--as-p-muted);
+  }
+
+  /* muted text loses contrast on a highlight */
+  .as-gs__descr mark,
+  .as-gs__row--active .as-gs__descr {
     color: var(--as-p-ink-2);
   }
 
@@ -549,8 +549,12 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   .vc-button.vc-button-primary:not(.vc-button--text) {
     background: var(--as-glass-primary);
     border-color: transparent;
-    box-shadow: var(--as-glass-primary-shadow);
     color: var(--as-glass-primary-text);
+
+    /* the focus ring is a shadow too */
+    &:not(:focus-visible) {
+      box-shadow: var(--as-glass-primary-shadow);
+    }
   }
 
   .vc-button.vc-button-secondary:not(.vc-button--text),
@@ -559,14 +563,20 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
   .as-header__actions .as-dashboard__reset {
     background: var(--as-glass-control);
     border-color: transparent;
-    box-shadow: var(--as-glass-control-shadow);
+
+    &:not(:focus-visible) {
+      box-shadow: var(--as-glass-control-shadow);
+    }
   }
 
   .vc-button.vc-button--selected:not(.vc-button--text),
   .vc-table-search-header__actions .vc-button.vc-button[aria-expanded="true"] {
     background: var(--as-glass-accent);
-    box-shadow: var(--as-glass-accent-ring);
     color: var(--as-p-primary);
+
+    &:not(:focus-visible) {
+      box-shadow: var(--as-glass-accent-ring);
+    }
   }
 
   .vc-pagination__item--current,
@@ -673,7 +683,7 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
     /* custom.scss sizes the dot with !important */
     &::before {
       background-color: var(--as-status-color);
-      box-shadow: var(--as-glass-status-glow);
+      box-shadow: var(--as-status-glow, none);
       height: 6px !important;
       width: 6px !important;
     }
@@ -805,7 +815,7 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
     }
   }
 
-  /* line charts draw with the shell's tokens: the theme's accent for the line, its faint line for the grid */
+  /* line charts (the Orders module's sales trend) draw with the shell's tokens: the theme's accent for the line, its faint line for the grid */
   .dashboard-widget-card .trend-chart {
     --border-default: var(--as-glass-grid);
     --color-info-500: var(--as-glass-trend);
@@ -824,13 +834,25 @@ $lists: ".as-ms__list, .vc-select__dropdown, .vc-multivalue__dropdown, .vc-dropd
     }
   }
 
-  /* bars of tinted glass. A widget sets its bars' colors inline, with the shell's tokens (docs/dashboard-widgets.md):
-     the warning ones are amber, the others green */
+  /* bars of tinted glass. A widget sets its bars' colors inline, with the shell's state tokens (docs/dashboard-widgets.md);
+     the tint follows the token, green when it names none of these */
   .dash-bars {
     --as-bar: var(--as-glass-bar-done);
 
     :is([style*="--color-warning"], .dash-bars__track:has([style*="--color-warning"])) {
       --as-bar: var(--as-glass-bar-warning);
+    }
+
+    :is([style*="--color-danger"], .dash-bars__track:has([style*="--color-danger"])) {
+      --as-bar: var(--color-danger-500);
+    }
+
+    :is([style*="--color-info"], .dash-bars__track:has([style*="--color-info"])) {
+      --as-bar: var(--as-glass-info);
+    }
+
+    :is([style*="--color-primary"], .dash-bars__track:has([style*="--color-primary"])) {
+      --as-bar: var(--as-p-primary);
     }
 
     &__track {
@@ -887,6 +909,7 @@ $statuses: (
 
   #{$dark} .vc-status--#{$status} {
     --as-status-color: var(--status-#{$status}-main-color);
+    --as-status-glow: 0 0 8px 1px color-mix(in srgb, var(--as-status-color) 45%, transparent);
     --status-text-color: color-mix(in srgb, var(--as-status-color) 88%, #ffffff);
   }
 
@@ -897,12 +920,13 @@ $statuses: (
 }
 
 /* no blur in the browser: solid surfaces, or the text would lie on the page's */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+@supports not (backdrop-filter: blur(1px)) {
   #{$light},
   #{$dark} {
     --as-glass-fill: var(--as-p-plate);
     --as-glass-raised: var(--as-p-plate);
     --as-glass-float: var(--as-p-plate);
     --as-glass-drawer: var(--as-p-plate);
+    --as-glass-sticky: var(--as-p-plate);
   }
 }

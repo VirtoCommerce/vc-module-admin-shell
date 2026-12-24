@@ -8,6 +8,7 @@
     <nav
       class="as-rail"
       :aria-label="$t('SHELL.NAV.SECTIONS')"
+      @scroll.passive="flyout = null"
     >
       <button
         type="button"
