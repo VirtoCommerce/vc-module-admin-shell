@@ -54,6 +54,22 @@
           </VcButton>
         </header>
 
+        <p
+          v-if="method.isActive === false"
+          class="platform-sim__disabled"
+        >
+          <VcIcon
+            icon="lucide-lock"
+            size="s"
+            aria-hidden="true"
+          />
+          {{
+            method.kind === "Password"
+              ? $t("PLATFORM.SIGN_IN_METHODS.PASSWORD_DISABLED")
+              : $t("PLATFORM.SIGN_IN_METHODS.METHOD_DISABLED")
+          }}
+        </p>
+
         <ul
           v-if="method.keys.length"
           class="platform-sim__keys"
@@ -149,7 +165,7 @@
           </li>
         </ul>
         <p
-          v-else
+          v-else-if="method.isActive !== false"
           class="platform-sim__empty"
         >
           {{ method.empty }}
@@ -351,6 +367,15 @@ load();
   &:last-of-type {
     border-bottom: 0;
   }
+}
+
+.platform-sim__disabled {
+  align-items: center;
+  color: var(--color-neutral-600);
+  display: flex;
+  font-size: 13px;
+  gap: 6px;
+  margin: 10px 0 0;
 }
 
 .platform-sim__head {
