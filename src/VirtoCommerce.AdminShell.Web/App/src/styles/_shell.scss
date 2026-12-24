@@ -7,7 +7,6 @@
   --as-rail-text: #a9b6c6;
   --as-rail-active-bg: rgba(255, 255, 255, 0.1);
   --as-rail-active: #ffffff;
-  --as-rail-bar: #ffb224;
   --as-panel: #ffffff;
   --as-panel-edge: inset -1px 0 0 #e3e8ee;
   --as-panel-text: #3a4550;
@@ -134,18 +133,6 @@
     &--active:hover {
       background: var(--as-rail-active-bg);
       color: var(--as-rail-active);
-    }
-
-    /* the logo's amber marks the open section */
-    &--active::before {
-      background: var(--as-rail-bar);
-      border-radius: 0 3px 3px 0;
-      content: "";
-      height: 24px;
-      left: -7px;
-      position: absolute;
-      top: 12px;
-      width: 3px;
     }
   }
 
@@ -399,16 +386,19 @@
     }
   }
 
-  /* folded: the section's items over the page, beside the rail */
+  /* folded: the section's items over the page, beside the rail; ShellNav sets its top, level with the rail button */
   &--flyout {
-    bottom: 0;
-    box-shadow:
-      var(--as-panel-edge),
-      24px 0 48px -24px var(--as-shadow);
-    left: 76px;
+    border-radius: 16px;
+    box-shadow: var(--as-menu-shadow);
+    left: 86px;
+    max-height: calc(100% - 24px);
     position: absolute;
-    top: 0;
+    width: 264px;
     z-index: 60;
+  }
+
+  &--full {
+    height: calc(100% - 24px);
   }
 
   &__group {
@@ -702,13 +692,28 @@
   color: var(--as-text);
   display: flex;
   flex: none;
-  flex-wrap: wrap;
   gap: 12px;
   min-height: 60px;
   padding: 12px 16px;
 
   &__spacer {
     flex: 1;
+  }
+
+  /* takes the room the blade path leaves, up to 600px, before the spacer does */
+  .as-search {
+    flex: 1000 0 240px;
+    max-width: 600px;
+  }
+
+  /* the open page's own actions (Dashboard) */
+  &__actions {
+    display: flex;
+    flex: none;
+
+    &:empty {
+      display: none;
+    }
   }
 
   &__menu {
@@ -720,6 +725,7 @@
     color: var(--as-text);
     cursor: pointer;
     display: flex;
+    flex: none;
     font-family: inherit;
     font-size: 13px;
     font-weight: 600;
@@ -736,12 +742,12 @@
 .as-crumbs {
   align-items: center;
   display: flex;
-  flex-wrap: wrap;
   gap: 2px;
   min-width: 0;
 
   &__sep.vc-icon {
     color: var(--as-faint);
+    flex: none;
     font-size: 14px;
   }
 
@@ -755,7 +761,11 @@
     font-size: 13.5px;
     font-weight: 500;
     line-height: 18px;
+    min-width: 0;
+    overflow: hidden;
     padding: 4px 8px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 
     &:hover {
       background: var(--as-hover);
@@ -1345,6 +1355,11 @@
     &--indigo {
       --as-swatch-light: #4a63e0;
       --as-swatch-dark: #61afef;
+    }
+
+    &--glass {
+      --as-swatch-light: #498cd4;
+      --as-swatch-dark: #b4c0d0;
     }
   }
 

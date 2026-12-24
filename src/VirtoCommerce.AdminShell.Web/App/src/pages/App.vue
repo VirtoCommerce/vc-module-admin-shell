@@ -29,7 +29,7 @@
 </template>
 
 <script lang="ts" setup>
-import { VcBladeNavigation, useBladeStack, useResponsive, useUser } from "@vc-shell/framework";
+import { VcBladeNavigation, useBladeStack, useResponsive, useTheme, useUser } from "@vc-shell/framework";
 import type { BladeDescriptor } from "@vc-shell/framework";
 import { VcApp } from "@vc-shell/framework/ui";
 import { computed } from "vue";
@@ -37,7 +37,7 @@ import LegacyHost from "../shell/LegacyHost.vue";
 import ModuleErrorsNotice from "../shell/ModuleErrorsNotice.vue";
 import ShellHeader from "../shell/ShellHeader.vue";
 import ShellLayout from "../shell/ShellLayout.vue";
-import { useThemeMode } from "../shell/themeMode";
+import { colorTheme, useThemeMode } from "../shell/themeMode";
 import { companyName } from "../shell/branding";
 
 // system / light / dark, chosen in the avatar's menu
@@ -48,7 +48,17 @@ const version = import.meta.env.PACKAGE_VERSION;
 const { isAuthenticated, user } = useUser();
 const { isMobile } = useResponsive();
 
-// the user's initials on the logo's amber, used when the user has no picture
+const { currentThemeKey } = useTheme();
+
+// the logo's amber; Glass, whose accents are few, has quieter ones
+const avatarColors = computed(() => {
+  if (colorTheme.value !== "glass") return { from: "#FFB224", to: "#FFB224", text: "#1A1206" };
+  return currentThemeKey.value === "dark"
+    ? { from: "#343947", to: "#252936", text: "#F0F1F7" }
+    : { from: "#5F8FE6", to: "#4459BD", text: "#FFFFFF" };
+});
+
+// the user's initials, used when the user has no picture
 const initialsAvatar = computed(() => {
   const name = (user.value as { fullName?: string } | undefined)?.fullName || user.value?.userName || "";
   const initials = name
@@ -57,7 +67,8 @@ const initialsAvatar = computed(() => {
     .slice(0, 2)
     .map((x) => x[0].toUpperCase())
     .join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"><circle cx="18" cy="18" r="18" fill="#FFB224"/><text x="18" y="22.5" text-anchor="middle" font-family="Plus Jakarta Sans,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#1A1206">${initials}</text></svg>`;
+  const { from, to, text } = avatarColors.value;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36"><linearGradient id="a" x2="0" y2="1"><stop stop-color="${from}"/><stop offset="1" stop-color="${to}"/></linearGradient><circle cx="18" cy="18" r="18" fill="url(#a)"/><text x="18" y="22.5" text-anchor="middle" font-family="Plus Jakarta Sans,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="${text}">${initials}</text></svg>`;
   return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 });
 // the session may finish loading after mount

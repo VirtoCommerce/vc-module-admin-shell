@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "Tema",
-          "description": "Los colores de Admin Shell: Virto, Cálido, Azul, Índigo o un tema personalizado"
+          "description": "Los colores de Admin Shell: Virto, Cálido, Azul, Índigo, Cristal o un tema personalizado"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "Tema predeterminado",
-          "description": "El tema de la página de inicio de sesión y de los usuarios que no han elegido ninguno: virto, warm, blue, indigo o el ID de un archivo de tema"
+          "description": "El tema de la página de inicio de sesión y de los usuarios que no han elegido ninguno: virto, warm, blue, indigo, glass o el ID de un archivo de tema"
         },
         "Appearance": {
           "title": "Apariencia predeterminada",

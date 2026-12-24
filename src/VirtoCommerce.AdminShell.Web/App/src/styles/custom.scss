@@ -1,8 +1,9 @@
 @use "tokens";
 @use "shell";
 @use "search";
-// color themes (Warm, Blue, Indigo) over the tokens and the shell
+// color themes (Warm, Blue, Indigo, Glass) over the tokens and the shell
 @use "themes";
+@use "glass";
 
 /* Design overrides (vc-one-shell / Platform Atomic Round V3) on top of vc-shell component tokens.
    Values come from the design JSX (Sidebar.jsx, QuoteRequestList.jsx, ProductDetail.jsx, StatusPill.jsx,
@@ -44,6 +45,11 @@
   font-size: 11px;
   height: 18px;
   padding: 0 10px;
+}
+
+/* an icon-only button keeps an empty title, whose gap would push the icon off centre */
+.vc-button.vc-button .vc-button__title.vc-button__title:empty {
+  margin-inline-start: 0;
 }
 
 /* ---- blade ---- */

@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "Teema",
-          "description": "Admin Shellin värit: Virto, Lämmin, Sininen, Indigo tai mukautettu teema"
+          "description": "Admin Shellin värit: Virto, Lämmin, Sininen, Indigo, Lasi tai mukautettu teema"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "Oletusteema",
-          "description": "Kirjautumissivun ja teemaa valitsemattomien käyttäjien teema: virto, warm, blue, indigo tai teematiedoston ID"
+          "description": "Kirjautumissivun ja teemaa valitsemattomien käyttäjien teema: virto, warm, blue, indigo, glass tai teematiedoston ID"
         },
         "Appearance": {
           "title": "Oletusulkoasu",

@@ -107,7 +107,7 @@ See the platform's [Admin UI](https://github.com/VirtoCommerce/vc-platform/blob/
 | `AdminShell.Dashboard.Role` | Json (per role) | `{}` | The widgets a role's users don't need; hidden only if every role of the user hides it |
 | `AdminShell.Dashboard.User` | Json (per user, hidden) | `{}` | The user's places and sizes, set on Home |
 | `AdminShell.UI.Appearance` | ShortText (per user) | `dark` | Light, dark or the system's appearance; set in the user menu or the profile, and follows the user to every browser |
-| `AdminShell.UI.Theme` | ShortText (per user) | `virto` | The color theme: Virto, Warm, Blue or Indigo; set like the appearance |
+| `AdminShell.UI.Theme` | ShortText (per user) | `virto` | The color theme: Virto, Warm, Blue, Indigo or Glass; set like the appearance |
 
 A setting that isn't valid JSON is ignored, so one typo can't take the menu down. See [Menu layers](docs/menu-layers.md).
 

@@ -35,6 +35,8 @@ const RECENT_SIZE = 5;
 
 /** The Home section of the default menu (ModuleConstants.HomeSectionId) */
 export const HOME_SECTION_ID = "dashboard";
+/** The Settings section of the default menu */
+export const SETTINGS_SECTION_ID = "configuration";
 
 /**
  * Recent as shown: the server ranks it by use, but on screen an item keeps its place for the whole session, so opening

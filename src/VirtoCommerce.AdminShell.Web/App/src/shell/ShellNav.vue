@@ -29,7 +29,7 @@
         :class="{ 'as-rail__item--active': section.id === shown?.id }"
         :aria-pressed="section.id === shown?.id && panelVisible"
         :title="section.title"
-        @click="pickSection(section.id)"
+        @click="pickSection(section.id, $event)"
       >
         <VcIcon
           class="as-rail__icon"
@@ -100,8 +100,10 @@
     <!-- folded, a rail button shows its section over the page; the panel stays folded until "keep open" -->
     <aside
       v-if="panelVisible && shown"
+      ref="panelRef"
       class="as-panel"
-      :class="{ 'as-panel--flyout': isFlyout }"
+      :class="{ 'as-panel--flyout': isFlyout, 'as-panel--full': isFlyout && isSettings }"
+      :style="isFlyout ? { top: `${flyoutTop}px` } : undefined"
       :aria-label="shown.title"
     >
       <!-- Home carries the logo; every other section its title (as in Buyer24) -->
@@ -289,12 +291,12 @@
 <script setup lang="ts">
 import { formatBadgeCount, useNotificationStore, useTheme } from "@vc-shell/framework";
 import { VcIcon, VcPopover } from "@vc-shell/framework/ui";
-import { onClickOutside, useEventListener } from "@vueuse/core";
+import { onClickOutside, useElementSize, useEventListener } from "@vueuse/core";
 import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute, useRouter } from "vue-router";
 import type { MenuItem, MenuSection } from "../api/adminMenu";
-import { HOME_SECTION_ID, useAdminMenu } from "../composables/useAdminMenu";
+import { HOME_SECTION_ID, SETTINGS_SECTION_ID, useAdminMenu } from "../composables/useAdminMenu";
 import { counterHint, counterValues, hiddenByCounter, isTotalCounter, waitingOn } from "./menuCounters";
 import { foldedGroups, groupItems, panelOpen, panelSection, railLabel, searchSheetOpen, toggleFolded } from "./navState";
 import ShellSearch from "./ShellSearch.vue";
@@ -394,6 +396,18 @@ const isFolded = (group: Group) => !!foldedGroups.value[group.key] && !group.ite
 const pagesOf = (group: Group, item: MenuItem) =>
   group.shortcut ? [] : (item.children ?? []).filter((child) => !hiddenByCounter(child.id));
 
+// the flyout opens level with its rail button and moves up only as far as it needs to fit; Settings, the longest, takes
+// the whole height
+const FLYOUT_GAP = 12;
+const buttonTop = ref(0);
+const panelRef = ref<HTMLElement | null>(null);
+const { height: navHeight } = useElementSize(navRef);
+const { height: panelHeight } = useElementSize(panelRef, undefined, { box: "border-box" });
+const isSettings = computed(() => shown.value?.id === SETTINGS_SECTION_ID);
+const flyoutTop = computed(() =>
+  Math.max(FLYOUT_GAP, Math.min(buttonTop.value, navHeight.value - panelHeight.value - FLYOUT_GAP)),
+);
+
 // the Home section shows the logo in place of its title
 const isHome = computed(() => shown.value?.id === HOME_SECTION_ID);
 
@@ -419,11 +433,13 @@ const sectionOf = computed(
 );
 
 // a rail button only changes the section shown; folding and unfolding the panel are the user's explicit choice
-function pickSection(id: string) {
+function pickSection(id: string, event: MouseEvent) {
   if (props.drawer || panelOpen.value) {
     panelSection.value = id;
     return;
   }
+  const button = event.currentTarget as HTMLElement;
+  buttonTop.value = button.getBoundingClientRect().top - (navRef.value?.getBoundingClientRect().top ?? 0);
   flyout.value = flyout.value === id ? null : id;
 }
 

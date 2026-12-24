@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "主题",
-          "description": "Admin Shell 的配色：Virto、暖色、蓝色、靛蓝或自定义主题"
+          "description": "Admin Shell 的配色：Virto、暖色、蓝色、靛蓝、玻璃或自定义主题"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "默认主题",
-          "description": "登录页以及未选择主题的用户所用的主题：virto、warm、blue、indigo 或主题文件的 ID"
+          "description": "登录页以及未选择主题的用户所用的主题：virto、warm、blue、indigo、glass 或主题文件的 ID"
         },
         "Appearance": {
           "title": "默认外观",
