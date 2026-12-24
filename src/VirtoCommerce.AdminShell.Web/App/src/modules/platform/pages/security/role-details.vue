@@ -28,7 +28,7 @@
             selection-mode="multiple"
             :items="rows"
             :searchable="true"
-            :state-key="'PLATFORM_ROLE_PERMISSIONS'"
+            :state-key="'PLATFORM_ROLE_PERMISSIONS_V2'"
             :empty-state="{ icon: 'lucide-shield', title: $t('PLATFORM.SECURITY.ROLE.NO_PERMISSIONS') }"
             @row-click="(e: { data: PermissionRow }) => openScopes(e.data)"
           >
@@ -36,24 +36,40 @@
               id="name"
               :title="$t('PLATFORM.SECURITY.ROLE.PERMISSION')"
               :line-clamp="0"
-              min-width="160px"
+              width="58%"
+              min-width="180px"
               sortable
               always-visible
             >
-              <template #body="{ data }"><PermissionName :name="data.name" /></template>
+              <!-- the description under the id: a blade beside the roles list is too narrow for a column of its own -->
+              <template #body="{ data }">
+                <div class="platform-role-permission">
+                  <PermissionName :name="data.name" />
+                  <span
+                    v-if="data.description"
+                    class="platform-role-permission__description"
+                    >{{ data.description }}</span
+                  >
+                </div>
+              </template>
             </VcColumn>
             <VcColumn
               id="description"
               :title="$t('PLATFORM.SECURITY.ROLES.DESCRIPTION')"
+              :visible="false"
             />
             <VcColumn
               id="groupName"
               :title="$t('PLATFORM.SECURITY.ROLE.GROUP')"
+              :visible="false"
               sortable
             />
             <VcColumn
               id="scopes"
               :title="$t('PLATFORM.SECURITY.ROLE.SCOPES')"
+              :line-clamp="0"
+              min-width="110px"
+              always-visible
             />
           </VcDataTable>
         </VcCard>
@@ -252,3 +268,22 @@ exposeToChildren({
 
 load();
 </script>
+
+<style lang="scss">
+.platform-role-permission {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.platform-role-permission__description {
+  color: var(--color-neutral-500);
+  display: -webkit-box;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+</style>
