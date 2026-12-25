@@ -1,6 +1,8 @@
+import { renderAltcha } from "./altcha";
+
 /**
  * The providers' widgets for the security check. Only the provider the platform named is loaded, and only when a check
- * is needed: the script comes from the provider itself.
+ * is needed: the script comes from the provider itself, and for ALTCHA from our own build.
  */
 export interface CaptchaChallenge {
   code?: string;
@@ -9,7 +11,7 @@ export interface CaptchaChallenge {
   action?: string;
 }
 
-interface Callbacks {
+export interface Callbacks {
   onToken: (token: string) => void;
   onExpired: () => void;
   onError: () => void;
@@ -93,6 +95,8 @@ export async function renderWidget(
       callbacks.onToken(await api.execute(challenge.siteKey, { action: challenge.action }));
       return undefined;
     }
+    case "Altcha":
+      return renderAltcha(container, challenge, language, dark, callbacks);
     default:
       throw new Error(`Unknown captcha provider ${challenge.provider}`);
   }
