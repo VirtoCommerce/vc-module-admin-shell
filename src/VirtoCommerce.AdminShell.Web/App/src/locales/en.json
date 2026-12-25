@@ -1,6 +1,21 @@
 {
   "language_name": "English",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "Quick security check",
+      "TEXT": "To protect the account, confirm that you are not a robot.",
+      "LOADING": "Loading the check…",
+      "LOAD_ERROR": "The check could not be loaded.",
+      "RETRY": "Try again",
+      "CANCEL": "Cancel",
+      "CLOSE": "Close",
+      "SIMULATOR_BUTTON": "I'm not a robot",
+      "SIMULATOR_NOTE": "Test check: the platform uses the captcha simulator.",
+      "ERRORS": {
+        "FAILED": "The security check was not passed. Please try again.",
+        "UNAVAILABLE": "The security check is temporarily unavailable. Please try again in a few minutes."
+      }
+    },
     "NAV": {
       "SECTIONS": "Sections",
       "HOME": "{name}, home",

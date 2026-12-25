@@ -226,6 +226,7 @@ import AuthShell from "./AuthShell.vue";
 import { rootedUrl } from "../utils/url";
 import { companyName } from "../shell/branding";
 import { goAfterSignIn, takeRedirectTarget } from "../shell/signIn";
+import { takeCaptchaRefusal } from "../shell/captcha";
 import { loadSignInMethods, signInMethods, SignInError, type SignInMethod } from "../shell/signInMethods";
 
 interface Provider {
@@ -348,6 +349,7 @@ function methodSignInError(e: unknown) {
 
 async function signInWithPassword() {
   error.value = "";
+  takeCaptchaRefusal();
   const result = (await signIn(form.username.trim(), form.password)) as SignInResult & {
     status?: number;
     error?: string;
@@ -368,6 +370,10 @@ async function signInWithPassword() {
 }
 
 function signInError(result: SignInResult & { status?: number; error?: string }) {
+  // the platform's security check the user closed, failed, or the provider couldn't run
+  const captcha = takeCaptchaRefusal();
+  if (captcha === "CAPTCHA_UNAVAILABLE") return t("SHELL.CAPTCHA.ERRORS.UNAVAILABLE");
+  if (captcha) return t("SHELL.CAPTCHA.ERRORS.FAILED");
   if (result.isLockedOut) return t("SHELL.LOGIN.ERRORS.LOCKED_OUT");
   if (result.isNotAllowed) return t("SHELL.LOGIN.ERRORS.NOT_ALLOWED");
   if (result.status === 401) return t("LOGIN.ERRORS.INVALID_CREDENTIALS");

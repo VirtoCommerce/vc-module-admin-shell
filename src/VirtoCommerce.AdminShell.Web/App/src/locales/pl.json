@@ -1,6 +1,21 @@
 {
   "language_name": "Polski",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "Szybka kontrola bezpieczeństwa",
+      "TEXT": "Aby chronić konto, potwierdź, że nie jesteś robotem.",
+      "LOADING": "Ładowanie kontroli…",
+      "LOAD_ERROR": "Nie udało się załadować kontroli.",
+      "RETRY": "Spróbuj ponownie",
+      "CANCEL": "Anuluj",
+      "CLOSE": "Zamknij",
+      "SIMULATOR_BUTTON": "Nie jestem robotem",
+      "SIMULATOR_NOTE": "Kontrola testowa: platforma używa symulatora captcha.",
+      "ERRORS": {
+        "FAILED": "Kontrola bezpieczeństwa nie powiodła się. Spróbuj ponownie.",
+        "UNAVAILABLE": "Kontrola bezpieczeństwa jest chwilowo niedostępna. Spróbuj ponownie za kilka minut."
+      }
+    },
     "NAV": {
       "SECTIONS": "Sekcje",
       "HOME": "{name}, strona główna",

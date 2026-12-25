@@ -1,6 +1,21 @@
 {
   "language_name": "Norsk",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "Rask sikkerhetssjekk",
+      "TEXT": "For å beskytte kontoen, bekreft at du ikke er en robot.",
+      "LOADING": "Laster sjekken…",
+      "LOAD_ERROR": "Sjekken kunne ikke lastes.",
+      "RETRY": "Prøv igjen",
+      "CANCEL": "Avbryt",
+      "CLOSE": "Lukk",
+      "SIMULATOR_BUTTON": "Jeg er ikke en robot",
+      "SIMULATOR_NOTE": "Testsjekk: plattformen bruker captcha-simulatoren.",
+      "ERRORS": {
+        "FAILED": "Sikkerhetssjekken ble ikke bestått. Prøv igjen.",
+        "UNAVAILABLE": "Sikkerhetssjekken er midlertidig utilgjengelig. Prøv igjen om noen minutter."
+      }
+    },
     "NAV": {
       "SECTIONS": "Seksjoner",
       "HOME": "{name}, startside",

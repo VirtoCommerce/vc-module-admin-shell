@@ -1,6 +1,21 @@
 {
   "language_name": "中文",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "快速安全验证",
+      "TEXT": "为保护账户，请确认您不是机器人。",
+      "LOADING": "正在加载验证…",
+      "LOAD_ERROR": "无法加载验证。",
+      "RETRY": "重试",
+      "CANCEL": "取消",
+      "CLOSE": "关闭",
+      "SIMULATOR_BUTTON": "我不是机器人",
+      "SIMULATOR_NOTE": "测试验证：平台使用 captcha 模拟器。",
+      "ERRORS": {
+        "FAILED": "未通过安全验证。请重试。",
+        "UNAVAILABLE": "安全验证暂时不可用。请几分钟后重试。"
+      }
+    },
     "NAV": {
       "SECTIONS": "栏目",
       "HOME": "{name} 首页",

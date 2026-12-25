@@ -3959,6 +3959,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"altcha@npm:3.9.0":
+  version: 3.9.0
+  resolution: "altcha@npm:3.9.0"
+  dependencies:
+    hash-wasm: "npm:^4.13.0"
+  checksum: 10/3e82625a9ab0eda65bd041fb53e1c07a9f6081e5335411ed8d9392e414455b0e5d6d9fb7c51585068a82d7144cc7c5c7631aab7617e362d4d6cda028ead0da5a
+  languageName: node
+  linkType: hard
+
 "ansi-escapes@npm:^7.0.0":
   version: 7.3.0
   resolution: "ansi-escapes@npm:7.3.0"
@@ -4049,6 +4058,7 @@ __metadata:
     "@vue/eslint-config-typescript": "npm:^14.6.0"
     "@vueuse/core": "npm:^10.7.1"
     "@vueuse/integrations": "npm:^10.7.1"
+    altcha: "npm:3.9.0"
     autoprefixer: "npm:^10.4.16"
     conventional-changelog-cli: "npm:^5.0.0"
     cross-env: "npm:^7.0.3"
@@ -6629,6 +6639,13 @@ __metadata:
   dependencies:
     has-symbols: "npm:^1.0.3"
   checksum: 10/c74c5f5ceee3c8a5b8bc37719840dc3749f5b0306d818974141dda2471a1a2ca6c8e46b9d6ac222c5345df7a901c9b6f350b1e6d62763fec877e26609a401bfe
+  languageName: node
+  linkType: hard
+
+"hash-wasm@npm:^4.13.0":
+  version: 4.13.0
+  resolution: "hash-wasm@npm:4.13.0"
+  checksum: 10/3b3ebd1273cc0ef6c248d3163ad640a9c689e9e36cb5d35070a913043c98dff115e13ca96b31b148b33d8fc5be46b6f199c226ab7d8d576082e16282f5ffa844
   languageName: node
   linkType: hard
 

@@ -1,6 +1,21 @@
 {
   "language_name": "Español",
   "SHELL": {
+    "CAPTCHA": {
+      "TITLE": "Comprobación de seguridad rápida",
+      "TEXT": "Para proteger la cuenta, confirme que no es un robot.",
+      "LOADING": "Cargando la comprobación…",
+      "LOAD_ERROR": "No se pudo cargar la comprobación.",
+      "RETRY": "Reintentar",
+      "CANCEL": "Cancelar",
+      "CLOSE": "Cerrar",
+      "SIMULATOR_BUTTON": "No soy un robot",
+      "SIMULATOR_NOTE": "Comprobación de prueba: la plataforma usa el simulador de captcha.",
+      "ERRORS": {
+        "FAILED": "No se superó la comprobación de seguridad. Inténtelo de nuevo.",
+        "UNAVAILABLE": "La comprobación de seguridad no está disponible temporalmente. Inténtelo de nuevo en unos minutos."
+      }
+    },
     "NAV": {
       "SECTIONS": "Secciones",
       "HOME": "{name}, inicio",
