@@ -95,6 +95,7 @@
       "USER": {
         "NOT_MANAGEABLE": "Nie możesz zmienić tego konta:",
         "NEW_TITLE": "Nowy użytkownik",
+        "TITLE": "Użytkownik",
         "NEW_SUBTITLE": "Utwórz konto użytkownika",
         "ROLES": "Role",
         "ADMINISTRATOR": "Administrator",
@@ -328,6 +329,22 @@
         },
         "SEARCH": "Szukaj po nazwie użytkownika",
         "FAILURE_REASON": "Przyczyna niepowodzenia",
+        "REASONS": {
+          "UserNotFound": "Nieznany użytkownik",
+          "InvalidPassword": "Błędne hasło",
+          "InvalidCode": "Błędny kod",
+          "MissingParameter": "Niepełne żądanie",
+          "LockedOut": "Konto zablokowane",
+          "NotAllowed": "Niedozwolone",
+          "RequiresTwoFactor": "Wymagany drugi składnik",
+          "TwoFactorUnavailable": "Drugi składnik niedostępny",
+          "PasswordLoginDisabled": "Logowanie hasłem wyłączone",
+          "SignInMethodDisabled": "Metoda wyłączona",
+          "SignInMethodDisabledByDefault": "Metoda wyłączona dla typu konta",
+          "DuplicateEmail": "Zduplikowany e-mail",
+          "Forbidden": "Zabronione",
+          "Unknown": "Nieznany powód"
+        },
         "STORE": "Sklep",
         "PRESETS": {
           "FAILED": "Nieudane logowania"
@@ -339,6 +356,50 @@
         "OPERATION": "Operacja",
         "DETAIL": "Szczegóły",
         "BY": "Zmienione przez"
+      },
+      "USER_SIGN_IN": {
+        "TITLE": "Metody logowania",
+        "INTRO": "Wybierz, jak to konto może się logować. Wyłączenie metody wylogowuje użytkownika wszędzie; wyłączenie Hasła usuwa też hasło.",
+        "READ_ONLY": "Możesz zobaczyć metody logowania tego konta, ale nie możesz ich zmienić.",
+        "NONE_ACTIVE": "Gdy wszystkie metody są wyłączone, konto może używać tylko kluczy API.",
+        "DEFAULT": "Domyślne",
+        "CUSTOM": "Niestandardowe",
+        "DEFAULT_HINT": "Zgodne z metodami logowania ustawionymi dla typu konta {type}",
+        "CUSTOM_HINT": "Ustawione dla tego konta; zmiana domyślnych ustawień typu konta na nie nie wpływa",
+        "DEFAULT_IS": "Typ konta {type}: {state}",
+        "RESET_ALL": "Przywróć domyślne",
+        "ACTIVE": "Aktywna",
+        "ON": "Włączona",
+        "OFF": "Wyłączona",
+        "PASSWORD_SET": "Hasło jest ustawione",
+        "NO_PASSWORD": "Brak hasła",
+        "LINKED": "Powiązane konto | Powiązane konta: {count}",
+        "NOT_LINKED": "Brak powiązanego konta",
+        "KEYS": "Kluczy: {count} | Kluczy: {count}",
+        "NO_KEYS": "Brak kluczy",
+        "WILL_REMOVE_PASSWORD": "Hasło zostanie usunięte przy zapisie.",
+        "WILL_SIGN_OUT": "Przy zapisie użytkownik zostanie wylogowany wszędzie.",
+        "WILL_NEED_PASSWORD": "Po zapisaniu wyślij link do ustawienia hasła albo ustaw hasło tymczasowe.",
+        "SEND_LINK": "Wyślij link do ustawienia hasła",
+        "TEMPORARY_PASSWORD": "Ustaw hasło tymczasowe",
+        "NO_EMAIL": "Konto nie ma adresu e-mail",
+        "TEMPORARY_HINT": "Użytkownik loguje się tym hasłem raz i musi je zmienić.",
+        "UNLINK": "Odłącz",
+        "REVOKE": "Unieważnij",
+        "UNLINKED": "Konto zostało odłączone",
+        "REVOKED": "Klucz został unieważniony",
+        "LINK_SENT": "Link do ustawienia hasła został wysłany",
+        "CONFIRM_OFF": "Wyłączyć {methods} dla {user}? {user} zostanie wylogowany wszędzie.",
+        "CONFIRM_OFF_PASSWORD": "Hasło zostanie usunięte.",
+        "CONFIRM_OFF_ALL": "Gdy wszystkie metody są wyłączone, {user} może używać tylko kluczy API.",
+        "CONFIRM_UNLINK": "Odłączyć konto {method} od {user}? {user} zostanie wylogowany wszędzie.",
+        "CONFIRM_REVOKE": "Unieważnić klucz {key} użytkownika {user}? {user} zostanie wylogowany wszędzie.",
+        "CONFIRM_SEND_LINK": "Wysłać do {user} e-mail z linkiem do ustawienia hasła?",
+        "SET_PASSWORD": "Ustaw hasło",
+        "NO_PASSWORD_EMPLOYEE": "Konto jest tworzone bez hasła: loguje się przez SSO lub klucz API, a logowanie hasłem jest dla niego wyłączone.",
+        "NO_PASSWORD_CUSTOMER": "Konto jest tworzone bez hasła: użytkownik może je ustawić za pomocą linku ze sklepu.",
+        "KEYS_ONLY": "Nie możesz włączać ani wyłączać metod. Poniżej są działania, na które pozwalają Twoje uprawnienia dla tego konta.",
+        "ONE_TIME_CODE": "Kod jednorazowy e-mailem"
       }
     },
     "MODULES": {
@@ -640,7 +701,9 @@
       "LINKED_ACCOUNT": "Połączone konto",
       "NO_LINKED_ACCOUNT": "Brak połączonego konta",
       "NO_KEYS": "Brak kluczy",
-      "UNNAMED": "Klucz bez nazwy"
+      "UNNAMED": "Klucz bez nazwy",
+      "PASSWORD_DISABLED": "Logowanie hasłem zostało wyłączone dla Twojego konta przez administratora.",
+      "METHOD_DISABLED": "Ta metoda została wyłączona dla Twojego konta przez administratora."
     },
     "DASHBOARD": {
       "TITLE": "Edytor pulpitu",
@@ -688,6 +751,23 @@
       "JSON_UNKNOWN_ROLES": "Ról nie ma tutaj: {roles}",
       "UNDO_ALL_CONFIRM": "Cofnąć wszystkie zmiany pulpitu? Reguły znikną, a po zapisaniu znów obowiązuje układ modułów i swoboda użytkowników w zmianie własnego.",
       "CHANGED_ELSEWHERE": "Ktoś inny w międzyczasie zmienił pulpit. Odśwież i wprowadź zmiany ponownie."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Moje powiadomienia",
+      "NOTIFICATION": "Powiadomienie",
+      "STATUS": "Status",
+      "DATE": "Data",
+      "UNREAD": "Nieprzeczytane",
+      "MARK_READ": "Oznacz jako przeczytane",
+      "MARK_ALL_READ": "Oznacz wszystkie jako przeczytane",
+      "EMPTY": "Brak powiadomień",
+      "KIND": {
+        "FAILED": "Niepowodzenie",
+        "CANCELED": "Anulowano",
+        "SUCCEEDED": "Powodzenie",
+        "RUNNING": "W toku",
+        "INFO": "Informacja"
+      }
     }
   }
 }

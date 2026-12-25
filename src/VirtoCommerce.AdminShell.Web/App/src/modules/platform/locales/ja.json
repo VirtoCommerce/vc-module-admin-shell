@@ -95,6 +95,7 @@
       "USER": {
         "NOT_MANAGEABLE": "このアカウントは変更できません:",
         "NEW_TITLE": "新規ユーザー",
+        "TITLE": "ユーザー",
         "NEW_SUBTITLE": "ユーザーアカウントを作成",
         "ROLES": "ロール",
         "ADMINISTRATOR": "管理者",
@@ -328,6 +329,22 @@
         },
         "SEARCH": "ユーザー名で検索",
         "FAILURE_REASON": "失敗の理由",
+        "REASONS": {
+          "UserNotFound": "不明なユーザー",
+          "InvalidPassword": "パスワードが違います",
+          "InvalidCode": "コードが違います",
+          "MissingParameter": "不完全なリクエスト",
+          "LockedOut": "アカウントがロックされています",
+          "NotAllowed": "許可されていません",
+          "RequiresTwoFactor": "2 要素目が必要です",
+          "TwoFactorUnavailable": "2 要素目を利用できません",
+          "PasswordLoginDisabled": "パスワードでのサインインが無効",
+          "SignInMethodDisabled": "方法が無効",
+          "SignInMethodDisabledByDefault": "アカウント種別で方法が無効",
+          "DuplicateEmail": "メールアドレスの重複",
+          "Forbidden": "禁止されています",
+          "Unknown": "不明な理由"
+        },
         "STORE": "ストア",
         "PRESETS": {
           "FAILED": "失敗したサインイン"
@@ -339,6 +356,50 @@
         "OPERATION": "操作",
         "DETAIL": "詳細",
         "BY": "変更者"
+      },
+      "USER_SIGN_IN": {
+        "TITLE": "サインイン方法",
+        "INTRO": "このアカウントのサインイン方法を選択します。方法を無効にするとユーザーはすべての場所からサインアウトされます。パスワードを無効にするとパスワードも削除されます。",
+        "READ_ONLY": "このアカウントのサインイン方法は表示できますが、変更はできません。",
+        "NONE_ACTIVE": "すべての方法を無効にすると、このアカウントは API キーしか使用できません。",
+        "DEFAULT": "既定",
+        "CUSTOM": "カスタム",
+        "DEFAULT_HINT": "アカウント種別 {type} に設定されたサインイン方法に従います",
+        "CUSTOM_HINT": "このアカウントに設定されています。アカウント種別の既定値を変更しても影響しません",
+        "DEFAULT_IS": "アカウント種別 {type}: {state}",
+        "RESET_ALL": "既定値に戻す",
+        "ACTIVE": "有効",
+        "ON": "オン",
+        "OFF": "オフ",
+        "PASSWORD_SET": "パスワード設定済み",
+        "NO_PASSWORD": "パスワードなし",
+        "LINKED": "リンク済みアカウント | リンク済みアカウント: {count}",
+        "NOT_LINKED": "リンク済みアカウントなし",
+        "KEYS": "キー {count} 件 | キー {count} 件",
+        "NO_KEYS": "キーなし",
+        "WILL_REMOVE_PASSWORD": "保存するとパスワードが削除されます。",
+        "WILL_SIGN_OUT": "保存するとユーザーはすべての場所からサインアウトされます。",
+        "WILL_NEED_PASSWORD": "保存後、パスワード設定用リンクを送信するか、一時パスワードを設定してください。",
+        "SEND_LINK": "パスワード設定用リンクを送信",
+        "TEMPORARY_PASSWORD": "一時パスワードを設定",
+        "NO_EMAIL": "このアカウントにはメールアドレスがありません",
+        "TEMPORARY_HINT": "ユーザーはこのパスワードで 1 回サインインし、変更する必要があります。",
+        "UNLINK": "リンク解除",
+        "REVOKE": "取り消し",
+        "UNLINKED": "アカウントのリンクを解除しました",
+        "REVOKED": "キーを取り消しました",
+        "LINK_SENT": "パスワード設定用リンクを送信しました",
+        "CONFIRM_OFF": "{user} の {methods} を無効にしますか? {user} はすべての場所からサインアウトされます。",
+        "CONFIRM_OFF_PASSWORD": "パスワードは削除されます。",
+        "CONFIRM_OFF_ALL": "すべての方法を無効にすると、{user} は API キーしか使用できません。",
+        "CONFIRM_UNLINK": "{user} から {method} アカウントのリンクを解除しますか? {user} はすべての場所からサインアウトされます。",
+        "CONFIRM_REVOKE": "{user} のキー {key} を取り消しますか? {user} はすべての場所からサインアウトされます。",
+        "CONFIRM_SEND_LINK": "{user} にパスワード設定用リンクをメールで送信しますか?",
+        "SET_PASSWORD": "パスワードを設定",
+        "NO_PASSWORD_EMPLOYEE": "アカウントはパスワードなしで作成されます。SSO または API キーでサインインし、パスワードでのサインインは無効になります。",
+        "NO_PASSWORD_CUSTOMER": "アカウントはパスワードなしで作成されます。ユーザーはストアフロントのリンクからパスワードを設定できます。",
+        "KEYS_ONLY": "方法の有効・無効は切り替えられません。以下は、あなたの権限でこのアカウントに対して実行できる操作です。",
+        "ONE_TIME_CODE": "メールによるワンタイムコード"
       }
     },
     "MODULES": {
@@ -640,7 +701,9 @@
       "LINKED_ACCOUNT": "リンクされたアカウント",
       "NO_LINKED_ACCOUNT": "リンクされたアカウントはありません",
       "NO_KEYS": "キーがありません",
-      "UNNAMED": "名前のないキー"
+      "UNNAMED": "名前のないキー",
+      "PASSWORD_DISABLED": "管理者によって、あなたのアカウントのパスワードでのサインインが無効にされています。",
+      "METHOD_DISABLED": "管理者によって、あなたのアカウントでこの方法が無効にされています。"
     },
     "DASHBOARD": {
       "TITLE": "ダッシュボードエディター",
@@ -688,6 +751,23 @@
       "JSON_UNKNOWN_ROLES": "ここにないロール：{roles}",
       "UNDO_ALL_CONFIRM": "ダッシュボードの変更をすべて元に戻しますか？ルールは削除され、保存するとモジュールの配置とユーザーが自分の配置を変更できる状態に戻ります。",
       "CHANGED_ELSEWHERE": "その間に別のユーザーがダッシュボードを変更しました。更新してから、もう一度変更してください。"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "マイ通知",
+      "NOTIFICATION": "通知",
+      "STATUS": "ステータス",
+      "DATE": "日付",
+      "UNREAD": "未読",
+      "MARK_READ": "既読にする",
+      "MARK_ALL_READ": "すべて既読にする",
+      "EMPTY": "通知はまだありません",
+      "KIND": {
+        "FAILED": "失敗",
+        "CANCELED": "キャンセル済み",
+        "SUCCEEDED": "成功",
+        "RUNNING": "実行中",
+        "INFO": "情報"
+      }
     }
   }
 }

@@ -52,8 +52,12 @@
               class="platform-breakdown__row"
               @click="b.apply(row.key)"
             >
-              <span>{{ row.key }}</span>
-              <span>{{ row.count }}</span>
+              <span
+                class="platform-breakdown__key"
+                :title="row.key"
+                >{{ b.label ? b.label(row.key) : row.key }}</span
+              >
+              <span class="platform-breakdown__count">{{ row.count }}</span>
             </button>
             <div
               v-if="!b.rows.length"
@@ -103,7 +107,7 @@
               {{
                 data.succeeded
                   ? $t("PLATFORM.SECURITY.SIGNIN.SUCCEEDED")
-                  : data.failureReason || $t("PLATFORM.SECURITY.SIGNIN.FAILED")
+                  : reasonLabel(data.failureReason) || $t("PLATFORM.SECURITY.SIGNIN.FAILED")
               }}
             </VcStatus>
           </template>
@@ -156,7 +160,11 @@ defineBlade({
 
 // the types the platform and the installed modules write, as the AngularJS admin's signInLogTypes registry
 const { options: signInTypeOptions, labelOf: signInTypeLabel } = useSignInLogTypes();
-const { t } = useI18n({ useScope: "global" });
+const { t, te } = useI18n({ useScope: "global" });
+
+// a failure reason in words; the code stays in the tooltip and in the filters, and an unknown code is shown as it is
+const reasonLabel = (code?: string | null) =>
+  code && te(`PLATFORM.SECURITY.SIGNIN.REASONS.${code}`) ? t(`PLATFORM.SECURITY.SIGNIN.REASONS.${code}`) : (code ?? "");
 const { options, openBlade } = useBlade<{ userId?: string; userName?: string }>();
 
 // legacy dashboard periods (minutes); "all" sends no dates
@@ -280,7 +288,13 @@ const emptyState = computed(() => {
     actionHandler: () => applyFilter({}, ""),
   };
 });
-const breakdowns = computed(() => {
+interface Breakdown {
+  title: string;
+  rows: { key: string; count: number }[];
+  apply: (key: string) => void;
+  label?: (key: string) => string;
+}
+const breakdowns = computed<Breakdown[]>(() => {
   const s = stats.value;
   return [
     {
@@ -297,6 +311,7 @@ const breakdowns = computed(() => {
       title: t("PLATFORM.SECURITY.SIGNIN.FAILURE_REASONS"),
       rows: s?.failureReasonBreakdown ?? [],
       apply: (k: string) => applyFilter({ failureReasons: [k], outcome: "failed" }),
+      label: reasonLabel,
     },
     {
       title: t("PLATFORM.SECURITY.SIGNIN.BY_STORE"),
@@ -307,8 +322,8 @@ const breakdowns = computed(() => {
 });
 
 // the period's breakdowns, with how many sign-ins each has
-const keyOptions = (rows?: { key: string; count: number }[]) =>
-  (rows ?? []).map((r) => ({ value: r.key, label: r.key, count: r.count }));
+const keyOptions = (rows?: { key: string; count: number }[], label: (key: string) => string = (key) => key) =>
+  (rows ?? []).map((r) => ({ value: r.key, label: label(r.key), count: r.count }));
 const fields = computed<SearchBarField[]>(() => [
   {
     id: "outcome",
@@ -329,7 +344,7 @@ const fields = computed<SearchBarField[]>(() => [
   {
     id: "failureReasons",
     label: t("PLATFORM.SECURITY.SIGNIN.FAILURE_REASON"),
-    filter: { multiple: true, options: keyOptions(stats.value?.failureReasonBreakdown) },
+    filter: { multiple: true, options: keyOptions(stats.value?.failureReasonBreakdown, reasonLabel) },
   },
   { id: "ipAddress", label: t("PLATFORM.SECURITY.SESSIONS.IP"), filter: true },
   {
@@ -398,7 +413,8 @@ const toolbar = ref<IBladeToolbar[]>([
 
 .platform-tiles {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  // four columns where they fit; narrower, fewer and wider ones, so long user names stay readable
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px;
 }
 
@@ -423,7 +439,8 @@ const toolbar = ref<IBladeToolbar[]>([
 
 .platform-breakdowns {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  // four columns where they fit; narrower, fewer and wider ones, so long user names stay readable
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 12px 40px;
 }
 
@@ -437,6 +454,7 @@ const toolbar = ref<IBladeToolbar[]>([
   &__row {
     display: flex;
     justify-content: space-between;
+    gap: 8px;
     width: 100%;
     border: 0;
     background: none;
@@ -444,6 +462,19 @@ const toolbar = ref<IBladeToolbar[]>([
     color: var(--color-primary-600);
     cursor: pointer;
     text-align: left;
+  }
+  // a long key (a reason in words, a long user name) wraps to three lines, then is cut; it never runs into its count
+  &__key {
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+  &__count {
+    flex-shrink: 0;
   }
   &__empty {
     color: var(--color-neutral-400);

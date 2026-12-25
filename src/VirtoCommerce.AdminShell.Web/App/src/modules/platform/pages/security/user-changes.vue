@@ -12,7 +12,7 @@
       :total-count="totalCount"
       :pagination="pagination"
       :searchable="true"
-      :state-key="'PLATFORM_USER_CHANGES'"
+      :state-key="'PLATFORM_USER_CHANGES_V2'"
       :empty-state="{ icon: 'lucide-history', title: $t('PLATFORM.SECURITY.CHANGES.EMPTY') }"
       @pagination-click="pagination.goToPage"
     >
@@ -20,21 +20,24 @@
         id="createdDate"
         :title="$t('PLATFORM.SECURITY.SIGNIN.DATE')"
         type="datetime"
-        width="200px"
+        width="140px"
         always-visible
       />
-      <VcColumn
-        id="operationType"
-        :title="$t('PLATFORM.SECURITY.CHANGES.OPERATION')"
-      />
+      <!-- the change itself is what matters: its text wraps, with the operation and who made it underneath -->
       <VcColumn
         id="detail"
         :title="$t('PLATFORM.SECURITY.CHANGES.DETAIL')"
-      />
-      <VcColumn
-        id="createdBy"
-        :title="$t('PLATFORM.SECURITY.CHANGES.BY')"
-      />
+        always-visible
+      >
+        <template #body="{ data }">
+          <div class="platform-change">
+            <span class="platform-change__detail">{{ data.detail }}</span>
+            <span class="platform-change__meta">{{
+              [data.operationType, data.createdBy].filter(Boolean).join(" · ")
+            }}</span>
+          </div>
+        </template>
+      </VcColumn>
     </VcDataTable>
   </VcBlade>
 </template>
@@ -64,10 +67,15 @@ const { param, options } = useBlade<{ userName?: string }>();
 const { getApiClient } = useApiClient(ChangeLogClient);
 
 const changes = ref<OperationLog[]>([]);
-const { keyword, totalCount, pagination } = useSearchableList({ stateKey: "PLATFORM_USER_CHANGES", load: () => load() });
+const { keyword, totalCount, pagination } = useSearchableList({
+  stateKey: "PLATFORM_USER_CHANGES",
+  load: () => load(),
+});
 
 const { loading, action: load } = useAsync(async () => {
-  const result = await (await getApiClient()).searchChangesV2({
+  const result = await (
+    await getApiClient()
+  ).searchChangesV2({
     objectIds: [param.value!],
     keyword: keyword.value || undefined,
     sort: "createdDate:desc",
@@ -80,7 +88,22 @@ const { loading, action: load } = useAsync(async () => {
 
 load();
 
-const toolbar = ref<IBladeToolbar[]>([
-  refreshItem(() => load()),
-]);
+const toolbar = ref<IBladeToolbar[]>([refreshItem(() => load())]);
 </script>
+
+<style lang="scss">
+.platform-change {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  &__detail {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  &__meta {
+    font-size: 12px;
+    color: var(--color-neutral-500);
+  }
+}
+</style>

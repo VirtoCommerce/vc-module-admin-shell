@@ -95,6 +95,7 @@
       "USER": {
         "NOT_MANAGEABLE": "您无法修改此账户：",
         "NEW_TITLE": "新用户",
+        "TITLE": "用户",
         "NEW_SUBTITLE": "创建用户账户",
         "ROLES": "角色",
         "ADMINISTRATOR": "管理员",
@@ -328,6 +329,22 @@
         },
         "SEARCH": "按用户名搜索",
         "FAILURE_REASON": "失败原因",
+        "REASONS": {
+          "UserNotFound": "未知用户",
+          "InvalidPassword": "密码错误",
+          "InvalidCode": "验证码错误",
+          "MissingParameter": "请求不完整",
+          "LockedOut": "账户已锁定",
+          "NotAllowed": "不允许",
+          "RequiresTwoFactor": "需要第二因素",
+          "TwoFactorUnavailable": "第二因素不可用",
+          "PasswordLoginDisabled": "密码登录已关闭",
+          "SignInMethodDisabled": "方式已关闭",
+          "SignInMethodDisabledByDefault": "该账户类型的方式已关闭",
+          "DuplicateEmail": "电子邮件重复",
+          "Forbidden": "禁止",
+          "Unknown": "未知原因"
+        },
         "STORE": "商店",
         "PRESETS": {
           "FAILED": "登录失败"
@@ -339,6 +356,50 @@
         "OPERATION": "操作",
         "DETAIL": "详情",
         "BY": "更改人"
+      },
+      "USER_SIGN_IN": {
+        "TITLE": "登录方式",
+        "INTRO": "选择此账户可以使用的登录方式。关闭某种方式会让用户在所有地方退出登录；关闭密码还会删除密码。",
+        "READ_ONLY": "您可以查看此账户的登录方式，但不能更改。",
+        "NONE_ACTIVE": "所有方式都关闭后，此账户只能使用 API 密钥。",
+        "DEFAULT": "默认",
+        "CUSTOM": "自定义",
+        "DEFAULT_HINT": "遵循为 {type} 账户类型设置的登录方式",
+        "CUSTOM_HINT": "为此账户单独设置；更改账户类型的默认值不会影响它",
+        "DEFAULT_IS": "账户类型 {type}：{state}",
+        "RESET_ALL": "恢复默认",
+        "ACTIVE": "启用",
+        "ON": "开",
+        "OFF": "关",
+        "PASSWORD_SET": "已设置密码",
+        "NO_PASSWORD": "无密码",
+        "LINKED": "已关联账户 | 已关联账户：{count}",
+        "NOT_LINKED": "没有关联账户",
+        "KEYS": "{count} 个密钥 | {count} 个密钥",
+        "NO_KEYS": "无密钥",
+        "WILL_REMOVE_PASSWORD": "保存时将删除密码。",
+        "WILL_SIGN_OUT": "保存时用户将在所有地方退出登录。",
+        "WILL_NEED_PASSWORD": "保存后，请发送设置密码的链接或设置临时密码。",
+        "SEND_LINK": "发送设置密码的链接",
+        "TEMPORARY_PASSWORD": "设置临时密码",
+        "NO_EMAIL": "此账户没有电子邮件地址",
+        "TEMPORARY_HINT": "用户使用此密码登录一次后必须更改。",
+        "UNLINK": "取消关联",
+        "REVOKE": "撤销",
+        "UNLINKED": "已取消关联账户",
+        "REVOKED": "已撤销密钥",
+        "LINK_SENT": "已发送设置密码的链接",
+        "CONFIRM_OFF": "为 {user} 关闭 {methods}？{user} 将在所有地方退出登录。",
+        "CONFIRM_OFF_PASSWORD": "密码将被删除。",
+        "CONFIRM_OFF_ALL": "所有方式都关闭后，{user} 只能使用 API 密钥。",
+        "CONFIRM_UNLINK": "取消 {method} 账户与 {user} 的关联？{user} 将在所有地方退出登录。",
+        "CONFIRM_REVOKE": "撤销 {user} 的密钥 {key}？{user} 将在所有地方退出登录。",
+        "CONFIRM_SEND_LINK": "向 {user} 发送一封包含设置密码链接的电子邮件？",
+        "SET_PASSWORD": "设置密码",
+        "NO_PASSWORD_EMPLOYEE": "账户创建时不设密码：它通过 SSO 或 API 密钥登录，且已关闭密码登录。",
+        "NO_PASSWORD_CUSTOMER": "账户创建时不设密码：用户可以通过店面中的链接设置密码。",
+        "KEYS_ONLY": "您不能开启或关闭登录方式。下面是您的权限对此账户允许的操作。",
+        "ONE_TIME_CODE": "通过电子邮件发送一次性验证码"
       }
     },
     "MODULES": {
@@ -640,7 +701,9 @@
       "LINKED_ACCOUNT": "已关联的账户",
       "NO_LINKED_ACCOUNT": "没有关联的帐户",
       "NO_KEYS": "没有密钥",
-      "UNNAMED": "未命名的密钥"
+      "UNNAMED": "未命名的密钥",
+      "PASSWORD_DISABLED": "管理员已为您的账户关闭密码登录。",
+      "METHOD_DISABLED": "管理员已为您的账户关闭此方式。"
     },
     "DASHBOARD": {
       "TITLE": "仪表板编辑器",
@@ -688,6 +751,23 @@
       "JSON_UNKNOWN_ROLES": "此处不存在的角色：{roles}",
       "UNDO_ALL_CONFIRM": "撤销对仪表板的所有更改吗？规则将被删除；保存后将恢复模块的布局以及用户更改自己布局的权限。",
       "CHANGED_ELSEWHERE": "在此期间有其他人更改了仪表板。请刷新后重新进行更改。"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "我的通知",
+      "NOTIFICATION": "通知",
+      "STATUS": "状态",
+      "DATE": "日期",
+      "UNREAD": "未读",
+      "MARK_READ": "标为已读",
+      "MARK_ALL_READ": "全部标为已读",
+      "EMPTY": "暂无通知",
+      "KIND": {
+        "FAILED": "失败",
+        "CANCELED": "已取消",
+        "SUCCEEDED": "成功",
+        "RUNNING": "运行中",
+        "INFO": "信息"
+      }
     }
   }
 }

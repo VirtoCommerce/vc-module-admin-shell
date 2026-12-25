@@ -95,6 +95,7 @@
       "USER": {
         "NOT_MANAGEABLE": "Você não pode alterar esta conta:",
         "NEW_TITLE": "Novo usuário",
+        "TITLE": "Usuário",
         "NEW_SUBTITLE": "Criar uma conta de usuário",
         "ROLES": "Funções",
         "ADMINISTRATOR": "Administrador",
@@ -328,6 +329,22 @@
         },
         "SEARCH": "Pesquisar por nome de usuário",
         "FAILURE_REASON": "Motivo da falha",
+        "REASONS": {
+          "UserNotFound": "Usuário desconhecido",
+          "InvalidPassword": "Senha incorreta",
+          "InvalidCode": "Código incorreto",
+          "MissingParameter": "Solicitação incompleta",
+          "LockedOut": "Conta bloqueada",
+          "NotAllowed": "Não permitido",
+          "RequiresTwoFactor": "Segundo fator necessário",
+          "TwoFactorUnavailable": "Segundo fator indisponível",
+          "PasswordLoginDisabled": "Login com senha desativado",
+          "SignInMethodDisabled": "Método desativado",
+          "SignInMethodDisabledByDefault": "Método desativado para o tipo de conta",
+          "DuplicateEmail": "E-mail duplicado",
+          "Forbidden": "Proibido",
+          "Unknown": "Motivo desconhecido"
+        },
         "STORE": "Loja",
         "PRESETS": {
           "FAILED": "Entradas com falha"
@@ -339,6 +356,50 @@
         "OPERATION": "Operação",
         "DETAIL": "Detalhe",
         "BY": "Alterado por"
+      },
+      "USER_SIGN_IN": {
+        "TITLE": "Métodos de login",
+        "INTRO": "Escolha como esta conta pode fazer login. Desativar um método encerra todas as sessões do usuário; desativar Senha também remove a senha.",
+        "READ_ONLY": "Você pode ver os métodos de login desta conta, mas não alterá-los.",
+        "NONE_ACTIVE": "Com todos os métodos desativados, a conta só pode usar chaves de API.",
+        "DEFAULT": "Padrão",
+        "CUSTOM": "Personalizado",
+        "DEFAULT_HINT": "Segue os métodos de login definidos para o tipo de conta {type}",
+        "CUSTOM_HINT": "Definido para esta conta; alterar os padrões do tipo de conta não a afeta",
+        "DEFAULT_IS": "Tipo de conta {type}: {state}",
+        "RESET_ALL": "Restaurar padrões",
+        "ACTIVE": "Ativo",
+        "ON": "Ativado",
+        "OFF": "Desativado",
+        "PASSWORD_SET": "Senha definida",
+        "NO_PASSWORD": "Sem senha",
+        "LINKED": "Conta vinculada | Contas vinculadas: {count}",
+        "NOT_LINKED": "Nenhuma conta vinculada",
+        "KEYS": "{count} chave | {count} chaves",
+        "NO_KEYS": "Sem chaves",
+        "WILL_REMOVE_PASSWORD": "A senha será removida ao salvar.",
+        "WILL_SIGN_OUT": "Ao salvar, todas as sessões do usuário serão encerradas.",
+        "WILL_NEED_PASSWORD": "Depois de salvar, envie um link para definir a senha ou defina uma senha temporária.",
+        "SEND_LINK": "Enviar link para definir a senha",
+        "TEMPORARY_PASSWORD": "Definir senha temporária",
+        "NO_EMAIL": "A conta não tem endereço de e-mail",
+        "TEMPORARY_HINT": "O usuário faz login uma vez com esta senha e precisa alterá-la.",
+        "UNLINK": "Desvincular",
+        "REVOKE": "Revogar",
+        "UNLINKED": "A conta foi desvinculada",
+        "REVOKED": "A chave foi revogada",
+        "LINK_SENT": "O link para definir a senha foi enviado",
+        "CONFIRM_OFF": "Desativar {methods} para {user}? Todas as sessões de {user} serão encerradas.",
+        "CONFIRM_OFF_PASSWORD": "A senha será removida.",
+        "CONFIRM_OFF_ALL": "Com todos os métodos desativados, {user} só pode usar chaves de API.",
+        "CONFIRM_UNLINK": "Desvincular a conta {method} de {user}? Todas as sessões de {user} serão encerradas.",
+        "CONFIRM_REVOKE": "Revogar a chave {key} de {user}? Todas as sessões de {user} serão encerradas.",
+        "CONFIRM_SEND_LINK": "Enviar a {user} um e-mail com um link para definir a senha?",
+        "SET_PASSWORD": "Definir uma senha",
+        "NO_PASSWORD_EMPLOYEE": "A conta é criada sem senha: faz login por SSO ou chave de API, e o login com senha fica desativado para ela.",
+        "NO_PASSWORD_CUSTOMER": "A conta é criada sem senha: o usuário pode definir uma com um link da loja.",
+        "KEYS_ONLY": "Você não pode ativar ou desativar métodos. As ações abaixo são as que suas permissões permitem para esta conta.",
+        "ONE_TIME_CODE": "Código de uso único por e-mail"
       }
     },
     "MODULES": {
@@ -640,7 +701,9 @@
       "LINKED_ACCOUNT": "Conta vinculada",
       "NO_LINKED_ACCOUNT": "Nenhuma conta vinculada",
       "NO_KEYS": "Nenhuma chave",
-      "UNNAMED": "Chave sem nome"
+      "UNNAMED": "Chave sem nome",
+      "PASSWORD_DISABLED": "O login com senha foi desativado para sua conta por um administrador.",
+      "METHOD_DISABLED": "Este método foi desativado para sua conta por um administrador."
     },
     "DASHBOARD": {
       "TITLE": "Editor do painel",
@@ -688,6 +751,23 @@
       "JSON_UNKNOWN_ROLES": "Funções que não existem aqui: {roles}",
       "UNDO_ALL_CONFIRM": "Desfazer todas as alterações do painel? As regras são removidas; ao salvar, voltam o layout dos módulos e a liberdade dos usuários de mudar o seu.",
       "CHANGED_ELSEWHERE": "Outra pessoa alterou o painel nesse meio-tempo. Atualize e faça suas alterações novamente."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "As minhas notificações",
+      "NOTIFICATION": "Notificação",
+      "STATUS": "Estado",
+      "DATE": "Data",
+      "UNREAD": "Não lida",
+      "MARK_READ": "Marcar como lida",
+      "MARK_ALL_READ": "Marcar todas como lidas",
+      "EMPTY": "Ainda não há notificações",
+      "KIND": {
+        "FAILED": "Falhou",
+        "CANCELED": "Cancelado",
+        "SUCCEEDED": "Concluído",
+        "RUNNING": "Em execução",
+        "INFO": "Informação"
+      }
     }
   }
 }

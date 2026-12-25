@@ -95,6 +95,7 @@
       "USER": {
         "NOT_MANAGEABLE": "No puede cambiar esta cuenta:",
         "NEW_TITLE": "Nuevo usuario",
+        "TITLE": "Usuario",
         "NEW_SUBTITLE": "Crear una cuenta de usuario",
         "ROLES": "Roles",
         "ADMINISTRATOR": "Administrador",
@@ -328,6 +329,22 @@
         },
         "SEARCH": "Buscar por nombre de usuario",
         "FAILURE_REASON": "Motivo del error",
+        "REASONS": {
+          "UserNotFound": "Usuario desconocido",
+          "InvalidPassword": "Contraseña incorrecta",
+          "InvalidCode": "Código incorrecto",
+          "MissingParameter": "Solicitud incompleta",
+          "LockedOut": "Cuenta bloqueada",
+          "NotAllowed": "No permitido",
+          "RequiresTwoFactor": "Se requiere segundo factor",
+          "TwoFactorUnavailable": "Segundo factor no disponible",
+          "PasswordLoginDisabled": "Inicio con contraseña desactivado",
+          "SignInMethodDisabled": "Método desactivado",
+          "SignInMethodDisabledByDefault": "Método desactivado para el tipo de cuenta",
+          "DuplicateEmail": "Correo duplicado",
+          "Forbidden": "Prohibido",
+          "Unknown": "Motivo desconocido"
+        },
         "STORE": "Tienda",
         "PRESETS": {
           "FAILED": "Inicios de sesión fallidos"
@@ -339,6 +356,50 @@
         "OPERATION": "Operación",
         "DETAIL": "Detalle",
         "BY": "Modificado por"
+      },
+      "USER_SIGN_IN": {
+        "TITLE": "Métodos de inicio de sesión",
+        "INTRO": "Elija cómo puede iniciar sesión esta cuenta. Al desactivar un método se cierran todas las sesiones del usuario; al desactivar Contraseña también se elimina la contraseña.",
+        "READ_ONLY": "Puede ver los métodos de inicio de sesión de esta cuenta, pero no cambiarlos.",
+        "NONE_ACTIVE": "Con todos los métodos desactivados, la cuenta solo puede usar claves de API.",
+        "DEFAULT": "Predeterminado",
+        "CUSTOM": "Personalizado",
+        "DEFAULT_HINT": "Sigue los métodos de inicio de sesión del tipo de cuenta {type}",
+        "CUSTOM_HINT": "Establecido para esta cuenta; los cambios en los valores predeterminados del tipo de cuenta no le afectan",
+        "DEFAULT_IS": "Tipo de cuenta {type}: {state}",
+        "RESET_ALL": "Restablecer valores predeterminados",
+        "ACTIVE": "Activo",
+        "ON": "Activado",
+        "OFF": "Desactivado",
+        "PASSWORD_SET": "Contraseña establecida",
+        "NO_PASSWORD": "Sin contraseña",
+        "LINKED": "Cuenta vinculada | Cuentas vinculadas: {count}",
+        "NOT_LINKED": "Ninguna cuenta vinculada",
+        "KEYS": "{count} clave | {count} claves",
+        "NO_KEYS": "Sin claves",
+        "WILL_REMOVE_PASSWORD": "La contraseña se eliminará al guardar.",
+        "WILL_SIGN_OUT": "Al guardar se cerrarán todas las sesiones del usuario.",
+        "WILL_NEED_PASSWORD": "Después de guardar, envíe un enlace para establecer la contraseña o establezca una contraseña temporal.",
+        "SEND_LINK": "Enviar enlace para establecer la contraseña",
+        "TEMPORARY_PASSWORD": "Establecer contraseña temporal",
+        "NO_EMAIL": "La cuenta no tiene dirección de correo",
+        "TEMPORARY_HINT": "El usuario inicia sesión una vez con esta contraseña y debe cambiarla.",
+        "UNLINK": "Desvincular",
+        "REVOKE": "Revocar",
+        "UNLINKED": "La cuenta se ha desvinculado",
+        "REVOKED": "La clave se ha revocado",
+        "LINK_SENT": "Se ha enviado el enlace para establecer la contraseña",
+        "CONFIRM_OFF": "¿Desactivar {methods} para {user}? Se cerrarán todas las sesiones de {user}.",
+        "CONFIRM_OFF_PASSWORD": "La contraseña se eliminará.",
+        "CONFIRM_OFF_ALL": "Con todos los métodos desactivados, {user} solo puede usar claves de API.",
+        "CONFIRM_UNLINK": "¿Desvincular la cuenta de {method} de {user}? Se cerrarán todas las sesiones de {user}.",
+        "CONFIRM_REVOKE": "¿Revocar la clave {key} de {user}? Se cerrarán todas las sesiones de {user}.",
+        "CONFIRM_SEND_LINK": "¿Enviar a {user} un correo con un enlace para establecer la contraseña?",
+        "SET_PASSWORD": "Establecer contraseña",
+        "NO_PASSWORD_EMPLOYEE": "La cuenta se crea sin contraseña: inicia sesión con SSO o una clave de API, y el inicio con contraseña queda desactivado.",
+        "NO_PASSWORD_CUSTOMER": "La cuenta se crea sin contraseña: el usuario puede establecer una con un enlace desde la tienda.",
+        "KEYS_ONLY": "No puede activar ni desactivar métodos. Debajo están las acciones que sus permisos permiten para esta cuenta.",
+        "ONE_TIME_CODE": "Código de un solo uso por correo"
       }
     },
     "MODULES": {
@@ -640,7 +701,9 @@
       "LINKED_ACCOUNT": "Cuenta vinculada",
       "NO_LINKED_ACCOUNT": "Ninguna cuenta vinculada",
       "NO_KEYS": "Sin claves",
-      "UNNAMED": "Clave sin nombre"
+      "UNNAMED": "Clave sin nombre",
+      "PASSWORD_DISABLED": "Un administrador ha desactivado el inicio de sesión con contraseña para su cuenta.",
+      "METHOD_DISABLED": "Un administrador ha desactivado este método para su cuenta."
     },
     "DASHBOARD": {
       "TITLE": "Editor del panel",
@@ -688,6 +751,23 @@
       "JSON_UNKNOWN_ROLES": "Roles que no existen aquí: {roles}",
       "UNDO_ALL_CONFIRM": "¿Deshacer todos los cambios del panel? Las reglas se eliminan; al guardar vuelven el diseño de los módulos y la libertad de los usuarios de cambiar el suyo.",
       "CHANGED_ELSEWHERE": "Otra persona cambió el panel mientras tanto. Actualice y vuelva a hacer sus cambios."
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Mis notificaciones",
+      "NOTIFICATION": "Notificación",
+      "STATUS": "Estado",
+      "DATE": "Fecha",
+      "UNREAD": "No leída",
+      "MARK_READ": "Marcar como leída",
+      "MARK_ALL_READ": "Marcar todas como leídas",
+      "EMPTY": "Aún no hay notificaciones",
+      "KIND": {
+        "FAILED": "Error",
+        "CANCELED": "Cancelado",
+        "SUCCEEDED": "Correcto",
+        "RUNNING": "En curso",
+        "INFO": "Información"
+      }
     }
   }
 }
