@@ -16,6 +16,9 @@
         "UNAVAILABLE": "The security check is temporarily unavailable. Please try again in a few minutes."
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "The email could not be sent. Please try again later."
+    },
     "NAV": {
       "SECTIONS": "Sections",
       "HOME": "{name}, home",

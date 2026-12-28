@@ -16,6 +16,9 @@
         "UNAVAILABLE": "Sikkerhetssjekken er midlertidig utilgjengelig. Prøv igjen om noen minutter."
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "E-posten kunne ikke sendes. Prøv igjen senere."
+    },
     "NAV": {
       "SECTIONS": "Seksjoner",
       "HOME": "{name}, startside",

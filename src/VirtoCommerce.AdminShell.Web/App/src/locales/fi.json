@@ -16,6 +16,9 @@
         "UNAVAILABLE": "Turvatarkistus ei ole tilapäisesti käytettävissä. Yritä uudelleen muutaman minuutin kuluttua."
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "Sähköpostia ei voitu lähettää. Yritä myöhemmin uudelleen."
+    },
     "NAV": {
       "SECTIONS": "Osiot",
       "HOME": "{name}, etusivu",

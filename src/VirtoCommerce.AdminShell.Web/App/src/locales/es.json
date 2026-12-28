@@ -16,6 +16,9 @@
         "UNAVAILABLE": "La comprobación de seguridad no está disponible temporalmente. Inténtelo de nuevo en unos minutos."
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "No se pudo enviar el correo electrónico. Vuelva a intentarlo más tarde."
+    },
     "NAV": {
       "SECTIONS": "Secciones",
       "HOME": "{name}, inicio",

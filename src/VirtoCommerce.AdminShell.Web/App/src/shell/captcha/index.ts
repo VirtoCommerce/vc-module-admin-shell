@@ -7,8 +7,9 @@
 import { createApp, h } from "vue";
 import CaptchaDialog from "./CaptchaDialog.vue";
 import type { CaptchaChallenge } from "./providers";
+import { withCaptcha } from "./refusals";
 
-const RETRYABLE = ["CAPTCHA_REQUIRED", "CAPTCHA_INVALID"];
+export { clearCaptchaRefusal, createForgotPassword, takeCaptchaError } from "./refusals";
 
 type Translate = (key: string) => string;
 
@@ -16,15 +17,6 @@ let translate: Translate = (key) => key;
 let language: () => string = () => "en";
 // checks are shown one at a time: a second refusal waits for the first dialog
 let pending: Promise<unknown> = Promise.resolve();
-// the last refusal the user didn't pass (closed or failed), for the form that sent the request to explain
-let lastRefusal: string | undefined;
-
-/** The captcha code of the last refusal the check didn't pass, once; undefined when there was none. */
-export function takeCaptchaRefusal() {
-  const code = lastRefusal;
-  lastRefusal = undefined;
-  return code;
-}
 
 function show(challenge: CaptchaChallenge) {
   return new Promise<string | null>((resolve) => {
@@ -62,45 +54,9 @@ export function requestCaptchaToken(challenge: CaptchaChallenge): Promise<string
   return result;
 }
 
-async function readRefusal(response: Response) {
-  if (response.status !== 403 && response.status !== 503) return undefined;
-  if (!(response.headers.get("content-type") ?? "").includes("json")) return undefined;
-  try {
-    const body = await response.clone().json();
-    const code = typeof body?.code === "string" ? body.code.toUpperCase() : "";
-    return code.startsWith("CAPTCHA_") ? { code, challenge: body.captcha as CaptchaChallenge | undefined } : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 export function installCaptcha(options: { t: Translate; locale: () => string }) {
   translate = options.t;
   language = options.locale;
 
-  const original = window.fetch.bind(window);
-  window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
-    // the request is kept before it is sent: its body can be read only once
-    const request = new Request(input, init);
-    const retry = request.clone();
-    const response = await original(request);
-
-    const refusal = await readRefusal(response);
-    if (!refusal) return response;
-    if (!RETRYABLE.includes(refusal.code) || !refusal.challenge) {
-      lastRefusal = refusal.code;
-      return response;
-    }
-
-    const token = await requestCaptchaToken(refusal.challenge);
-    if (!token) {
-      lastRefusal = refusal.code;
-      return response;
-    }
-    retry.headers.set("X-Captcha-Token", token);
-    const second = await original(retry);
-    const again = await readRefusal(second);
-    if (again) lastRefusal = again.code;
-    return second;
-  };
+  window.fetch = withCaptcha(window.fetch.bind(window), requestCaptchaToken);
 }

@@ -16,6 +16,9 @@
         "UNAVAILABLE": "Die Sicherheitsprüfung ist vorübergehend nicht verfügbar. Bitte versuchen Sie es in einigen Minuten erneut."
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "Die E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es später erneut."
+    },
     "NAV": {
       "SECTIONS": "Bereiche",
       "HOME": "{name}, Startseite",

@@ -16,6 +16,9 @@
         "UNAVAILABLE": "Kontrola bezpieczeństwa jest chwilowo niedostępna. Spróbuj ponownie za kilka minut."
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "Nie udało się wysłać wiadomości e-mail. Spróbuj ponownie później."
+    },
     "NAV": {
       "SECTIONS": "Sekcje",
       "HOME": "{name}, strona główna",

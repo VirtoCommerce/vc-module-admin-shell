@@ -16,6 +16,9 @@
         "UNAVAILABLE": "Säkerhetskontrollen är tillfälligt otillgänglig. Försök igen om några minuter."
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "E-postmeddelandet kunde inte skickas. Försök igen senare."
+    },
     "NAV": {
       "SECTIONS": "Avsnitt",
       "HOME": "{name}, startsida",

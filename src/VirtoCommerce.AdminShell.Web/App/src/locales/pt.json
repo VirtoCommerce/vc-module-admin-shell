@@ -16,6 +16,9 @@
         "UNAVAILABLE": "A verificação de segurança está temporariamente indisponível. Tente novamente em alguns minutos."
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "Não foi possível enviar o e-mail. Tente novamente mais tarde."
+    },
     "NAV": {
       "SECTIONS": "Seções",
       "HOME": "{name}, início",

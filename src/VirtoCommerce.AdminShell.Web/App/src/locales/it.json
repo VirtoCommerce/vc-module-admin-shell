@@ -16,6 +16,9 @@
         "UNAVAILABLE": "Il controllo di sicurezza non è temporaneamente disponibile. Riprova tra qualche minuto."
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "Impossibile inviare l'email. Riprova più tardi."
+    },
     "NAV": {
       "SECTIONS": "Sezioni",
       "HOME": "{name}, home",

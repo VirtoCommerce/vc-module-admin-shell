@@ -7,7 +7,9 @@ import TwoFactorSignIn from "../pages/TwoFactorSignIn.vue";
 import AccessDenied from "../pages/AccessDenied.vue";
 import FramePage from "../pages/FramePage.vue";
 import Dashboard from "../pages/Dashboard.vue";
-import { Invite, ResetPassword, ForgotPassword, ChangePasswordPage } from "@vc-shell/framework";
+import { useI18n } from "vue-i18n";
+import { createForgotPassword } from "../shell/captcha";
+import { Invite, ResetPassword, ForgotPassword, ChangePasswordPage, useUserManagement } from "@vc-shell/framework";
 import whiteLogoImage from "/assets/logo-white.svg";
 
 // vc-shell's other auth pages inside the host's sign-in layout; the route props pass through to the page
@@ -24,6 +26,12 @@ const tokenProps = (route: RouteLocationNormalized) => ({
   userName: route.query.userName,
   logo: whiteLogoImage,
 });
+
+// the page calls it in its setup
+const useForgotPassword = () => {
+  const { t } = useI18n({ useScope: "global" });
+  return { forgotPassword: createForgotPassword(useUserManagement().requestPasswordReset, t) };
+};
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -84,6 +92,7 @@ export const routes: RouteRecordRaw[] = [
     path: "/forgot-password",
     component: inAuthShell(ForgotPassword),
     props: () => ({
+      composable: useForgotPassword,
       logo: whiteLogoImage,
     }),
   },

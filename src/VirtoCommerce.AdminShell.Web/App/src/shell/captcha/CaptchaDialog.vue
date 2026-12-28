@@ -44,31 +44,40 @@
         {{ t("SHELL.CAPTCHA.TEXT") }}
       </p>
 
+      <!-- the live regions stay while empty: screen readers announce only what changes inside an existing one -->
       <div
-        v-if="loading"
-        class="as-captcha__loading"
+        ref="messages"
+        class="as-captcha__messages"
+        tabindex="-1"
       >
-        <VcIcon
-          icon="lucide-loader-circle"
-          size="s"
-          class="as-captcha__spin"
-        />
-        {{ t("SHELL.CAPTCHA.LOADING") }}
-      </div>
-
-      <div
-        v-if="failed"
-        class="as-captcha__error"
-        role="alert"
-      >
-        {{ t("SHELL.CAPTCHA.LOAD_ERROR") }}
-        <button
-          type="button"
-          class="as-captcha__retry"
-          @click="render"
-        >
-          {{ t("SHELL.CAPTCHA.RETRY") }}
-        </button>
+        <div role="status">
+          <div
+            v-if="loading"
+            class="as-captcha__loading"
+          >
+            <VcIcon
+              icon="lucide-loader-circle"
+              size="s"
+              class="as-captcha__spin"
+            />
+            {{ t("SHELL.CAPTCHA.LOADING") }}
+          </div>
+        </div>
+        <div role="alert">
+          <div
+            v-if="failed"
+            class="as-captcha__error"
+          >
+            {{ t("SHELL.CAPTCHA.LOAD_ERROR") }}
+            <button
+              type="button"
+              class="as-captcha__retry"
+              @click="retry"
+            >
+              {{ t("SHELL.CAPTCHA.RETRY") }}
+            </button>
+          </div>
+        </div>
       </div>
 
       <template v-if="isSimulator">
@@ -115,6 +124,7 @@ const props = defineProps<{
 const emit = defineEmits<{ done: [token: string | null] }>();
 
 const widget = ref<HTMLElement>();
+const messages = ref<HTMLElement>();
 const cancelButton = ref<HTMLButtonElement>();
 const loading = ref(false);
 const failed = ref(false);
@@ -171,6 +181,12 @@ async function render() {
   } finally {
     if (current === generation) loading.value = false;
   }
+}
+
+function retry() {
+  // the button disappears with the error: the focus stays in the dialog, next to the loading message
+  messages.value?.focus();
+  void render();
 }
 
 // Escape closes the check wherever the focus is, also inside the provider's widget
@@ -276,6 +292,10 @@ onBeforeUnmount(() => {
   font-size: 14px;
   line-height: 1.5;
   margin: 12px 0 20px;
+}
+
+.as-captcha__messages {
+  outline: none;
 }
 
 .as-captcha__loading {

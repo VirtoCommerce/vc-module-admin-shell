@@ -16,6 +16,9 @@
         "UNAVAILABLE": "安全验证暂时不可用。请几分钟后重试。"
       }
     },
+    "FORGOT_PASSWORD": {
+      "FAILED": "无法发送电子邮件。请稍后重试。"
+    },
     "NAV": {
       "SECTIONS": "栏目",
       "HOME": "{name} 首页",
