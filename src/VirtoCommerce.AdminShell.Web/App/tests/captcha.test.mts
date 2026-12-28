@@ -128,5 +128,5 @@ test("forgot password: another failure has its own message, not an earlier reque
 
 test("forgot password: a passed check resolves", async () => {
   const app = setup([refusal("CAPTCHA_REQUIRED"), new Response(null, { status: 200 })]);
-  await createForgotPassword(sender(app.fetch), t)({ loginOrEmail: "a" });
+  await assert.doesNotReject(createForgotPassword(sender(app.fetch), t)({ loginOrEmail: "a" }));
 });
