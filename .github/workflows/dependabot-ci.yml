@@ -1,0 +1,50 @@
+# Checks Dependabot PRs. Module CI skips them because it needs secrets that Dependabot runs don't get, so without
+# this workflow a dependency update would be merged with no build or tests. Uses no secrets and a read-only token.
+name: Dependabot CI
+
+on:
+  pull_request:
+    branches: [dev]
+    paths:
+      - 'src/VirtoCommerce.AdminShell.Web/App/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependabot-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  app:
+    # The PR author, not github.actor: the check must also run after someone else updates the branch
+    if: ${{ github.event.pull_request.user.login == 'dependabot[bot]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src/VirtoCommerce.AdminShell.Web/App
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node 24
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Type check
+        run: yarn type-check
+
+      - name: Test
+        run: yarn test
+
+      - name: Build
+        run: yarn build
