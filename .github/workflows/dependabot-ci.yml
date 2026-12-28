@@ -37,7 +37,10 @@ jobs:
       - name: Enable Corepack
         run: corepack enable
 
+      # Lifecycle scripts of a just updated package are unreviewed code; the build doesn't need them
       - name: Install dependencies
+        env:
+          YARN_ENABLE_SCRIPTS: 'false'
         run: yarn install --immutable
 
       - name: Type check
