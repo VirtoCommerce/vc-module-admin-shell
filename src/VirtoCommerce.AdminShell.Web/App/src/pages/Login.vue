@@ -223,7 +223,7 @@ import { computed, onMounted, reactive, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRouter } from "vue-router";
 import AuthShell from "./AuthShell.vue";
-import { rootedUrl } from "../utils/url";
+import { getSafeAuthorizationReturnUrl, rootedUrl } from "../utils/url";
 import { companyName } from "../shell/branding";
 import { goAfterSignIn, takeRedirectTarget } from "../shell/signIn";
 import { loadSignInMethods, signInMethods, SignInError, type SignInMethod } from "../shell/signInMethods";
@@ -308,8 +308,11 @@ function signInWith(authenticationType: string) {
   localStorage.setItem("externalSignIn", JSON.stringify({ providerType: authenticationType }));
   const url = new URL("/externalsignin", window.location.origin);
   url.searchParams.set("authenticationType", authenticationType);
-  // the app's hash route rides along in the return url ("/apps/admin-shell/" + "#/legacy?url=...")
-  url.searchParams.set("returnUrl", window.location.pathname + router.resolve(takeRedirectTarget()).href);
+  // an OAuth request goes on after the provider; otherwise the app's hash route rides along ("/apps/admin-shell/" + "#/...")
+  url.searchParams.set(
+    "returnUrl",
+    getSafeAuthorizationReturnUrl() ?? window.location.pathname + router.resolve(takeRedirectTarget()).href,
+  );
   redirecting.value = true;
   window.location.assign(url);
 }
