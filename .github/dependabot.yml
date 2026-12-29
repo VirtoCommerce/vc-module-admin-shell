@@ -1,0 +1,22 @@
+# Dependabot opens PRs only for security fixes, all of them grouped into one PR. Version updates are off
+# (open-pull-requests-limit: 0): @vc-shell/* and the rest are updated by hand.
+# Don't add "allow" or "ignore" here to narrow version updates: both also filter security updates, so
+# "allow: @vc-shell/*" would silently stop the fixes for every other package.
+# Module CI skips Dependabot PRs; dependabot-ci.yml checks them instead.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/src/VirtoCommerce.AdminShell.Web/App"
+    schedule:
+      interval: weekly
+    # 0 turns version updates off; security updates don't count against it
+    open-pull-requests-limit: 0
+    # Conventional titles: runtime dependencies "fix(deps): ...", dev ones "chore(deps-dev): ..."
+    commit-message:
+      prefix: fix
+      prefix-development: chore
+      include: scope
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
