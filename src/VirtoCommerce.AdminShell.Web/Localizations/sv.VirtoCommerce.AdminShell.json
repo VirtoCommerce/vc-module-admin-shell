@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "Tema",
-          "description": "Färgerna i Admin Shell: Virto, Varm, Blå, Indigo eller ett anpassat tema"
+          "description": "Färgerna i Admin Shell: Virto, Varm, Blå, Indigo, Glas eller ett anpassat tema"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "Standardtema",
-          "description": "Temat för inloggningssidan och för användare som inte har valt något: virto, warm, blue, indigo eller id för en temafil"
+          "description": "Temat för inloggningssidan och för användare som inte har valt något: virto, warm, blue, indigo, glass eller id för en temafil"
         },
         "Appearance": {
           "title": "Standardutseende",

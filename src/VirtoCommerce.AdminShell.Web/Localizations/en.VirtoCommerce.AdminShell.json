@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "Theme",
-          "description": "The Admin Shell's colors: Virto, Warm, Blue, Indigo or a custom theme"
+          "description": "The Admin Shell's colors: Virto, Warm, Blue, Indigo, Glass or a custom theme"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "Default theme",
-          "description": "The theme of the sign-in page and of users who have not picked one: virto, warm, blue, indigo or the id of a theme file"
+          "description": "The theme of the sign-in page and of users who have not picked one: virto, warm, blue, indigo, glass or the id of a theme file"
         },
         "Appearance": {
           "title": "Default appearance",

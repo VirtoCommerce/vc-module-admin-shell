@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "Thème",
-          "description": "Les couleurs de l'Admin Shell : Virto, Chaud, Bleu, Indigo ou un thème personnalisé"
+          "description": "Les couleurs de l'Admin Shell : Virto, Chaud, Bleu, Indigo, Verre ou un thème personnalisé"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "Thème par défaut",
-          "description": "Le thème de la page de connexion et des utilisateurs qui n'en ont pas choisi : virto, warm, blue, indigo ou l'ID d'un fichier de thème"
+          "description": "Le thème de la page de connexion et des utilisateurs qui n'en ont pas choisi : virto, warm, blue, indigo, glass ou l'ID d'un fichier de thème"
         },
         "Appearance": {
           "title": "Apparence par défaut",

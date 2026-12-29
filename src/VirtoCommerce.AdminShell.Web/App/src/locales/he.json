@@ -37,7 +37,8 @@
         "VIRTO": "Virto",
         "WARM": "חמה",
         "BLUE": "כחולה",
-        "INDIGO": "אינדיגו"
+        "INDIGO": "אינדיגו",
+        "GLASS": "זכוכית"
       },
       "SIGN_OUT": "יציאה",
       "BUILD": "גרסת בנייה {version}"

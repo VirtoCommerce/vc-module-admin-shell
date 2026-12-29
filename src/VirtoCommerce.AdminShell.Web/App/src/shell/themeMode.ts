@@ -14,7 +14,7 @@ export type ThemeMode = (typeof THEME_MODES)[number];
 const pickedMode = useStorage<ThemeMode | "">("adminShell.theme", "", undefined, { writeDefaults: false });
 
 /** The built-in color themes (styles/_themes.scss): Virto, the shell's own palette, has no attribute */
-export const COLOR_THEMES = ["virto", "warm", "blue", "indigo"] as const;
+export const COLOR_THEMES = ["virto", "warm", "blue", "indigo", "glass"] as const;
 /** A built-in theme's id, or a theme file's (shell/branding.ts) */
 export type ColorTheme = string;
 

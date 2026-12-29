@@ -1,6 +1,6 @@
 @use "sass:map";
 
-/* Color themes: Warm, Blue and Indigo, with the palettes of the AngularJS admin's modern look (vc-platform PR 3134,
+/* Color themes: Warm, Blue, Indigo and Glass. The first three have the palettes of the AngularJS admin's modern look (vc-platform PR 3134,
    _modern.sass and _modern-presets.sass); Virto, the shell's own palette, is the default and has no attribute.
    shell/themeMode.ts sets data-color-theme on <html> next to vc-shell's data-theme (light or dark). Each palette is a
    few named colors, set as --as-p-* variables; the rules below turn them into the shell's chrome (--as-*), its tokens
@@ -10,7 +10,8 @@
    Adapted to the shell's color model: the surfaces, lines and inks are the PR's; the state colors (danger, warning,
    success, info) stay the shell's in every theme, so red, amber and green keep one meaning; and a primary (buttons,
    selection) never takes a state's hue - Warm's Virto orange (#e5451c, dark #e17853) reads as danger on a button, so
-   Warm's primary is the palette's espresso brown (light) and a warm sand (dark). */
+   Warm's primary is the palette's espresso brown (light) and a warm sand (dark).
+   Glass has a palette here like the others, and surfaces of its own over it (_glass.scss). */
 
 $themes: (
   "warm": (
@@ -55,6 +56,20 @@ $themes: (
       shade: rgba(0, 0, 0, 0.7),
     ),
   ),
+  "glass": (
+    light: (
+      bg: #ebecf0, plate: #ffffff, panel: #f7f8fa, sunken: #eff0f3, select: #dfe9f5, line: #cfd1d8, line-soft: #e2e4e9,
+      ink: #14151b, ink-2: #40434c, muted: #5f636d, faint: #6a6f7e, primary: #3474bc, primary-hover: #2a69ad,
+      on-primary: #ffffff, primary-soft: #dfe9f5, primary-ink: #2866a9, link: #2a69ad, focus: #498cd4, chip: #e8e9ee,
+      shade: rgba(37, 48, 69, 0.18),
+    ),
+    dark: (
+      bg: #0b0d13, plate: #171a24, panel: #141721, sunken: #1e222d, select: #2f2a1f, line: #353947, line-soft: #242835,
+      ink: #f0f1f7, ink-2: #d5d8e3, muted: #a0a6b8, faint: #868ea4, primary: #ffcb45, primary-hover: #ffd76e,
+      on-primary: #16130a, primary-soft: #2f2a1f, primary-ink: #ffcb45, link: #ffcb45, focus: #ffcb45, chip: #1e222d,
+      shade: rgba(2, 3, 8, 0.72),
+    ),
+  ),
 );
 
 /* a palette as variables: --as-p-bg, --as-p-primary, ... */
@@ -94,7 +109,6 @@ $themes: (
   }
   --as-rail-active-bg: #{$plate};
   --as-rail-active: #{$primary};
-  --as-rail-bar: #{$primary};
   --as-panel: #{$plate};
   --as-panel-edge: inset -1px 0 0 #{$line-soft};
   --as-panel-text: #{$ink-2};

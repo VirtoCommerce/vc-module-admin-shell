@@ -163,7 +163,7 @@ The blade's styles live in `list.vue` under `.ps` / `.ps-*`. They use the shell'
 
 ## The user's preferences
 
-The appearance (`system` / `light` / `dark`), the color theme (`virto` / `warm` / `blue` / `indigo`) and the language follow the user to every browser:
+The appearance (`system` / `light` / `dark`), the color theme (`virto` / `warm` / `blue` / `indigo` / `glass`) and the language follow the user to every browser:
 
 | Setting | Owner | Registered as |
 |---|---|---|

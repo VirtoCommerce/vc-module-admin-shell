@@ -37,7 +37,8 @@
         "VIRTO": "Virto",
         "WARM": "Lämmin",
         "BLUE": "Sininen",
-        "INDIGO": "Indigo"
+        "INDIGO": "Indigo",
+        "GLASS": "Lasi"
       },
       "SIGN_OUT": "Kirjaudu ulos",
       "BUILD": "Koontiversio {version}"

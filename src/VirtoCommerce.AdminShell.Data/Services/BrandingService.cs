@@ -36,6 +36,7 @@ public partial class BrandingService(
         "primary", "primary-hover", "on-primary", "primary-soft", "primary-ink", "link", "focus", "chip", "shade",
     ];
 
+    // not Glass: its look is in its surfaces, which a palette does not carry over
     private static readonly string[] Bases = ["warm", "blue", "indigo"];
     private const int MaxThemes = 20;
     private const long MaxThemeFileBytes = 64 * 1024;

@@ -37,7 +37,7 @@ The shell's design was reviewed for every place a customer would expect its own 
 | Help, Support | avatar menu | — | **Help link**, **Support link** |
 | Panel beside the sign-in form | sign-in page, from 1024 px | Virto's product slides and "Learn more at VirtoCommerce.com" | **Sign-in page panel**: Virto's, the company's **slides**, or none |
 | Home | the dashboard | widgets only | **Home welcome card** above the widgets |
-| Colors | everywhere, light and dark | Virto (and Warm, Blue, Indigo to pick) | **Default theme**, **Users choose their theme**, **theme files** |
+| Colors | everywhere, light and dark | Virto (and Warm, Blue, Indigo, Glass to pick) | **Default theme**, **Users choose their theme**, **theme files** |
 | Aria labels | the logo buttons ("…, home") | Virto Commerce | **Company name** |
 
 Not part of the Admin Shell's branding (see [Not covered](#not-covered)): the AngularJS admin opened from the shell, e-mails, and the environment ribbon (Development, Staging, …), which is there on purpose.
@@ -87,7 +87,7 @@ Not part of the Admin Shell's branding (see [Not covered](#not-covered)): the An
 
    | Setting | Name | Values |
    |---|---|---|
-   | Default theme | `AdminShell.Theme.Default` | `virto` (default), `warm`, `blue`, `indigo`, or a theme file's id (High) |
+   | Default theme | `AdminShell.Theme.Default` | `virto` (default), `warm`, `blue`, `indigo`, `glass`, or a theme file's id (High) |
    | Default appearance | `AdminShell.Theme.Appearance` | `system`, `light`, `dark` (default) |
    | Users choose their theme | `AdminShell.Theme.UserChoice` | on (default); off: everyone has the default theme, and the theme pickers in the avatar menu and My profile are gone |
 
@@ -210,7 +210,7 @@ Slides change every 7 seconds and pause while the pointer or keyboard focus is o
 |---|---|
 | Access | Write access to the server's file system, or to a volume mounted into the platform's container |
 | Skills | A designer's palette: a primary color for light and for dark, ideally the surfaces and inks too. Check contrast: text on surfaces and on the primary at least **4.5:1** (WCAG AA). |
-| File | `{id}.json`: the id (file name) in lowercase letters, digits and dashes, up to 32 characters, not `virto`, `warm`, `blue` or `indigo`; up to 64 KB; at most 20 theme files |
+| File | `{id}.json`: the id (file name) in lowercase letters, digits and dashes, up to 32 characters, not `virto`, `warm`, `blue`, `indigo` or `glass`; up to 64 KB; at most 20 theme files |
 | Platform | The Admin Shell module of this version or later |
 
 ### How to
@@ -242,7 +242,7 @@ Slides change every 7 seconds and pause while the pointer or keyboard focus is o
 | Field | Meaning |
 |---|---|
 | `name` | The name in the theme lists (up to 40 characters); default: the id |
-| `base` | The built-in palette the theme starts from: `indigo` (neutral grey, default), `blue` (cool) or `warm` (beige). The colors the file doesn't set are the base's. |
+| `base` | The built-in palette the theme starts from: `indigo` (neutral grey, default), `blue` (cool) or `warm` (beige). The colors the file doesn't set are the base's. `glass` can't be a base: its translucent surfaces aren't part of a palette. |
 | `light`, `dark` | The colors of each appearance (see the palette below). Give both: users switch between light and dark. |
 
 **A primary is enough.** When a mode sets `primary` but not its shades, they follow it: `primary-hover` (a little darker in light, lighter in dark), `primary-soft` and `select` (tinted backgrounds), `primary-ink` (text on those), `focus` and `on-primary`. Set any of them to override.
@@ -270,7 +270,7 @@ Values are plain colors: `#rgb`, `#rrggbb`, `#rrggbbaa`, `rgb()`/`rgba()`, `hsl(
 
 ### How it works
 
-`styles/_themes.scss` turns a palette (`--as-p-*` variables) into all the shell's tokens: its chrome (`--as-*`), its colors (`--color-*`), and vc-shell's palette (`--primary-*`, `--neutrals-*`). The built-in themes are palettes in the stylesheet. A theme file's theme is set on `<html>` as `data-color-theme="acme-green"` with `data-color-base="indigo"`: the base's palette applies, then a small style the shell writes from the file (`<style id="as-theme-files">`) overrides the colors the file sets. Every screen, including module plugins, follows without knowing the theme.
+`styles/_themes.scss` turns a palette (`--as-p-*` variables) into all the shell's tokens: its chrome (`--as-*`), its colors (`--color-*`), and vc-shell's palette (`--primary-*`, `--neutrals-*`). The built-in themes are palettes in the stylesheet; Glass also has surfaces of its own (`styles/_glass.scss`). A theme file's theme is set on `<html>` as `data-color-theme="acme-green"` with `data-color-base="indigo"`: the base's palette applies, then a small style the shell writes from the file (`<style id="as-theme-files">`) overrides the colors the file sets. Every screen, including module plugins, follows without knowing the theme.
 
 ### Virto Cloud and containers
 

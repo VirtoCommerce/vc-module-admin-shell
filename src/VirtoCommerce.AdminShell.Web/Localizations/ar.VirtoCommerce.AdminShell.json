@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "السمة",
-          "description": "ألوان Admin Shell: Virto أو Warm أو Blue أو Indigo أو سمة مخصصة"
+          "description": "ألوان Admin Shell: Virto أو Warm أو Blue أو Indigo أو Glass أو سمة مخصصة"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "السمة الافتراضية",
-          "description": "سمة صفحة تسجيل الدخول والمستخدمين الذين لم يختاروا سمة: virto أو warm أو blue أو indigo أو معرّف ملف سمة"
+          "description": "سمة صفحة تسجيل الدخول والمستخدمين الذين لم يختاروا سمة: virto أو warm أو blue أو indigo أو glass أو معرّف ملف سمة"
         },
         "Appearance": {
           "title": "المظهر الافتراضي",

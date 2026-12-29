@@ -27,7 +27,7 @@ public static class ModuleConstants
     public const string DefaultThemesPath = "app_data/admin-shell/themes";
 
     /// <summary>The built-in color themes; a theme file can't take their ids</summary>
-    public static readonly string[] BuiltInThemes = ["virto", "warm", "blue", "indigo"];
+    public static readonly string[] BuiltInThemes = ["virto", "warm", "blue", "indigo", "glass"];
 
     public static class Security
     {
@@ -177,7 +177,7 @@ public static class ModuleConstants
         };
 
         /// <summary>
-        /// Per-user color theme: Virto, Warm, Blue, Indigo or a theme file's (see ThemesPathKey); kept like the appearance.
+        /// Per-user color theme: Virto, Warm, Blue, Indigo, Glass or a theme file's (see ThemesPathKey); kept like the appearance.
         /// No allowed values: the theme files are the installation's.
         /// </summary>
         public static SettingDescriptor UserTheme { get; } = new()

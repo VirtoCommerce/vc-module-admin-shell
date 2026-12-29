@@ -662,17 +662,6 @@ const quote = [
   &--active {
     background: var(--as-rail-active-bg);
     color: var(--as-rail-active);
-
-    &::before {
-      background: var(--as-rail-bar);
-      border-radius: 0 3px 3px 0;
-      bottom: 8px;
-      content: "";
-      left: -6px;
-      position: absolute;
-      top: 8px;
-      width: 3px;
-    }
   }
 }
 

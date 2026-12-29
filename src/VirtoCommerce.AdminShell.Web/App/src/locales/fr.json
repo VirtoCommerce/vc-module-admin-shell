@@ -37,7 +37,8 @@
         "VIRTO": "Virto",
         "WARM": "Chaud",
         "BLUE": "Bleu",
-        "INDIGO": "Indigo"
+        "INDIGO": "Indigo",
+        "GLASS": "Verre"
       },
       "SIGN_OUT": "Se déconnecter",
       "BUILD": "Build {version}"

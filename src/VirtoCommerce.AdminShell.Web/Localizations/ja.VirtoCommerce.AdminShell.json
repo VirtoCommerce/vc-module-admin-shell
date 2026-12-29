@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "テーマ",
-          "description": "Admin Shell の配色: Virto、ウォーム、ブルー、インディゴ、またはカスタムテーマ"
+          "description": "Admin Shell の配色: Virto、ウォーム、ブルー、インディゴ、ガラス、またはカスタムテーマ"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "既定のテーマ",
-          "description": "サインインページと、テーマを選択していないユーザーのテーマ: virto、warm、blue、indigo、またはテーマファイルの ID"
+          "description": "サインインページと、テーマを選択していないユーザーのテーマ: virto、warm、blue、indigo、glass、またはテーマファイルの ID"
         },
         "Appearance": {
           "title": "既定の外観",

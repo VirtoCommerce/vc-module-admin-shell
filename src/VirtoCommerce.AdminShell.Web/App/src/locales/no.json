@@ -37,7 +37,8 @@
         "VIRTO": "Virto",
         "WARM": "Varm",
         "BLUE": "Blå",
-        "INDIGO": "Indigo"
+        "INDIGO": "Indigo",
+        "GLASS": "Glass"
       },
       "SIGN_OUT": "Logg ut",
       "BUILD": "Bygg {version}"

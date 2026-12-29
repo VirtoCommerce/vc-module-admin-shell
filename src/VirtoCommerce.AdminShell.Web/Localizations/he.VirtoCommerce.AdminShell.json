@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "ערכת נושא",
-          "description": "הצבעים של Admin Shell: Virto, Warm, Blue, Indigo או ערכת נושא מותאמת אישית"
+          "description": "הצבעים של Admin Shell: Virto, Warm, Blue, Indigo, Glass או ערכת נושא מותאמת אישית"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "ערכת נושא ברירת מחדל",
-          "description": "ערכת הנושא של דף הכניסה ושל משתמשים שלא בחרו ערכת נושא: virto, warm, blue, indigo או המזהה של קובץ ערכת נושא"
+          "description": "ערכת הנושא של דף הכניסה ושל משתמשים שלא בחרו ערכת נושא: virto, warm, blue, indigo, glass או המזהה של קובץ ערכת נושא"
         },
         "Appearance": {
           "title": "מראה ברירת מחדל",

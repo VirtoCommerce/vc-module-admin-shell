@@ -38,7 +38,7 @@
         },
         "Theme": {
           "title": "Tema",
-          "description": "As cores do Admin Shell: Virto, Quente, Azul, Índigo ou um tema personalizado"
+          "description": "As cores do Admin Shell: Virto, Quente, Azul, Índigo, Vidro ou um tema personalizado"
         }
       },
       "Branding": {
@@ -98,7 +98,7 @@
       "Theme": {
         "Default": {
           "title": "Tema padrão",
-          "description": "O tema da página de login e dos usuários que não escolheram um: virto, warm, blue, indigo ou o id de um arquivo de tema"
+          "description": "O tema da página de login e dos usuários que não escolheram um: virto, warm, blue, indigo, glass ou o id de um arquivo de tema"
         },
         "Appearance": {
           "title": "Aparência padrão",
