@@ -28,6 +28,8 @@ import { installRegionalSettings, regionalSettings } from "./shell/regionalSetti
 import { loadBranding } from "./shell/branding";
 // who may enter: the platform's PlatformUI:Access rules (canAccessAdminUI)
 import { installAdminUIAccessGuard } from "./shell/adminUIAccess";
+// the platform's security check (vc-module-captcha) on the sign-in and the password reset
+import { installCaptcha } from "./shell/captcha";
 
 import "@vc-shell/framework/dist/index.css";
 
@@ -74,6 +76,11 @@ async function startApp() {
   );
 
   setLocale(currentLocale.value);
+
+  installCaptcha({
+    t: (key) => app.config.globalProperties.$t(key),
+    locale: () => currentLocale.value,
+  });
 
   app.config.errorHandler = (err: unknown) => {
     notification.error((err as Error).toString(), {
